@@ -1,0 +1,692 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://w3id.org/nmrml/nmr2d/json-schema/nmrml2d-bruker-intermediate-0.1.0.schema.json",
+ "title": "nmrml2d Bruker intermediate, version 0.1.0",
+ "description": "Lossless JSON representation of one Bruker TopSpin experiment folder: every file byte-exactly (content), everything parseable parsed (parsed, binary), integrity checks (integrity) and a vendor-neutral description (dataset) from which nmrML is generated. See spec/nmrML-2D-specification.md, section 8.",
+ "type": "object",
+ "required": [
+  "schema",
+  "schema_version",
+  "generator",
+  "created",
+  "source",
+  "context",
+  "dataset",
+  "integrity",
+  "files"
+ ],
+ "properties": {
+  "schema": {
+   "const": "nmrml2d-bruker-intermediate"
+  },
+  "schema_version": {
+   "type": "string",
+   "pattern": "^0\\.1\\.\\d+$"
+  },
+  "generator": {
+   "type": "object",
+   "required": [
+    "name",
+    "version"
+   ],
+   "properties": {
+    "name": {
+     "type": "string"
+    },
+    "version": {
+     "type": "string"
+    },
+    "python": {
+     "type": "string"
+    },
+    "numpy": {
+     "type": "string"
+    }
+   }
+  },
+  "created": {
+   "type": "string",
+   "format": "date-time"
+  },
+  "source": {
+   "type": "object",
+   "required": [
+    "vendor",
+    "format",
+    "folder_name",
+    "file_count",
+    "total_bytes",
+    "manifest_sha256",
+    "lossless",
+    "binary_mode"
+   ],
+   "properties": {
+    "vendor": {
+     "type": "string"
+    },
+    "format": {
+     "type": "string"
+    },
+    "folder_name": {
+     "type": "string"
+    },
+    "file_count": {
+     "type": "integer",
+     "minimum": 1
+    },
+    "total_bytes": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "excluded_files": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "description": "Operating-system files that were not stored (.DS_Store, Thumbs.db, ._*)."
+    },
+    "manifest_sha256": {
+     "$ref": "#/$defs/sha256",
+     "description": "SHA-256 of the lines '<sha256>  <path>' of all files in path order, joined by newlines."
+    },
+    "lossless": {
+     "type": "boolean",
+     "description": "True when every file can be restored byte-exactly (binary_mode inline or external)."
+    },
+    "binary_mode": {
+     "enum": [
+      "inline",
+      "external",
+      "none"
+     ]
+    },
+    "complete": {
+     "type": "boolean",
+     "description": "False when errors were recorded; the intermediate is then partial."
+    }
+   }
+  },
+  "context": {
+   "type": "object",
+   "description": "Information about the sample and experiment supplied by the user, e.g. from a dataset dictionary such as nmr_types.csv.",
+   "properties": {
+    "sample_label": {
+     "type": "string"
+    },
+    "experiment_label": {
+     "type": "string"
+    },
+    "dictionary_file": {
+     "type": "string"
+    }
+   }
+  },
+  "dataset": {
+   "oneOf": [
+    {
+     "type": "object",
+     "required": [
+      "acquisition",
+      "processing"
+     ],
+     "properties": {
+      "acquisition": {
+       "$ref": "#/$defs/acquisition"
+      },
+      "processing": {
+       "type": "array",
+       "items": {
+        "$ref": "#/$defs/processing"
+       }
+      },
+      "context_check": {
+       "type": "object"
+      }
+     }
+    },
+    {
+     "type": "null",
+     "description": "Only in a partial intermediate (source.complete = false): the dataset model could not be built; see errors."
+    }
+   ]
+  },
+  "integrity": {
+   "type": "object",
+   "required": [
+    "checks",
+    "audit_hashes",
+    "audit_self_hashes",
+    "warnings"
+   ],
+   "properties": {
+    "checks": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "check",
+       "ok"
+      ],
+      "properties": {
+       "file": {
+        "type": "string"
+       },
+       "check": {
+        "type": "string"
+       },
+       "ok": {
+        "type": "boolean"
+       },
+       "detail": {
+        "type": "string"
+       }
+      }
+     }
+    },
+    "audit_hashes": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "audit_file",
+       "entry",
+       "md5",
+       "latest",
+       "matches_files"
+      ],
+      "properties": {
+       "audit_file": {
+        "type": "string"
+       },
+       "entry": {
+        "type": "integer"
+       },
+       "dimensions": {
+        "type": "string"
+       },
+       "md5": {
+        "$ref": "#/$defs/md5"
+       },
+       "latest": {
+        "type": "boolean"
+       },
+       "matches_files": {
+        "type": "array",
+        "items": {
+         "type": "string"
+        }
+       }
+      }
+     }
+    },
+    "audit_self_hashes": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "file",
+       "declared_md5",
+       "computed_md5",
+       "match"
+      ]
+     }
+    },
+    "warnings": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "not_checkable": {
+     "type": "array",
+     "description": "Checks that could not be made because the file they refer to is not in the source (e.g. an audit-trail hash of a processed data file that was not deposited).",
+     "items": {
+      "type": "object",
+      "required": [
+       "check",
+       "detail"
+      ],
+      "properties": {
+       "file": {
+        "type": "string"
+       },
+       "check": {
+        "type": "string"
+       },
+       "detail": {
+        "type": "string"
+       }
+      }
+     }
+    }
+   }
+  },
+  "files": {
+   "type": "array",
+   "minItems": 1,
+   "items": {
+    "$ref": "#/$defs/file"
+   }
+  },
+  "errors": {
+   "type": "array",
+   "description": "Failures recorded instead of raised (parse_dataset(on_error=\"record\")): stage, error and traceback. Empty or absent in a complete intermediate.",
+   "items": {
+    "type": "object",
+    "required": [
+     "stage",
+     "error"
+    ],
+    "properties": {
+     "stage": {
+      "type": "string"
+     },
+     "file": {
+      "type": "string"
+     },
+     "error": {
+      "type": "string"
+     },
+     "traceback": {
+      "type": "string"
+     }
+    }
+   }
+  }
+ },
+ "$defs": {
+  "sha256": {
+   "type": "string",
+   "pattern": "^[0-9a-f]{64}$"
+  },
+  "md5": {
+   "type": "string",
+   "pattern": "^[0-9a-f]{32}$"
+  },
+  "enum_value": {
+   "type": "object",
+   "required": [
+    "code"
+   ],
+   "description": "A TopSpin enumerated parameter: the stored integer code and, when known, its label.",
+   "properties": {
+    "code": {},
+    "label": {
+     "type": "string"
+    },
+    "label_verified": {
+     "type": "boolean"
+    }
+   }
+  },
+  "file": {
+   "type": "object",
+   "properties": {
+    "path": {
+     "type": "string",
+     "description": "Path relative to the experiment folder, '/' separators."
+    },
+    "size": {
+     "type": [
+      "integer",
+      "null"
+     ],
+     "minimum": 0
+    },
+    "sha256": {
+     "$ref": "#/$defs/sha256"
+    },
+    "sha1": {
+     "type": "string",
+     "pattern": "^[0-9a-f]{40}$"
+    },
+    "md5": {
+     "$ref": "#/$defs/md5"
+    },
+    "role": {
+     "type": "string"
+    },
+    "format": {
+     "type": "string"
+    },
+    "content": {
+     "$ref": "#/$defs/content"
+    },
+    "parsed": {
+     "type": "object",
+     "description": "Format-specific parse result (JCAMP-DX parameters, shapes, audit trails, pulse programs, ...)."
+    },
+    "binary": {
+     "$ref": "#/$defs/binary_descriptor"
+    },
+    "error": {
+     "type": "string",
+     "description": "Why the file could not be read (partial intermediates only)."
+    }
+   },
+   "oneOf": [
+    {
+     "required": [
+      "path",
+      "size",
+      "sha256",
+      "sha1",
+      "md5",
+      "role",
+      "format",
+      "content"
+     ]
+    },
+    {
+     "required": [
+      "path",
+      "error",
+      "content"
+     ],
+     "properties": {
+      "content": {
+       "properties": {
+        "encoding": {
+         "const": "omitted"
+        }
+       }
+      }
+     }
+    }
+   ]
+  },
+  "content": {
+   "oneOf": [
+    {
+     "type": "object",
+     "required": [
+      "encoding",
+      "charset",
+      "text"
+     ],
+     "properties": {
+      "encoding": {
+       "const": "text"
+      },
+      "charset": {
+       "enum": [
+        "utf-8",
+        "latin-1"
+       ]
+      },
+      "text": {
+       "type": "string"
+      }
+     },
+     "description": "Text that re-encodes with charset to exactly the original bytes."
+    },
+    {
+     "type": "object",
+     "required": [
+      "encoding",
+      "compression",
+      "data"
+     ],
+     "properties": {
+      "encoding": {
+       "const": "base64"
+      },
+      "compression": {
+       "enum": [
+        "zlib",
+        null
+       ]
+      },
+      "compressed_size": {
+       "type": "integer"
+      },
+      "data": {
+       "type": "string",
+       "contentEncoding": "base64"
+      }
+     }
+    },
+    {
+     "type": "object",
+     "required": [
+      "encoding",
+      "href"
+     ],
+     "properties": {
+      "encoding": {
+       "const": "external"
+      },
+      "href": {
+       "type": "string"
+      }
+     }
+    },
+    {
+     "type": "object",
+     "required": [
+      "encoding"
+     ],
+     "properties": {
+      "encoding": {
+       "const": "omitted"
+      }
+     },
+     "description": "Only with source.binary_mode = none; the intermediate is then not lossless."
+    }
+   ]
+  },
+  "binary_descriptor": {
+   "type": "object",
+   "required": [
+    "layout",
+    "value_type",
+    "byte_order",
+    "numpy_dtype"
+   ],
+   "properties": {
+    "layout": {
+     "enum": [
+      "bruker_raw_interleaved",
+      "bruker_processed",
+      "bruker_processed_submatrix"
+     ]
+    },
+    "value_type": {
+     "enum": [
+      "int32",
+      "float32",
+      "float64"
+     ]
+    },
+    "byte_order": {
+     "enum": [
+      "little",
+      "big"
+     ]
+    },
+    "numpy_dtype": {
+     "type": "string"
+    },
+    "shape": {
+     "type": "array",
+     "items": {
+      "type": "integer",
+      "minimum": 1
+     }
+    },
+    "shape_complex": {
+     "type": "array",
+     "items": {
+      "type": "integer",
+      "minimum": 1
+     }
+    },
+    "submatrix_shape": {
+     "type": "array",
+     "items": {
+      "type": "integer",
+      "minimum": 1
+     }
+    },
+    "intensity_scale": {
+     "type": "object"
+    },
+    "component": {
+     "type": "object"
+    },
+    "statistics": {
+     "type": "object"
+    }
+   }
+  },
+  "acquisition": {
+   "type": "object",
+   "required": [
+    "dimensionality",
+    "experiment",
+    "dimensions",
+    "raw_data"
+   ],
+   "properties": {
+    "dimensionality": {
+     "type": "integer",
+     "minimum": 1,
+     "maximum": 8
+    },
+    "pulse_program": {
+     "type": "string"
+    },
+    "experiment": {
+     "type": "object",
+     "required": [
+      "key",
+      "label",
+      "nuclei",
+      "display_name"
+     ]
+    },
+    "dimensions": {
+     "type": "array",
+     "minItems": 1,
+     "items": {
+      "$ref": "#/$defs/acquisition_dimension"
+     }
+    },
+    "raw_data": {
+     "type": "object"
+    },
+    "sources": {
+     "type": "object",
+     "additionalProperties": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "acquisition_dimension": {
+   "type": "object",
+   "required": [
+    "label",
+    "role",
+    "parameter_file",
+    "storage_axis",
+    "nucleus"
+   ],
+   "properties": {
+    "label": {
+     "type": "string",
+     "pattern": "^F[1-8]$"
+    },
+    "role": {
+     "enum": [
+      "direct",
+      "indirect"
+     ]
+    },
+    "parameter_file": {
+     "type": "string"
+    },
+    "storage_axis": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "nucleus": {
+     "type": "object"
+    },
+    "time_domain_size": {
+     "type": "integer"
+    },
+    "spectral_width_Hz": {
+     "type": "number"
+    },
+    "carrier_frequency_MHz": {
+     "type": "number"
+    },
+    "quadrature_detection": {
+     "$ref": "#/$defs/enum_value"
+    },
+    "increment_s": {
+     "type": "number"
+    },
+    "sources": {
+     "type": "object",
+     "additionalProperties": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "processing": {
+   "type": "object",
+   "required": [
+    "procno",
+    "path",
+    "dimensionality",
+    "kind",
+    "dimensions",
+    "data"
+   ],
+   "properties": {
+    "procno": {},
+    "path": {
+     "type": "string"
+    },
+    "dimensionality": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "kind": {
+     "type": "string"
+    },
+    "value_type": {
+     "type": "string"
+    },
+    "dimensions": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "label",
+       "role",
+       "parameter_file",
+       "storage_axis"
+      ]
+     }
+    },
+    "data": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "file",
+       "sha256"
+      ]
+     }
+    },
+    "history": {
+     "type": "array"
+    }
+   }
+  }
+ }
+}

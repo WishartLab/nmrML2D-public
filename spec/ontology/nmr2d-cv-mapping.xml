@@ -1,0 +1,173 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  CV mapping rules for the nmrML 2D extension (schema 1.1.0-draft.1), in the PSI
+  CvMapping format used by nmrML 1.0 (spec/upstream/CvMapping.xsd).
+
+  Each rule names the XML location of a CV term (cvElementPath), how strongly a term is
+  required there (requirementLevel) and which terms are allowed: a CvTerm with
+  useTerm="true" allows that term, allowChildren="true" allows all of its descendants
+  in nmrCV 1.1.0 + NMR2D. For CHEBI and UO, whose hierarchies are not loaded, the
+  validator checks that the accession belongs to the referenced CV.
+
+  The rules cover the locations added or newly used by the 2D extension and the
+  locations a 2D document shares with nmrML 1.0. Implemented by nmrml2d.nmrml.validate.
+-->
+<CvMapping xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:noNamespaceSchemaLocation="../upstream/CvMapping.xsd"
+    modelName="nmrML-2D.xsd" modelURI="https://w3id.org/nmrml/nmr2d/schema/nmrML-2D.xsd"
+    modelVersion="1.1.0-draft.1">
+  <CvReferenceList>
+    <CvReference cvName="nmrCV 1.1.0 + NMR2D 0.1.0" cvIdentifier="NMR"/>
+    <CvReference cvName="Chemical Entities of Biological Interest" cvIdentifier="CHEBI"/>
+    <CvReference cvName="Unit Ontology" cvIdentifier="UO"/>
+  </CvReferenceList>
+  <CvMappingRuleList>
+
+    <CvMappingRule id="fileContent_may" name="File content summary"
+        cvElementPath="/nmrML/fileDescription/fileContent/cvParam/@accession"
+        scopePath="/nmrML/fileDescription/fileContent" requirementLevel="MAY" cvTermsCombinationLogic="OR">
+      <CvTerm cvIdentifierRef="NMR" termAccession="NMR:1000524" termName="data file content" useTerm="false" allowChildren="true"/>
+      <CvTerm cvIdentifierRef="NMR" termAccession="NMR:1400196" termName="NMR instrument parameter set" useTerm="false" allowChildren="true"/>
+    </CvMappingRule>
+
+    <CvMappingRule id="sourceFile_format_must" name="Source file format"
+        cvElementPath="/nmrML/sourceFileList/sourceFile/cvParam/@accession"
+        scopePath="/nmrML/sourceFileList/sourceFile" requirementLevel="MUST" cvTermsCombinationLogic="OR">
+      <CvTerm cvIdentifierRef="NMR" termAccession="NMR:1001459" termName="data file format" useTerm="false" allowChildren="true"/>
+      <CvTerm cvIdentifierRef="NMR" termAccession="NMR:1400267" termName="data file" useTerm="true" allowChildren="true"/>
+    </CvMappingRule>
+
+    <CvMappingRule id="software_must" name="Software"
+        cvElementPath="/nmrML/softwareList/software/@accession"
+        scopePath="/nmrML/softwareList/software" requirementLevel="MUST" cvTermsCombinationLogic="OR">
+      <CvTerm cvIdentifierRef="NMR" termAccession="NMR:1400213" termName="NMR software" useTerm="true" allowChildren="true"/>
+    </CvMappingRule>
+
+    <CvMappingRule id="instrumentConfiguration_must" name="Instrument configuration"
+        cvElementPath="/nmrML/instrumentConfigurationList/instrumentConfiguration/cvParam/@accession"
+        scopePath="/nmrML/instrumentConfigurationList/instrumentConfiguration" requirementLevel="MUST" cvTermsCombinationLogic="OR">
+      <CvTerm cvIdentifierRef="NMR" termAccession="NMR:1400059" termName="NMR instrument" useTerm="true" allowChildren="true"/>
+      <CvTerm cvIdentifierRef="NMR" termAccession="NMR:1000031" termName="NMR instrument model" useTerm="false" allowChildren="true"/>
+      <CvTerm cvIdentifierRef="NMR" termAccession="NMR:1400255" termName="NMR instrument manufacturer" useTerm="false" allowChildren="true"/>
+      <CvTerm cvIdentifierRef="NMR" termAccession="NMR:1400014" termName="NMR probe" useTerm="true" allowChildren="true"/>
+    </CvMappingRule>
+
+    <CvMappingRule id="instrumentConfiguration_unit_may" name="Instrument parameters with a unit"
+        cvElementPath="/nmrML/instrumentConfigurationList/instrumentConfiguration/cvParamWithUnit/@accession"
+        scopePath="/nmrML/instrumentConfigurationList/instrumentConfiguration" requirementLevel="MAY" cvTermsCombinationLogic="OR">
+      <CvTerm cvIdentifierRef="NMR" termAccession="NMR:1400027" termName="field strength" useTerm="true" allowChildren="true"/>
+    </CvMappingRule>
+
+    <CvMappingRule id="sampleContainer_must" name="Sample container"
+        cvElementPath="/nmrML/acquisition/acquisitionMultiD/acquisitionParameterSet/sampleContainer/@accession"
+        scopePath="/nmrML/acquisition/acquisitionMultiD/acquisitionParameterSet" requirementLevel="MUST" cvTermsCombinationLogic="OR">
+      <CvTerm cvIdentifierRef="NMR" termAccession="NMR:1400132" termName="NMR sample tube" useTerm="true" allowChildren="true"/>
+      <CvTerm cvIdentifierRef="NMR" termAccession="NMR:1400129" termName="sample introduction parameter" useTerm="false" allowChildren="true"/>
+      <CvTerm cvIdentifierRef="NMR" termAccession="NMR:1400212" termName="NMR sample holder" useTerm="true" allowChildren="true"/>
+    </CvMappingRule>
+
+    <CvMappingRule id="pulseSequence_should" name="Pulse sequence type"
+        cvElementPath="/nmrML/acquisition/acquisitionMultiD/acquisitionParameterSet/pulseSequence/cvParam/@accession"
+        scopePath="/nmrML/acquisition/acquisitionMultiD/acquisitionParameterSet/pulseSequence" requirementLevel="SHOULD" cvTermsCombinationLogic="OR">
+      <CvTerm cvIdentifierRef="NMR" termAccession="NMR:1000220" termName="2D pulse sequence" useTerm="true" allowChildren="true"/>
+    </CvMappingRule>
+
+    <CvMappingRule id="encodingScheme_must" name="Indirect-dimension encoding (2D)"
+        cvElementPath="/nmrML/acquisition/acquisitionMultiD/acquisitionParameterSet/encodingScheme/@accession"
+        scopePath="/nmrML/acquisition/acquisitionMultiD/acquisitionParameterSet" requirementLevel="MUST" cvTermsCombinationLogic="OR">
+      <CvTerm cvIdentifierRef="NMR" termAccession="NMR:1400048" termName="data encoding" useTerm="false" allowChildren="true"/>
+      <CvTerm cvIdentifierRef="NMR" termAccession="NMR:1000008" termName="quadrature detection" useTerm="true" allowChildren="true"/>
+    </CvMappingRule>
+
+    <CvMappingRule id="direct_encodingMethod_should" name="Direct-dimension detection mode"
+        cvElementPath="/nmrML/acquisition/acquisitionMultiD/acquisitionParameterSet/directDimensionParameterSet/encodingMethod/@accession"
+        scopePath="/nmrML/acquisition/acquisitionMultiD/acquisitionParameterSet/directDimensionParameterSet" requirementLevel="SHOULD" cvTermsCombinationLogic="OR">
+      <CvTerm cvIdentifierRef="NMR" termAccession="NMR:1000008" termName="quadrature detection" useTerm="true" allowChildren="true"/>
+      <CvTerm cvIdentifierRef="NMR" termAccession="NMR:1400048" termName="data encoding" useTerm="false" allowChildren="true"/>
+    </CvMappingRule>
+
+    <CvMappingRule id="indirect_encodingMethod_must" name="Indirect-dimension encoding (per dimension)"
+        cvElementPath="/nmrML/acquisition/acquisitionMultiD/acquisitionParameterSet/indirectDimensionParameterSet/encodingMethod/@accession"
+        scopePath="/nmrML/acquisition/acquisitionMultiD/acquisitionParameterSet/indirectDimensionParameterSet" requirementLevel="MUST" cvTermsCombinationLogic="OR">
+      <CvTerm cvIdentifierRef="NMR" termAccession="NMR:1400048" termName="data encoding" useTerm="false" allowChildren="true"/>
+      <CvTerm cvIdentifierRef="NMR" termAccession="NMR:1000008" termName="quadrature detection" useTerm="true" allowChildren="true"/>
+    </CvMappingRule>
+
+    <CvMappingRule id="samplingStrategy_must" name="Sampling strategy"
+        cvElementPath="/nmrML/acquisition/acquisitionMultiD/acquisitionParameterSet/indirectDimensionParameterSet/samplingStrategy/@accession"
+        scopePath="/nmrML/acquisition/acquisitionMultiD/acquisitionParameterSet/indirectDimensionParameterSet" requirementLevel="MUST" cvTermsCombinationLogic="OR">
+      <CvTerm cvIdentifierRef="NMR" termAccession="NMR:1000348" termName="NMR sampling strategy" useTerm="false" allowChildren="true"/>
+    </CvMappingRule>
+
+    <CvMappingRule id="acquisitionNucleus_must" name="Acquisition nucleus (direct)"
+        cvElementPath="/nmrML/acquisition/acquisitionMultiD/acquisitionParameterSet/directDimensionParameterSet/acquisitionNucleus/@accession"
+        scopePath="/nmrML/acquisition/acquisitionMultiD/acquisitionParameterSet/directDimensionParameterSet" requirementLevel="MUST" cvTermsCombinationLogic="OR">
+      <CvTerm cvIdentifierRef="CHEBI" termAccession="CHEBI:33250" termName="atom" useTerm="false" allowChildren="true"/>
+    </CvMappingRule>
+
+    <CvMappingRule id="indirect_acquisitionNucleus_must" name="Acquisition nucleus (indirect)"
+        cvElementPath="/nmrML/acquisition/acquisitionMultiD/acquisitionParameterSet/indirectDimensionParameterSet/acquisitionNucleus/@accession"
+        scopePath="/nmrML/acquisition/acquisitionMultiD/acquisitionParameterSet/indirectDimensionParameterSet" requirementLevel="MUST" cvTermsCombinationLogic="OR">
+      <CvTerm cvIdentifierRef="CHEBI" termAccession="CHEBI:33250" termName="atom" useTerm="false" allowChildren="true"/>
+    </CvMappingRule>
+
+    <CvMappingRule id="dataTransformation_must" name="Time-to-frequency transformation"
+        cvElementPath="/nmrML/spectrumList/spectrumMultiD/processingParameterSet/dataTransformationMethod/@accession"
+        scopePath="/nmrML/spectrumList/spectrumMultiD/processingParameterSet" requirementLevel="MUST" cvTermsCombinationLogic="OR">
+      <CvTerm cvIdentifierRef="NMR" termAccession="NMR:1400042" termName="NMR data processing" useTerm="false" allowChildren="true"/>
+    </CvMappingRule>
+
+    <CvMappingRule id="windowFunctionMethod_must" name="Window function (2D, all dimensions)"
+        cvElementPath="/nmrML/spectrumList/spectrumMultiD/*/windowFunction/windowFunctionMethod/@accession"
+        scopePath="/nmrML/spectrumList/spectrumMultiD/*/windowFunction" requirementLevel="MUST" cvTermsCombinationLogic="OR">
+      <CvTerm cvIdentifierRef="NMR" termAccession="NMR:1400068" termName="window function for apodization" useTerm="false" allowChildren="true"/>
+    </CvMappingRule>
+
+    <CvMappingRule id="windowFunctionParameter_must" name="Window function parameter"
+        cvElementPath="/nmrML/spectrumList/spectrumMultiD/*/windowFunction/windowFunctionParameter/@accession"
+        scopePath="/nmrML/spectrumList/spectrumMultiD/*/windowFunction" requirementLevel="MUST" cvTermsCombinationLogic="OR">
+      <CvTerm cvIdentifierRef="NMR" termAccession="NMR:1400096" termName="window function parameter" useTerm="false" allowChildren="true"/>
+      <!-- nmrCV 1.1.0 classes "line broadening" as a process, but nmrML 1.0 examples use it as the
+           exponential/Gaussian window parameter; allowed here until nmrCV adds a parameter term. -->
+      <CvTerm cvIdentifierRef="NMR" termAccession="NMR:1400097" termName="line broadening" useTerm="true" allowChildren="false"/>
+    </CvMappingRule>
+
+    <CvMappingRule id="spectrumDimension_nucleus_must" name="Spectral dimension nucleus"
+        cvElementPath="/nmrML/spectrumList/spectrumMultiD/spectrumDimensionList/spectrumDimension/nucleus/@accession"
+        scopePath="/nmrML/spectrumList/spectrumMultiD/spectrumDimensionList/spectrumDimension" requirementLevel="MUST" cvTermsCombinationLogic="OR">
+      <CvTerm cvIdentifierRef="CHEBI" termAccession="CHEBI:33250" termName="atom" useTerm="false" allowChildren="true"/>
+    </CvMappingRule>
+
+    <CvMappingRule id="spectrumDimension_axisUnit_must" name="Spectral dimension axis unit"
+        cvElementPath="/nmrML/spectrumList/spectrumMultiD/spectrumDimensionList/spectrumDimension/axis/@unitAccession"
+        scopePath="/nmrML/spectrumList/spectrumMultiD/spectrumDimensionList/spectrumDimension" requirementLevel="MUST" cvTermsCombinationLogic="XOR">
+      <CvTerm cvIdentifierRef="UO" termAccession="UO:0000169" termName="parts per million" useTerm="true" allowChildren="false"/>
+      <CvTerm cvIdentifierRef="UO" termAccession="UO:0000106" termName="hertz" useTerm="true" allowChildren="false"/>
+    </CvMappingRule>
+
+    <CvMappingRule id="intensityValueType_must" name="Intensity value type"
+        cvElementPath="/nmrML/spectrumList/spectrumMultiD/intensityValueType/@accession"
+        scopePath="/nmrML/spectrumList/spectrumMultiD" requirementLevel="MUST" cvTermsCombinationLogic="OR">
+      <CvTerm cvIdentifierRef="NMR" termAccession="NMR:1000202" termName="y-axis value type" useTerm="false" allowChildren="true"/>
+    </CvMappingRule>
+
+    <CvMappingRule id="projectionMethod_must" name="Projection method"
+        cvElementPath="/nmrML/spectrumList/spectrum1D/spectralProjectionParameterSet/projectionMethod/@accession"
+        scopePath="/nmrML/spectrumList/spectrum1D/spectralProjectionParameterSet" requirementLevel="MUST" cvTermsCombinationLogic="OR">
+      <CvTerm cvIdentifierRef="NMR" termAccession="NMR:1400075" termName="spectral projection" useTerm="false" allowChildren="true"/>
+    </CvMappingRule>
+
+    <CvMappingRule id="processingStep_may" name="Processing step operation"
+        cvElementPath="/nmrML/spectrumList/*/processingStepList/processingStep/cvTerm/@accession"
+        scopePath="/nmrML/spectrumList/*/processingStepList/processingStep" requirementLevel="MAY" cvTermsCombinationLogic="OR">
+      <CvTerm cvIdentifierRef="NMR" termAccession="NMR:1400042" termName="NMR data processing" useTerm="false" allowChildren="true"/>
+    </CvMappingRule>
+
+    <CvMappingRule id="crossPeak_type_must" name="Cross peak type"
+        cvElementPath="/nmrML/spectrumList/spectrumMultiD/crossPeakList/crossPeak/peakType/@accession"
+        scopePath="/nmrML/spectrumList/spectrumMultiD/crossPeakList/crossPeak" requirementLevel="MAY" cvTermsCombinationLogic="OR">
+      <CvTerm cvIdentifierRef="NMR" termAccession="NMR:1000231" termName="peak feature" useTerm="false" allowChildren="true"/>
+    </CvMappingRule>
+
+  </CvMappingRuleList>
+</CvMapping>

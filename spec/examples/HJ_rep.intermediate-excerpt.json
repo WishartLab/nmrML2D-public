@@ -1,0 +1,1092 @@
+{
+ "schema": "nmrml2d-bruker-intermediate",
+ "schema_version": "0.1.0",
+ "source": {
+  "vendor": "Bruker BioSpin",
+  "format": "TopSpin experiment folder",
+  "folder_name": "HJ_rep",
+  "file_count": 34,
+  "total_bytes": 18192211,
+  "excluded_files": [],
+  "manifest_sha256": "b3efe8da14219ca6b0d1d7837c76588a6b95e7f3f0e1d9b55eabe73595b69d1a",
+  "lossless": true,
+  "binary_mode": "inline",
+  "complete": true
+ },
+ "context": {
+  "sample_label": "CSF",
+  "experiment_label": "JRES",
+  "dictionary_file": "nmr_types.csv"
+ },
+ "dataset": {
+  "acquisition": {
+   "dimensionality": 2,
+   "parameter_mode": 1,
+   "pulse_program": "jresgpprqf",
+   "pulse_program_title": "jresgpprqf",
+   "pulse_program_directives": {
+    "CLASS": "HighRes Incl",
+    "DIM": "2D",
+    "TYPE": "",
+    "SUBTYPE": "",
+    "COMMENT": ""
+   },
+   "pulse_program_parameters": [
+    {
+     "symbol": "pl1",
+     "description": "f1 channel - power level for pulse (default)",
+     "value": 120,
+     "unit": "dB",
+     "source": "acqus:PL[1]"
+    },
+    {
+     "symbol": "pl9",
+     "description": "f1 channel - power level for presaturation",
+     "value": 120,
+     "unit": "dB",
+     "source": "acqus:PL[9]"
+    },
+    {
+     "symbol": "p1",
+     "description": "f1 channel -  90 degree high power pulse",
+     "value": 8.78,
+     "unit": "us",
+     "source": "acqus:P[1]"
+    },
+    {
+     "symbol": "p2",
+     "description": "f1 channel -  180 degree high power pulse",
+     "value": 17.56,
+     "unit": "us",
+     "source": "acqus:P[2]"
+    },
+    {
+     "symbol": "p16",
+     "description": "homospoil/gradient pulse                       [1 msec]",
+     "value": 1000,
+     "unit": "us",
+     "source": "acqus:P[16]"
+    },
+    {
+     "symbol": "d0",
+     "description": "incremented delay (2D)                         [3 usec]",
+     "value": 3e-06,
+     "unit": "s",
+     "source": "acqus:D[0]"
+    },
+    {
+     "symbol": "d1",
+     "description": "relaxation delay; 1-5 * T1",
+     "value": 2,
+     "unit": "s",
+     "source": "acqus:D[1]"
+    },
+    {
+     "symbol": "d11",
+     "description": "delay for disk I/O                             [30msec]",
+     "value": 0.03,
+     "unit": "s",
+     "source": "acqus:D[11]"
+    },
+    {
+     "symbol": "d12",
+     "description": "delay for power switching                      [20 usec]",
+     "value": 2e-05,
+     "unit": "s",
+     "source": "acqus:D[12]"
+    },
+    {
+     "symbol": "d16",
+     "description": "delay for homospoil/gradient recovery",
+     "value": 0.0002,
+     "unit": "s",
+     "source": "acqus:D[16]"
+    },
+    {
+     "symbol": "inf1",
+     "description": "1/w, w = max. width of multiplet"
+    },
+    {
+     "symbol": "in0",
+     "description": "1/(2 * w), w = max. width of multiplet",
+     "value": 0.0064103,
+     "unit": "s",
+     "source": "acqus:IN[0]"
+    },
+    {
+     "symbol": "nd0",
+     "description": "2"
+    },
+    {
+     "symbol": "ns",
+     "description": "4 * n"
+    },
+    {
+     "symbol": "ds",
+     "description": "16"
+    },
+    {
+     "symbol": "td1",
+     "description": "number of experiments"
+    },
+    {
+     "symbol": "fnmode",
+     "description": "QF"
+    },
+    {
+     "symbol": "gpz1",
+     "description": "10%",
+     "value": 10,
+     "unit": "%",
+     "source": "acqus:GPZ[1]"
+    },
+    {
+     "symbol": "gpz2",
+     "description": "10%",
+     "value": 10,
+     "unit": "%",
+     "source": "acqus:GPZ[2]"
+    },
+    {
+     "symbol": "gpnam1",
+     "description": "SMSQ10.100",
+     "value": "SMSQ10.100",
+     "source": "acqus:GPNAM[1]"
+    },
+    {
+     "symbol": "gpnam2",
+     "description": "SMSQ10.100",
+     "value": "SMSQ10.100",
+     "source": "acqus:GPNAM[2]"
+    }
+   ],
+   "experiment": {
+    "key": "JRES",
+    "label": "J-resolved",
+    "nuclei": [
+     "1H",
+     "1H"
+    ],
+    "display_name": "1H-1H J-resolved",
+    "pulse_sequence_features": [
+     "pulsed field gradients",
+     "presaturation",
+     "magnitude mode (QF)"
+    ],
+    "experiment_name": "PROF_CSF_JRES"
+   },
+   "started": "2024-03-03T16:45:02+00:00",
+   "number_of_scans": 32,
+   "number_of_dummy_scans": 16,
+   "receiver_gain": 79.66,
+   "relaxation_delay_s": 2,
+   "temperature_K": 298.2013,
+   "spinning_rate_Hz": 0,
+   "solvent": "H2O+D2O",
+   "automation_program": "au_plasma_jres",
+   "digital_filter": {
+    "mode": {
+     "code": 1,
+     "label": "digital",
+     "label_verified": false
+    },
+    "firmware_version": 20,
+    "decimation": 1994.66666666667,
+    "group_delay_recorded": 67.9897918701172,
+    "group_delay_points": 67.9897918701172,
+    "group_delay_source": "acqus:GRPDLY"
+   },
+   "pulse_program_source": "pulseprogram",
+   "raw_data": {
+    "file": "ser",
+    "data_type": {
+     "code": 0,
+     "label": "int",
+     "label_verified": true
+    },
+    "byte_order": {
+     "code": 0,
+     "label": "little",
+     "label_verified": true
+    }
+   },
+   "channels": [
+    {
+     "channel": "f1",
+     "index": 1,
+     "nucleus": "1H",
+     "basic_frequency_MHz": 700.17,
+     "carrier_frequency_MHz": 700.1732908,
+     "offset_Hz": 3290.8
+    }
+   ],
+   "dimensions": [
+    {
+     "label": "F2",
+     "role": "direct",
+     "parameter_file": "acqus",
+     "storage_axis": 1,
+     "nucleus": {
+      "symbol": "1H",
+      "mass_number": 1,
+      "element": "H"
+     },
+     "time_domain_size": 8192,
+     "spectral_width_Hz": 10026.7379679144,
+     "spectral_width_ppm": 14.3203662574134,
+     "carrier_frequency_MHz": 700.1732908,
+     "basic_frequency_MHz": 700.17,
+     "carrier_offset_Hz": 3290.8,
+     "complex_points": 4096,
+     "acquisition_mode": {
+      "code": 3,
+      "label": "DQD",
+      "label_verified": false
+     },
+     "dwell_time_s": 4.986666666666686e-05,
+     "acquisition_time_s": 0.4085077333333349,
+     "fid_resolution_Hz": 2.4479340741978515,
+     "channel": "f1",
+     "pulse_width_90_us": 8.78,
+     "rf_field": {
+      "nutation_frequency_Hz": 28473.804100227793,
+      "B1_T": 0.0006687527083274563
+     },
+     "sources": {
+      "nucleus": "acqus:NUC1",
+      "time_domain_size": "acqus:TD",
+      "spectral_width_Hz": "acqus:SW_h",
+      "spectral_width_ppm": "acqus:SW",
+      "carrier_frequency_MHz": "acqus:SFO1",
+      "basic_frequency_MHz": "acqus:BF1",
+      "carrier_offset_Hz": "acqus:O1",
+      "dwell_time_s": "1/(2*SW_h)",
+      "acquisition_time_s": "TD/(2*SW_h)",
+      "fid_resolution_Hz": "SW_h/(TD/2)",
+      "pulse_width_90_us": "acqus:P[1] (pulseprogram: p1 = \"f1 channel -  90 degree high power pulse\")",
+      "rf_field": "nu1 = 1/(4*p90); B1 = 2*pi*nu1/|gamma|"
+     }
+    },
+    {
+     "label": "F1",
+     "role": "indirect",
+     "parameter_file": "acqu2s",
+     "storage_axis": 0,
+     "nucleus": {
+      "symbol": "1H",
+      "mass_number": 1,
+      "element": "H"
+     },
+     "time_domain_size": 40,
+     "spectral_width_Hz": 77.9994696036067,
+     "spectral_width_ppm": 0.111400235668068,
+     "carrier_frequency_MHz": 700.1732908,
+     "basic_frequency_MHz": 700.17,
+     "carrier_offset_Hz": 3290.79999994519,
+     "quadrature_detection": {
+      "code": 1,
+      "label": "QF",
+      "label_verified": false
+     },
+     "increment_parameter_s": 0.0064103,
+     "increment_multiplier": 2,
+     "increment_s": 0.0128206,
+     "increment_consistent_with_spectral_width": true,
+     "sampling": {
+      "code": 0,
+      "label": "traditional(planes)",
+      "label_verified": false
+     },
+     "nus_time_domain_size": 40,
+     "channel": "f1",
+     "pulse_width_90_us": 8.78,
+     "rf_field": {
+      "nutation_frequency_Hz": 28473.804100227793,
+      "B1_T": 0.0006687527083274563
+     },
+     "sources": {
+      "nucleus": "acqu2s:NUC1",
+      "time_domain_size": "acqu2s:TD",
+      "spectral_width_Hz": "acqu2s:SW_h",
+      "spectral_width_ppm": "acqu2s:SW",
+      "carrier_frequency_MHz": "acqu2s:SFO1",
+      "basic_frequency_MHz": "acqu2s:BF1",
+      "carrier_offset_Hz": "acqu2s:O1",
+      "quadrature_detection": "acqu2s:FnMODE",
+      "increment_s": "acqus:IN[0] x nd0 (pulse program definition in pulseprogram)",
+      "pulse_width_90_us": "acqus:P[1] (pulseprogram: p1 = \"f1 channel -  90 degree high power pulse\")",
+      "rf_field": "nu1 = 1/(4*p90); B1 = 2*pi*nu1/|gamma|"
+     }
+    }
+   ],
+   "instrument": {
+    "vendor": "Bruker BioSpin",
+    "name": "spect",
+    "system": "Avance III HD 700 NMR spectrometer",
+    "description": "Avance 700 HD X TB",
+    "proton_frequency_MHz": 700.17,
+    "magnetic_field_T": 16.444609302691983,
+    "probe_id": "Z120187_0025",
+    "probe_name": "CP TCI 700S3 H-C/N-D-05 Z",
+    "probe_is_cryoprobe": true,
+    "probe_is_inverse": true
+   },
+   "software": {
+    "name": "TopSpin",
+    "version": "3.5 pl 6",
+    "release": "TopSpin 3.5 pl 6",
+    "source": "acqus:##TITLE"
+   },
+   "sources": {
+    "number_of_scans": "acqus:NS",
+    "number_of_dummy_scans": "acqus:DS",
+    "receiver_gain": "acqus:RG",
+    "relaxation_delay_s": "acqus:D[1]",
+    "temperature_K": "acqus:TE",
+    "spinning_rate_Hz": "acqus:RO (MASR, the magic-angle spinning rate, is not used for liquids probes)",
+    "solvent": "acqus:SOLVENT",
+    "started": "acqus:DATE (seconds since 1970, UTC)",
+    "magnetic_field_T": "2*pi*BF(1H)/gamma(1H)",
+    "pulse_program": "acqus:PULPROG"
+   }
+  },
+  "processing": [
+   {
+    "procno": 1,
+    "path": "pdata/1",
+    "title": "[title removed: HJ_rep]",
+    "dimensionality": 2,
+    "software": {
+     "name": "TopSpin",
+     "version": "4.0.9",
+     "source": "pdata/1/procs:##TITLE"
+    },
+    "kind": "2D spectrum",
+    "value_type": "magnitude",
+    "tilted": "yes",
+    "symmetrization": {
+     "code": 3,
+     "label": "symj",
+     "label_verified": true
+    },
+    "intensity_scaling_exponent": -1,
+    "dimensions": [
+     {
+      "label": "F2",
+      "role": "direct",
+      "parameter_file": "pdata/1/procs",
+      "storage_axis": 1,
+      "nucleus": {
+       "symbol": "1H",
+       "mass_number": 1,
+       "element": "H"
+      },
+      "size": 16384,
+      "reference_frequency_MHz": 700.16992911564,
+      "spectral_width_Hz": 10026.7379679144,
+      "offset_ppm": 11.96146,
+      "spectral_width_ppm": 14.320435012938672,
+      "axis_ppm": {
+       "first": 11.96146,
+       "last": -2.358100962950088,
+       "step": -0.0008740499885826826,
+       "rule": "ppm[i] = OFFSET - i * SW_p / (SF * SI), i = 0 .. SI-1"
+      },
+      "axis_Hz": {
+       "first": 8375.054600319563,
+       "last": -1651.0713840762855,
+       "step": -0.6119835185494629,
+       "rule": "Hz[i] = ppm[i] * SF (offset from the reference frequency SF)"
+      },
+      "preferred_axis_unit": "ppm",
+      "reference_shift_Hz": -70.8843599568354,
+      "derived": {
+       "reference_shift_Hz": "SR = (SF - BF1) * 1e6 with BF1 from acqus"
+      },
+      "phase_correction": {
+       "mode": {
+        "code": 0,
+        "label": "no",
+        "label_verified": true
+       },
+       "zero_order_deg": 0,
+       "first_order_deg": 0
+      },
+      "window_function": {
+       "type": {
+        "code": 3,
+        "label": "sine",
+        "label_verified": true
+       },
+       "line_broadening_Hz": 0,
+       "gaussian_broadening": 0,
+       "sine_bell_shift": 0,
+       "trapezoid_TM1": 0,
+       "trapezoid_TM2": 0
+      },
+      "fourier_transform": {
+       "mode": {
+        "code": 6,
+        "label": "iqr",
+        "label_verified": true
+       },
+       "size": 16384,
+       "reverse": "no",
+       "first_point_factor": 0.5
+      },
+      "baseline_correction": {
+       "fid_mode": {
+        "code": 4,
+        "label": "qpol",
+        "label_verified": true
+       },
+       "spectrum_abs_order": 5,
+       "abs_region_ppm": [
+        11.95743,
+        -2.363005
+       ]
+      },
+      "linear_prediction": {
+       "mode": {
+        "code": 0,
+        "label": "no",
+        "label_verified": true
+       },
+       "coefficients": 0,
+       "points": 0,
+       "TDoff": 0
+      },
+      "time_domain_used": 8192,
+      "strip": {
+       "start": 0,
+       "size": 16384
+      },
+      "group_delay_compensation": "yes",
+      "sources": {
+       "size": "pdata/1/procs:SI",
+       "reference_frequency_MHz": "pdata/1/procs:SF",
+       "spectral_width_Hz": "pdata/1/procs:SW_p",
+       "offset_ppm": "pdata/1/procs:OFFSET",
+       "reference_shift_Hz": "pdata/1/procs:SR",
+       "nucleus": "pdata/1/procs:AXNUC"
+      }
+     },
+     {
+      "label": "F1",
+      "role": "indirect",
+      "parameter_file": "pdata/1/proc2s",
+      "storage_axis": 0,
+      "nucleus": {
+       "symbol": "1H",
+       "mass_number": 1,
+       "element": "H"
+      },
+      "size": 256,
+      "reference_frequency_MHz": 700.17329078744,
+      "spectral_width_Hz": 77.9994696036067,
+      "offset_ppm": 0.05571806,
+      "spectral_width_ppm": 0.11140023567006632,
+      "axis_ppm": {
+       "first": 0.05571806,
+       "last": -0.05524701849948012,
+       "step": -0.00043515717058619657,
+       "rule": "ppm[i] = OFFSET - i * SW_p / (SF * SI), i = 0 .. SI-1"
+      },
+      "axis_Hz": {
+       "first": 39.01229742649203,
+       "last": -38.68248674897557,
+       "step": -0.30468542813908867,
+       "rule": "Hz[i] = ppm[i] * SF (offset from the reference frequency SF)"
+      },
+      "preferred_axis_unit": "Hz",
+      "phase_correction": {
+       "mode": {
+        "code": 2,
+        "label": "mc",
+        "label_verified": true
+       },
+       "zero_order_deg": 0,
+       "first_order_deg": 0
+      },
+      "window_function": {
+       "type": {
+        "code": 3,
+        "label": "sine",
+        "label_verified": true
+       },
+       "line_broadening_Hz": 0,
+       "gaussian_broadening": 0,
+       "sine_bell_shift": 0,
+       "trapezoid_TM1": 0,
+       "trapezoid_TM2": 0
+      },
+      "fourier_transform": {
+       "mode": {
+        "code": 6,
+        "label": "iqr",
+        "label_verified": true
+       },
+       "size": 256,
+       "reverse": "no",
+       "first_point_factor": 0.5,
+       "indirect_mode": {
+        "code": 0,
+        "label": "QF",
+        "label_verified": true
+       }
+      },
+      "baseline_correction": {
+       "fid_mode": {
+        "code": 0,
+        "label": "no",
+        "label_verified": true
+       },
+       "spectrum_abs_order": 0,
+       "abs_region_ppm": [
+        0,
+        0
+       ]
+      },
+      "linear_prediction": {
+       "mode": {
+        "code": 0,
+        "label": "no",
+        "label_verified": true
+       },
+       "coefficients": 0,
+       "points": 0,
+       "TDoff": 0
+      },
+      "time_domain_used": 40,
+      "strip": {
+       "start": 0,
+       "size": 256
+      },
+      "group_delay_compensation": "no",
+      "sources": {
+       "size": "pdata/1/proc2s:SI",
+       "reference_frequency_MHz": "pdata/1/proc2s:SF",
+       "spectral_width_Hz": "pdata/1/proc2s:SW_p",
+       "offset_ppm": "pdata/1/proc2s:OFFSET",
+       "reference_shift_Hz": "pdata/1/proc2s:SR",
+       "nucleus": "pdata/1/proc2s:AXNUC"
+      }
+     }
+    ],
+    "data": [
+     {
+      "file": "pdata/1/2rr",
+      "component": "RR",
+      "component_per_dimension": {
+       "F2": "real",
+       "F1": "real"
+      },
+      "shape": [
+       256,
+       16384
+      ],
+      "sha256": "adff6a668fd89aec00b572be061c110228d416732a2a585567f122f96e6829dc"
+     }
+    ],
+    "history": [
+     {
+      "number": 1,
+      "when": "2024-03-03 17:41:11.898 +0000",
+      "process": "go4",
+      "version": "TopSpin 3.5.6",
+      "action": "created by zg",
+      "details": "started at 2024-03-03 16:42:59.597 +0000, POWCHK enabled, PULCHK disabled,",
+      "data_md5": "e3dc8a5e6b76ab7f28e0a8dd3b869528"
+     },
+     {
+      "number": 2,
+      "when": "2024-03-03 17:41:11.925 +0000",
+      "process": "audit",
+      "version": "TopSpin 3.5.6",
+      "action": "user comment:",
+      "data_md5": "e3dc8a5e6b76ab7f28e0a8dd3b869528"
+     },
+     {
+      "number": 3,
+      "when": "2024-03-03 17:41:12.720 +0000",
+      "process": "proc2d",
+      "version": "TopSpin 3.5.6",
+      "action": "Start of raw data processing",
+      "details": "xfb same F2: SI = 16K BC_mod = 4 WDW = 3 SSB = 0 FT_mod = 6 PKNL = 1 F1: SI = 256 WDW = 3 SSB = 0 FT_mod = 6 FCOR = 0.5 PH_mod = 2",
+      "data_md5": "53399f221fae79297f66b92cf32f8f7c"
+     },
+     {
+      "number": 4,
+      "when": "2024-03-03 17:41:12.819 +0000",
+      "process": "proc2d",
+      "version": "TopSpin 3.5.6",
+      "action": "tilt",
+      "data_md5": "fa71d285def31cf948aacb8ad15c0d9b"
+     },
+     {
+      "number": 5,
+      "when": "2024-03-03 17:41:13.019 +0000",
+      "process": "proc2d",
+      "version": "TopSpin 3.5.6",
+      "action": "symj",
+      "data_md5": "c4a8306b8c8318371632b1a4f0c1db46"
+     },
+     {
+      "number": 6,
+      "when": "2024-03-03 17:41:13.368 +0000",
+      "process": "proc2d",
+      "version": "TopSpin 3.5.6",
+      "action": "abs2 F2: ABSG = 5 ABSF1 = 11.95743 ABSF2 = -2.363005",
+      "data_md5": "7080a242330503650820e2bc2e7f267d"
+     }
+    ]
+   }
+  ],
+  "context_check": {
+   "experiment_label": "JRES",
+   "inferred_experiment": "JRES",
+   "consistent": true
+  }
+ },
+ "integrity": {
+  "checks": [
+   {
+    "file": "ser",
+    "check": "raw file size = rows x padded row size",
+    "ok": true,
+    "detail": "1310720 bytes; 40 rows of 32768 bytes; expected at least the 40 acquired rows"
+   },
+   {
+    "file": "pdata/1/2rr",
+    "check": "processed file size = product of SI x item size",
+    "ok": true,
+    "detail": "16777216 bytes; SI = 256x16384; 4 bytes per value"
+   },
+   {
+    "file": "pdata/1/2rr",
+    "check": "SI is a multiple of XDIM in every dimension",
+    "ok": true,
+    "detail": "SI = [256, 16384], XDIM = [256, 16384]"
+   },
+   {
+    "file": "audita.txt",
+    "check": "latest audit-trail data hash matches a current data file",
+    "ok": true,
+    "detail": "MD5 e3dc8a5e6b76ab7f28e0a8dd3b869528; candidates ['ser']"
+   },
+   {
+    "file": "pdata/1/auditp.txt",
+    "check": "latest audit-trail data hash matches a current data file",
+    "ok": true,
+    "detail": "MD5 7080a242330503650820e2bc2e7f267d; candidates ['pdata/1/2rr']"
+   },
+   {
+    "check": "experiment label from the dataset dictionary matches the pulse program",
+    "ok": true,
+    "detail": "JRES vs JRES (jresgpprqf)"
+   }
+  ],
+  "audit_hashes": [
+   {
+    "audit_file": "audita.txt",
+    "entry": 1,
+    "dimensions": "8K * 40",
+    "md5": "e3dc8a5e6b76ab7f28e0a8dd3b869528",
+    "latest": false,
+    "matches_files": [
+     "ser"
+    ]
+   },
+   {
+    "audit_file": "audita.txt",
+    "entry": 2,
+    "dimensions": "8K * 40",
+    "md5": "e3dc8a5e6b76ab7f28e0a8dd3b869528",
+    "latest": true,
+    "matches_files": [
+     "ser"
+    ]
+   },
+   {
+    "audit_file": "pdata/1/auditp.txt",
+    "entry": 1,
+    "dimensions": "8K * 40",
+    "md5": "e3dc8a5e6b76ab7f28e0a8dd3b869528",
+    "latest": false,
+    "matches_files": []
+   },
+   {
+    "audit_file": "pdata/1/auditp.txt",
+    "entry": 2,
+    "dimensions": "8K * 40",
+    "md5": "e3dc8a5e6b76ab7f28e0a8dd3b869528",
+    "latest": false,
+    "matches_files": []
+   },
+   {
+    "audit_file": "pdata/1/auditp.txt",
+    "entry": 3,
+    "dimensions": "16K * 256",
+    "md5": "53399f221fae79297f66b92cf32f8f7c",
+    "latest": false,
+    "matches_files": []
+   },
+   {
+    "audit_file": "pdata/1/auditp.txt",
+    "entry": 4,
+    "dimensions": "16K * 256",
+    "md5": "fa71d285def31cf948aacb8ad15c0d9b",
+    "latest": false,
+    "matches_files": []
+   },
+   {
+    "audit_file": "pdata/1/auditp.txt",
+    "entry": 5,
+    "dimensions": "16K * 256",
+    "md5": "c4a8306b8c8318371632b1a4f0c1db46",
+    "latest": false,
+    "matches_files": []
+   },
+   {
+    "audit_file": "pdata/1/auditp.txt",
+    "entry": 6,
+    "dimensions": "16K * 256",
+    "md5": "7080a242330503650820e2bc2e7f267d",
+    "latest": true,
+    "matches_files": [
+     "pdata/1/2rr"
+    ]
+   }
+  ],
+  "audit_self_hashes": [
+   {
+    "file": "audita.txt",
+    "declared_md5": "95627ad77e14ecb80e1e9ca7a47fbb25",
+    "computed_md5": "95627ad77e14ecb80e1e9ca7a47fbb25",
+    "match": true,
+    "covers": "all bytes before \"##END=\", with LF line endings",
+    "line_endings": "LF"
+   },
+   {
+    "file": "pdata/1/auditp.txt",
+    "declared_md5": "fca280e7bdf475ff1cd8cbde7afa4035",
+    "computed_md5": "fca280e7bdf475ff1cd8cbde7afa4035",
+    "match": true,
+    "covers": "all bytes before \"##END=\", with LF line endings",
+    "line_endings": "LF"
+   }
+  ],
+  "warnings": []
+ },
+ "files": [
+  {
+   "path": "EA",
+   "size": 490,
+   "sha256": "69c96c5d5ad971f6b86c3c2443a47faa8dd9403ee42c39d0b62f33ff846283bf",
+   "role": "gradient_shape",
+   "format": "jcamp_shape"
+  },
+  {
+   "path": "acqu",
+   "size": 8638,
+   "sha256": "d64a7d8c258e9945f7db4ae07210c5c73f626a8474808574199266ed769f6d04",
+   "role": "acquisition_parameters",
+   "format": "jcamp_parameters"
+  },
+  {
+   "path": "acqu2",
+   "size": 579,
+   "sha256": "6c65606e831d208ae67d5c0651be668dfed7ef07c63b768a26fd56b2e8723814",
+   "role": "acquisition_parameters",
+   "format": "jcamp_parameters"
+  },
+  {
+   "path": "acqu2s",
+   "size": 563,
+   "sha256": "7f3af12c57425f6fcceb0c64ccf4cd5dcb2915e6ed586ddfa998e1056e03813c",
+   "role": "acquisition_status_parameters",
+   "format": "jcamp_parameters"
+  },
+  {
+   "path": "acqum",
+   "size": 810,
+   "sha256": "0167d8b4a472b0695b732fc4086fd3247526f8b51906e54cf890cb056b597753",
+   "role": "acquisition_method_parameters",
+   "format": "jcamp_parameters"
+  },
+  {
+   "path": "acqus",
+   "size": 8827,
+   "sha256": "4149832bf8321b70d53805c4b22fc019f32fa2c26ccb96f8f72d15ce93d70d5f",
+   "role": "acquisition_status_parameters",
+   "format": "jcamp_parameters"
+  },
+  {
+   "path": "audita.txt",
+   "size": 897,
+   "sha256": "b3109f31f871c67297b9a50e820042bd9698d2410ec917d7ca69b900e67fe313",
+   "role": "acquisition_audit_trail",
+   "format": "jcamp_audit"
+  },
+  {
+   "path": "format.temp",
+   "size": 3615,
+   "sha256": "b8ef03d27fe85beceb9d2148778047028ab59330e5584dd1561cdd9ad49d68ef",
+   "role": "parameter_editor_format",
+   "format": "format_temp"
+  },
+  {
+   "path": "fq1list",
+   "size": 4622,
+   "sha256": "506b4945391edbf5cfaeaa186695385cbe4364735140c433214618e5e2ef68a9",
+   "role": "frequency_list",
+   "format": "frequency_list"
+  },
+  {
+   "path": "gpnam1",
+   "size": 1768,
+   "sha256": "bbf72e8c1de6ded495cfa4ffaf265c77895a2592577593c91012c72c1df7b1a0",
+   "role": "gradient_shape",
+   "format": "jcamp_shape"
+  },
+  {
+   "path": "gpnam2",
+   "size": 1768,
+   "sha256": "bbf72e8c1de6ded495cfa4ffaf265c77895a2592577593c91012c72c1df7b1a0",
+   "role": "gradient_shape",
+   "format": "jcamp_shape"
+  },
+  {
+   "path": "gradient_calib",
+   "size": 22,
+   "sha256": "cb742b5225af9c04c2ebae4292bffd34252a27721b146b3d93e4680d4cfcc33c",
+   "role": "gradient_calibration",
+   "format": "gradient_calib"
+  },
+  {
+   "path": "pdata/1/2rr",
+   "size": 16777216,
+   "sha256": "adff6a668fd89aec00b572be061c110228d416732a2a585567f122f96e6829dc",
+   "role": "processed_data_2d",
+   "format": "bruker_processed_binary",
+   "binary": {
+    "layout": "bruker_processed_submatrix",
+    "value_type": "int32",
+    "byte_order": "little",
+    "numpy_dtype": "<i4",
+    "shape": [
+     256,
+     16384
+    ],
+    "axis_order": "slowest-to-fastest; last axis = direct dimension (F2)",
+    "intensity_scale": {
+     "nc_proc": -1,
+     "factor": 0.5,
+     "rule": "true intensity = stored value * 2**NC_proc"
+    },
+    "submatrix_shape": [
+     256,
+     16384
+    ],
+    "submatrix_grid": [
+     1,
+     1
+    ],
+    "tiled": false,
+    "component": {
+     "F2": "real",
+     "F1": "real",
+     "code": "RR"
+    },
+    "statistics": {
+     "points": 4194304,
+     "min": -1793.5,
+     "max": 163519558.5,
+     "mean": 9976.086611270905,
+     "nonfinite": 0
+    }
+   }
+  },
+  {
+   "path": "pdata/1/auditp.txt",
+   "size": 1867,
+   "sha256": "9a2a91e67778b99b6a4b064dd482b34fc9461a87c05603dde109bac6c4b0fdb5",
+   "role": "processing_audit_trail",
+   "format": "jcamp_audit"
+  },
+  {
+   "path": "pdata/1/clevels",
+   "size": 1131,
+   "sha256": "36ca2836eec678aed677f09ec4f4b63f29676228ec71fcfc998597d5d5fac260",
+   "role": "contour_levels",
+   "format": "jcamp_parameters"
+  },
+  {
+   "path": "pdata/1/eretic",
+   "size": 1002,
+   "sha256": "563045186c9f1f9107f258a43a9eb036f4814ea686aa2f98b2722ca475bd718f",
+   "role": "eretic_quantification_parameters",
+   "format": "jcamp_parameters"
+  },
+  {
+   "path": "pdata/1/outd",
+   "size": 499,
+   "sha256": "6d3d0e37770671dfb9bb61706f0d995853634e0e5cfcc5bfd3af54527404599e",
+   "role": "output_device_parameters",
+   "format": "jcamp_parameters"
+  },
+  {
+   "path": "pdata/1/proc",
+   "size": 2184,
+   "sha256": "fea2a9050a59a0131629bd789cdc708ab631cf15cbadf25ad5896b2840085e3a",
+   "role": "processing_parameters",
+   "format": "jcamp_parameters"
+  },
+  {
+   "path": "pdata/1/proc2",
+   "size": 2090,
+   "sha256": "f58436e577822916c8d711b9351cd7946611ef7172c59b2829fb1f7add8b6b66",
+   "role": "processing_parameters",
+   "format": "jcamp_parameters"
+  },
+  {
+   "path": "pdata/1/proc2s",
+   "size": 2246,
+   "sha256": "1ceb20aebc9af60af077a950010aae9b2048c0be3934e651d4c70d37bafddb26",
+   "role": "processing_status_parameters",
+   "format": "jcamp_parameters"
+  },
+  {
+   "path": "pdata/1/procs",
+   "size": 2370,
+   "sha256": "c26c7c0e4337c52076179073097f440c9814a873241444791f91ee4b5861b1e3",
+   "role": "processing_status_parameters",
+   "format": "jcamp_parameters"
+  },
+  {
+   "path": "pdata/1/thumb.png",
+   "size": 9007,
+   "sha256": "9f9ca484914138710cdff870492e3a78751a676d2b5fbffac1f33e4d6f2527b6",
+   "role": "thumbnail_image",
+   "format": "png"
+  },
+  {
+   "path": "pdata/1/title",
+   "size": 48,
+   "sha256": "08befa2688b7f35ad39d5367e4bd450cf680203cdfcd29d28ec7c7266f11d8f3",
+   "role": "title",
+   "format": "text"
+  },
+  {
+   "path": "precom.output",
+   "size": 3982,
+   "sha256": "ccb93b066ed952873b1ed76edd63ed63743f04d6031b30c7bff99ef5a054e98e",
+   "role": "pulse_program_compiler_output",
+   "format": "precom_output"
+  },
+  {
+   "path": "prosol_History",
+   "size": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "role": "probe_solvent_history",
+   "format": "text"
+  },
+  {
+   "path": "pulseprogram",
+   "size": 3806,
+   "sha256": "154e3d5478bda778b325028a08cdcae97162f95c09d1fa3a2f5be6759e842042",
+   "role": "pulse_program",
+   "format": "pulse_program"
+  },
+  {
+   "path": "scon2",
+   "size": 631,
+   "sha256": "7f32f974e5be980a9d4f59fdc2a9260b402d57e3f9bd12e2af58ad42ed9c74c2",
+   "role": "spectrometer_constants",
+   "format": "jcamp_parameters"
+  },
+  {
+   "path": "ser",
+   "size": 1310720,
+   "sha256": "5420fd8ade7e2ae7f3a9c48619a101316e7dd2b9f7800c03aa22cf9712279619",
+   "role": "raw_data_nd",
+   "format": "bruker_raw_binary",
+   "binary": {
+    "layout": "bruker_raw_interleaved",
+    "value_type": "int32",
+    "byte_order": "little",
+    "numpy_dtype": "<i4",
+    "complex_interleaved": true,
+    "values_per_row": 8192,
+    "complex_points_per_row": 4096,
+    "row_bytes_stored": 32768,
+    "row_padding_bytes": 0,
+    "rows": 40,
+    "expected_rows": 40,
+    "acquired_rows": 40,
+    "shape_complex": [
+     40,
+     4096
+    ],
+    "axis_order": "slowest-to-fastest; last axis = direct dimension (F2) time domain",
+    "intensity_scale": {
+     "nc": -6,
+     "factor": 0.015625,
+     "rule": "true intensity = stored value * 2**NC (acqus NC)"
+    },
+    "statistics": {
+     "points": 163840,
+     "max_abs": 128512.28423011265,
+     "real_min": -101673.90625,
+     "real_max": 29836.921875,
+     "imag_min": -124662.25,
+     "imag_max": 89696.46875,
+     "all_zero_rows": 0
+    }
+   }
+  },
+  {
+   "path": "shimvalues",
+   "size": 2936,
+   "sha256": "674d68c5c7dba8e717ee4ac7bd80bfad064e6ed17e8d717f0606e96140faf636",
+   "role": "shim_values",
+   "format": "shimvalues"
+  },
+  {
+   "path": "specpar",
+   "size": 3947,
+   "sha256": "f20bd8ba3391440c4d1381c3ae4d650f72069f9e2438f49c31728b0ba63c9095",
+   "role": "spectrometer_parameters",
+   "format": "jcamp_parameters"
+  },
+  {
+   "path": "stanprogram3044",
+   "size": 1254,
+   "sha256": "e401e384a00f4cf52491b4ad61ac559647cd07338d90f0340f5ca39a265f6513",
+   "role": "auxiliary_pulse_program",
+   "format": "pulse_program"
+  },
+  {
+   "path": "uxnmr.info",
+   "size": 6116,
+   "sha256": "fe704fbe601d085a84826137973fe68ad5c225aa0a45e81bbcd84ced8527ed18",
+   "role": "spectrometer_configuration_summary",
+   "format": "uxnmr_info"
+  },
+  {
+   "path": "uxnmr.par",
+   "size": 26077,
+   "sha256": "3204414d594c93c25202c8c22561d9a883bab206a5975e059b9c111eb70d1e0c",
+   "role": "spectrometer_configuration_parameters",
+   "format": "jcamp_parameters"
+  },
+  {
+   "path": "vtc_pid_settings",
+   "size": 483,
+   "sha256": "49cc8980dd4e77bc0a28c6506671dbf0ef8fc812daedcdabbbd39070bb437929",
+   "role": "temperature_controller_settings",
+   "format": "vtc_pid"
+  }
+ ],
+ "_note": "Excerpt: file contents and parsed file details omitted, operator/host fields, titles, free-text audit comments and absolute paths removed. The full intermediate stores every file byte-exactly."
+}

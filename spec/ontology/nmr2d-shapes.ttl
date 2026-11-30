@@ -1,0 +1,151 @@
+# SHACL shapes for NMR experiment data sets described with the NMR2D structural model
+# (spec/ontology/nmr2d.ttl). Validate with the ontology as the ontology graph and RDFS
+# inference, e.g. pyshacl -s nmr2d-shapes.ttl -e nmr2d.ttl -i rdfs data.ttl
+#
+# The shapes state, as checkable constraints, the semantic rules of the nmrML 2D
+# extension that do not depend on the XML syntax (specification, section 6).
+
+@prefix sh:     <http://www.w3.org/ns/shacl#> .
+@prefix xsd:    <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdf:    <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:   <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix obo:    <http://purl.obolibrary.org/obo/> .
+@prefix nmr2d:  <https://w3id.org/nmrml/nmr2d/> .
+@prefix nmrcv:  <http://nmrML.org/nmrCV#> .
+@prefix shapes: <https://w3id.org/nmrml/nmr2d/shapes/> .
+
+shapes: sh:declare [ sh:prefix "nmr2d" ; sh:namespace "https://w3id.org/nmrml/nmr2d/"^^xsd:anyURI ] ,
+                   [ sh:prefix "rdf" ; sh:namespace "http://www.w3.org/1999/02/22-rdf-syntax-ns#"^^xsd:anyURI ] ,
+                   [ sh:prefix "obo" ; sh:namespace "http://purl.obolibrary.org/obo/"^^xsd:anyURI ] .
+
+# --- data set ---------------------------------------------------------------------------
+shapes:DatasetShape a sh:NodeShape ;
+    sh:targetClass nmr2d:NMR2D_0000100 ;
+    sh:property [ sh:path nmr2d:NMR2D_0003016 ; sh:name "dimensionality" ;
+                  sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:positiveInteger ; sh:maxInclusive 4 ] ;
+    sh:property [ sh:path nmr2d:NMR2D_0003011 ; sh:name "pulse program name" ;
+                  sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path nmr2d:NMR2D_0002011 ; sh:name "has raw data" ;
+                  sh:minCount 1 ; sh:maxCount 1 ; sh:class nmr2d:NMR2D_0000101 ] ;
+    sh:property [ sh:path nmr2d:NMR2D_0002007 ; sh:name "has source file" ;
+                  sh:minCount 1 ; sh:node shapes:SourceFileShape ] ;
+    sh:sparql [
+        sh:message "The raw data must have as many dimensions as the data set's dimensionality" ;
+        sh:prefixes shapes: ;
+        sh:select """SELECT $this WHERE {
+            $this nmr2d:NMR2D_0003016 ?d ; nmr2d:NMR2D_0002011 ?raw .
+            ?raw nmr2d:NMR2D_0002001 ?dim }
+            GROUP BY $this ?d HAVING (COUNT(DISTINCT ?dim) != ?d)""" ] .
+
+shapes:SourceFileShape a sh:NodeShape ;
+    sh:property [ sh:path nmr2d:NMR2D_0003013 ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path nmr2d:NMR2D_0003008 ; sh:minCount 1 ; sh:maxCount 1 ; sh:pattern "^[0-9a-f]{64}$" ] .
+
+# --- raw (time-domain) data ----------------------------------------------------------------
+shapes:RawDataShape a sh:NodeShape ;
+    sh:targetClass nmr2d:NMR2D_0000101 ;
+    sh:property [ sh:path nmr2d:NMR2D_0002001 ; sh:minCount 1 ;
+                  sh:qualifiedValueShape [ sh:class nmr2d:NMR2D_0000031 ] ;
+                  sh:qualifiedMinCount 1 ; sh:qualifiedMaxCount 1 ;
+                  sh:message "Raw data must have exactly one direct dimension" ] ;
+    sh:property [ sh:path nmr2d:NMR2D_0002001 ; sh:node shapes:TimeDomainDimensionShape ] .
+
+shapes:TimeDomainDimensionShape a sh:NodeShape ;
+    sh:property [ sh:path nmr2d:NMR2D_0003012 ; sh:minCount 1 ; sh:maxCount 1 ; sh:minExclusive 0 ] ;
+    sh:property [ sh:path nmr2d:NMR2D_0003004 ; sh:minCount 1 ; sh:maxCount 1 ; sh:minExclusive 0 ] ;
+    sh:property [ sh:path nmr2d:NMR2D_0003005 ; sh:minCount 1 ; sh:maxCount 1 ; sh:minExclusive 0 ] ;
+    sh:property [ sh:path nmr2d:NMR2D_0002002 ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ;
+                  sh:pattern "^http://purl.obolibrary.org/obo/CHEBI_" ] ;
+    sh:or ( [ sh:class nmr2d:NMR2D_0000031 ]
+            [ sh:and ( [ sh:class nmr2d:NMR2D_0000032 ]
+                       [ sh:path nmr2d:NMR2D_0002003 ; sh:minCount 1 ; sh:maxCount 1 ]
+                       [ sh:path nmr2d:NMR2D_0003014 ; sh:minCount 1 ; sh:maxCount 1 ; sh:minExclusive 0 ] ) ] ) ;
+    sh:message "An indirect time-domain dimension needs one encoding method and a positive evolution increment" .
+
+# --- spectra --------------------------------------------------------------------------------
+shapes:SpectrumDimensionShape a sh:NodeShape ;
+    sh:targetSubjectsOf nmr2d:NMR2D_0003002 ;
+    sh:property [ sh:path nmr2d:NMR2D_0003001 ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path nmr2d:NMR2D_0003003 ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:positiveInteger ] ;
+    sh:property [ sh:path nmr2d:NMR2D_0003004 ; sh:minCount 1 ; sh:maxCount 1 ; sh:minExclusive 0 ] ;
+    sh:property [ sh:path nmr2d:NMR2D_0003005 ; sh:minCount 1 ; sh:maxCount 1 ; sh:minExclusive 0 ] ;
+    sh:property [ sh:path nmr2d:NMR2D_0003006 ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:double ] ;
+    sh:property [ sh:path nmr2d:NMR2D_0003007 ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:double ] ;
+    sh:property [ sh:path nmr2d:NMR2D_0002010 ; sh:minCount 1 ; sh:maxCount 1 ;
+                  sh:in ( obo:UO_0000169 obo:UO_0000106 ) ;
+                  sh:message "The axis unit must be parts per million (UO:0000169) or hertz (UO:0000106)" ] ;
+    sh:property [ sh:path nmr2d:NMR2D_0002002 ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ] ;
+    sh:sparql [
+        sh:message "First and last axis values must differ by less than the spectral width (in the axis unit)" ;
+        sh:prefixes shapes: ;
+        sh:select """SELECT $this WHERE {
+            $this nmr2d:NMR2D_0003006 ?a ; nmr2d:NMR2D_0003007 ?b ; nmr2d:NMR2D_0003004 ?sw ;
+                  nmr2d:NMR2D_0003005 ?sf ; nmr2d:NMR2D_0002010 ?u .
+            BIND (IF(?u = obo:UO_0000106, ?sw, ?sw / ?sf) AS ?width)
+            FILTER (ABS(?a - ?b) > ?width * 1.000001) }""" ] .
+
+shapes:TwoDimensionalSpectrumShape a sh:NodeShape ;
+    sh:targetClass nmrcv:NMR:1400162 ;
+    sh:property [ sh:path nmr2d:NMR2D_0002001 ; sh:minCount 2 ; sh:maxCount 2 ;
+                  sh:message "A 2D spectrum has exactly two spectral dimensions" ] ;
+    sh:property [ sh:path nmr2d:NMR2D_0002001 ;
+                  sh:qualifiedValueShape [ sh:class nmr2d:NMR2D_0000031 ] ;
+                  sh:qualifiedMinCount 1 ; sh:qualifiedMaxCount 1 ;
+                  sh:message "A 2D spectrum has exactly one direct dimension" ] ;
+    sh:property [ sh:path nmr2d:NMR2D_0002006 ; sh:hasValue nmr2d:NMR2D_0000041 ;
+                  sh:message "A 2D spectrum always stores its real-real component" ] ;
+    sh:sparql [
+        sh:message "Each array axis index is used by exactly one spectral dimension" ;
+        sh:prefixes shapes: ;
+        sh:select """SELECT $this ?ax WHERE {
+            $this nmr2d:NMR2D_0002001 ?d1 , ?d2 .
+            ?d1 nmr2d:NMR2D_0003002 ?ax . ?d2 nmr2d:NMR2D_0003002 ?ax .
+            FILTER (?d1 != ?d2) }""" ] .
+
+shapes:HeteronuclearSpectrumShape a sh:NodeShape ;
+    sh:targetClass nmrcv:NMR:1000121 , nmrcv:NMR:1000107 ;
+    sh:sparql [
+        sh:message "A heteronuclear spectrum must observe different nuclei in its two dimensions" ;
+        sh:prefixes shapes: ;
+        sh:select """SELECT $this WHERE {
+            $this nmr2d:NMR2D_0002001 ?d1 , ?d2 .
+            ?d1 a nmr2d:NMR2D_0000031 ; nmr2d:NMR2D_0002002 ?n .
+            ?d2 a nmr2d:NMR2D_0000032 ; nmr2d:NMR2D_0002002 ?n . }""" ] .
+
+shapes:HomonuclearSpectrumShape a sh:NodeShape ;
+    sh:targetClass nmrcv:NMR:1000120 , nmrcv:NMR:1000086 ;
+    sh:sparql [
+        sh:message "A homonuclear spectrum must observe the same nucleus in both dimensions" ;
+        sh:prefixes shapes: ;
+        sh:select """SELECT $this WHERE {
+            $this nmr2d:NMR2D_0002001 ?d1 , ?d2 .
+            ?d1 a nmr2d:NMR2D_0000031 ; nmr2d:NMR2D_0002002 ?n1 .
+            ?d2 a nmr2d:NMR2D_0000032 ; nmr2d:NMR2D_0002002 ?n2 .
+            FILTER (?n1 != ?n2) }""" ] .
+
+shapes:HSQCSpectrumShape a sh:NodeShape ;
+    sh:targetClass nmrcv:NMR:1000107 ;
+    sh:sparql [
+        sh:message "An HSQC spectrum detects 1H directly and 13C or 15N indirectly" ;
+        sh:prefixes shapes: ;
+        sh:select """SELECT $this WHERE {
+            $this nmr2d:NMR2D_0002001 ?d1 , ?d2 .
+            ?d1 a nmr2d:NMR2D_0000031 ; nmr2d:NMR2D_0002002 ?n1 .
+            ?d2 a nmr2d:NMR2D_0000032 ; nmr2d:NMR2D_0002002 ?n2 .
+            FILTER (?n1 != obo:CHEBI_29236 || (?n2 != obo:CHEBI_36928 && ?n2 != obo:CHEBI_36934)) }""" ] .
+
+shapes:JResolvedSpectrumShape a sh:NodeShape ;
+    sh:targetClass nmrcv:NMR:1000086 ;
+    sh:sparql [
+        sh:message "The indirect (J) dimension of a J-resolved spectrum has a hertz axis" ;
+        sh:prefixes shapes: ;
+        sh:select """SELECT $this WHERE {
+            $this nmr2d:NMR2D_0002001 ?d .
+            ?d a nmr2d:NMR2D_0000032 ; nmr2d:NMR2D_0002010 ?u .
+            FILTER (?u != obo:UO_0000106) }""" ] .
+
+shapes:ProjectionShape a sh:NodeShape ;
+    sh:targetSubjectsOf nmr2d:NMR2D_0002008 ;
+    sh:class nmrcv:NMR:1400161 ;
+    sh:property [ sh:path nmr2d:NMR2D_0002008 ; sh:minCount 1 ; sh:maxCount 1 ; sh:class nmrcv:NMR:1400162 ;
+                  sh:message "A projection is a 1D spectrum derived from exactly one 2D spectrum" ] .

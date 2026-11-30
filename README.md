@@ -1,86 +1,211 @@
-# 2D nmrML Generator
+# nmrml2d: 2D NMR data in nmrML
 
-Generate 2D NMR spectra as [nmrML](https://nmrml.org) files that [JSpectraViewer](https://github.com/JasonZhai-9936/JSV2) (and the jsv2 library) can display. This is the 2D nmrML Generator from the JSpectraViewer website as a standalone tool, with a web page that looks like the website's, a command line and a Python API.
+A specification and reference implementation for storing two-dimensional NMR data in [nmrML](https://nmrml.org), the open data standard for NMR endorsed by the Metabolomics Standards Initiative.
 
-Two ways to make a file:
+- **Specification:** [`spec/nmrML-2D-specification.md`](spec/nmrML-2D-specification.md). It defines a backward-compatible XML Schema extension of nmrML 1.0.rc1, an OWL vocabulary of new terms (NMR2D) aligned with nmrCV, CV mapping rules, SHACL shapes and a JSON Schema.
+- **Software:** the `nmrml2d` Python package. It parses Bruker TopSpin experiment folders, Agilent/Varian VnmrJ `.fid` folders and JCAMP-DX files (JEOL Delta, MestReNova and other exporters) into a lossless JSON intermediate, writes nmrML from it and validates the result.
+- **Real-world test bed:** [`spec/survey/npmrd-survey.md`](spec/survey/npmrd-survey.md): statistics of the 32,660 released NP-MRD deposits (formats, software versions, encodings, completeness, defects, duplicates) and the conversion of a 708-deposit test corpus.
 
-| Input | Output |
-|---|---|
-| An assigned 1D ¹H nmrML file and an assigned 1D ¹³C nmrML file of the same compound | A **predicted ¹H-¹³C HSQC**: each assigned carbon with bonded hydrogens gives one cross peak at the shifts of those hydrogens and that carbon. Quaternary carbons give none. The structure and the cross-peak assignments are written into the file. |
-| One 2D COSY or HSQC dataset, raw FID or processed spectrum: a zipped Bruker or Agilent/Varian experiment folder, an NMRPipe `.ft2` or a Sparky `.ucsf` | The spectrum processed with [nmrglue](https://www.nmrglue.com/): Fourier transform, phasing, solvent filter and, for noisy spectra, noise suppression. |
+1D data with raw data stay standard: such an experiment is written as an nmrML 1.0.rc1 document that validates against the official schema. 2D experiments, and sources without raw data (spectrum-only JCAMP-DX exports), use the extension.
+
+Status: first public beta, `nmrml2d` 0.1.0b1 (schema `1.1.0-draft.1`, vocabulary `0.1.0`), for community review. The schema, the vocabulary IRIs and the JSON intermediate may still change before 1.0. Please report problems and suggestions as GitHub issues.
 
 ## Install
 
-Python 3.9 or newer.
+Use the `nmrML2D` conda environment, for running and for development (the package is installed in editable mode):
 
 ```bash
-git clone <this repository> nmrml-2d-generator
-cd nmrml-2d-generator
-python3 -m venv .venv
-.venv/bin/pip install -e .
+conda env create -f environment.yml      # from the repository root; creates the env "nmrML2D"
+conda activate nmrML2D
+nmrml2d --help
 ```
 
-## Web page
+After changing dependencies in `environment.yml`: `conda env update -n nmrML2D -f environment.yml --prune`.
+Without conda: `pip install -e '.[test]'` (Python 3.9 or newer; the core needs only numpy; validation needs lxml; CV checks, RDF and SHACL need rdflib and pyshacl).
+
+## Quick start: convert a dataset
+
+The folder names below (`24001220`, `24001225`) are those of the Bruker reference datasets described in the specification (section 15); the datasets themselves are not distributed with this repository, so point the commands at your own data.
 
 ```bash
-.venv/bin/nmr2d app
+nmrml2d convert path/to/CSF_2D/24001220                       # 1D -> ./24001220.nmrML
+nmrml2d convert path/to/CSF_2D/24001225                       # 2D -> ./24001225.2D.nmrML
+nmrml2d convert path/to/CSF_2D/24001225 -o out/ --json out/   # -> out/24001225.2D.nmrML and keep out/24001225.json
+nmrml2d convert path/to/gHSQCAD.fid                           # Agilent/Varian VnmrJ folder (procpar + fid)
+nmrml2d convert path/to/spectrum.jdx                          # JCAMP-DX file: a spectrum-only document
+nmrml2d batch path/to/deposits -o out/                        # every dataset found below a folder
 ```
 
-This opens the page in your browser (at http://localhost:8501). Choose the input, upload the files, click **Generate**, then **Download nmrML**. Open the downloaded file in JSpectraViewer as a "2D NMR Spectrum" to view it.
+`convert` takes one dataset and detects its format: a Bruker experiment folder (holding `acqus`), an Agilent/Varian `.fid` folder (holding `procpar`), or a JCAMP-DX file (or a folder holding one). It writes a validated nmrML file whose extension follows the data:
 
-To run it from the repository folder instead: `.venv/bin/streamlit run streamlit_app.py`. The page can also be hosted on [Streamlit Community Cloud](https://streamlit.io/cloud) from this repository (main file `streamlit_app.py`). Set the environment variable `JSPECTRAVIEWER_URL` to change where the page's JSpectraViewer links point.
+| Data | File | Content |
+|---|---|---|
+| 1D | `<name>.nmrML` | standard nmrML 1.0.rc1 (official schema, released vocabularies) |
+| 2D | `<name>.2D.nmrML` | nmrML 2D extension. The file keeps the `.nmrML` extension because the 2D schema is a superset of nmrML 1.0.rc1, so nmrML-aware tools and file filters recognise it; the `.2D` infix marks the 2D extension. |
+| 1D without raw data | `<name>.nmrML` | nmrML extension version (1.0.rc1 requires an FID); declares *raw data not available* (rule S-12) |
 
-## Command line
+The steps are:
 
-```bash
-# Predicted HSQC from assigned 1D 1H and 13C nmrML files
-nmr2d predict HMDB0000001_1H.nmrML HMDB0000001_13C.nmrML -o out/
+1. **parse** the folder into the lossless intermediate JSON;
+2. **write** the nmrML document (nmrML 1.0.rc1 for a 1D dataset, the nmrML 2D extension for a 2D dataset);
+3. **validate** it (schema, CV terms, 2D rules, array checksums);
+4. **move** it into place. An output file only ever appears complete and valid, and an existing file is replaced only by a successful run.
 
-# A 2D dataset (zip, experiment folder, .ft2 or .ucsf)
-nmr2d dataset hsqc_experiment.zip -o hsqc.nmrML
-```
+What is left behind:
 
-Options for `dataset`:
+| | Success | Failure |
+|---|---|---|
+| `<name>.nmrML` / `<name>.2D.nmrML` | written | not written (an existing file is left unchanged) |
+| intermediate JSON | kept only with `--json PATH`; otherwise deleted | always kept: at `--json PATH`, or as `<name>.json` next to the output (a dated name if that file exists) |
+| log | only with `--log PATH` | `<name>.log` next to the output (or `--log PATH`): every stage, the stage that failed, the errors, and the command to retry from the JSON |
 
 | Option | Effect |
 |---|---|
-| `--phase-sensitive` | Phase-sensitive spectrum instead of magnitude mode. Magnitude mode is the default because it is the most reliable for raw FIDs and COSY. |
-| `--reverse-f1` | Mirror the indirect (F1) dimension, for data whose F1 sign convention is the opposite of what was assumed. |
-| `--noise auto\|on\|off` | Noise suppression (see below). The default is `auto`. |
-| `--no-solvent-filter` | Keep the solvent signal at the ¹H carrier. |
+| `-o PATH` | Output name, or a folder (existing, or ending in `/`). The extension is chosen from the data: `-o hsqc.nmrML` for a 2D dataset gives `hsqc.2D.nmrML`. |
+| `--json PATH` | Keep the intermediate JSON (file or folder) |
+| `--log PATH` | Always write the log |
+| `--dictionary CSV` | Sample and experiment labels from a CSV laid out like `nmr_types.csv` (samples as columns, experiment types as rows, folder names in the cells), checked against the pulse program |
+| `--strict` | Fail when an integrity check of the **source data** fails (e.g. a raw file that no longer matches its acquisition checksum); without it these are warnings. The generated document is still validated either way. |
+| `--components real` | 2D: write only the real/real spectrum instead of all hypercomplex quadrants |
+| `--no-validate`, `--no-vendor-params`, `-q` | Skip validation; leave vendor parameters out; no progress messages |
 
-## Python
+Exit status: 0 on success, 1 on failure.
 
-```python
-from nmr2d import generate_predicted, generate_from_dataset
+Many datasets at once: `nmrml2d batch path/to/CSF_2D -o out --dictionary path/to/CSF_2D/nmr_types.csv` converts every experiment folder under `CSF_2D` with the same rules (`--keep-json` keeps every JSON, `--rdf` adds JSON-LD metadata) and writes `out/summary.json`.
 
-result = generate_predicted('HMDB0000001_1H.nmrML', 'HMDB0000001_13C.nmrML')
-open(result.file_name, 'w').write(result.nmrml)          # also: result.summary
+## Viewing the results
 
-result = generate_from_dataset('hsqc_experiment.zip', magnitude=True, noise='auto')
-print(result.summary, result.notes)
+```bash
+nmrml2d view out/                                             # every .nmrML under out/, in the browser
+nmrml2d view 24001225.2D.nmrML                                # one file
 ```
 
-The lower-level pieces are importable too: `read_1d_nmrml`, `predict_hsqc`, `process_dataset` and `build_2d_nmrml`.
+`nmrml2d view` serves a single self-contained page (`src/nmrml2d/viewer/nmrml-viewer.html`: no external scripts, styles or fonts; the server uses only the Python standard library) on 127.0.0.1 and opens it in the default browser. The page decodes the arrays itself (base64, zlib, little-endian numbers) and shows:
 
-## How the output relates to the JSpectraViewer website
+- the raw FID: real, imaginary and magnitude against time; for 2D data one row at a time or all rows as a log-scaled map, where rows that were allocated but never acquired show as background; and a magnitude FFT preview, referenced in ppm from the vendor parameters when the file has them (Bruker BF1, VnmrJ rfl/rfp/reffrq). The preview is for a quick look and is not the processing stored in the file;
+- processed spectra: 1D spectra and projections as line plots, and 2D spectra as contour plots (positive and negative levels, any stored component RR/RI/IR/II, adjustable contour floor);
+- a summary of the metadata, the vendor parameters with a filter, the XML tree, and a check of every binary array (encodedLength and, where declared, SHA-256).
 
-The same files give the same results as the website:
+Drag to zoom, Shift-drag to pan, wheel for the vertical scale (contour floor in 2D), double-click to reset. The page also works without the server: open `nmrml-viewer.html` in a browser and drop a file on it. Files are read in the browser and not uploaded. It reads nmrML 1.0.rc1 files from other writers too.
 
-- **Predicted HSQC:** a port of jsv2's `predict_hsqc`. On the real HMDB0000001 ¹H and ¹³C files it gives jsv2's 6 cross peaks, axes and structure exactly. The nmrML text is identical apart from 85 of the 524,288 intensities, which differ in their last binary digit (relative difference 1.5×10⁻¹⁶) because JavaScript's `Math.exp` rounds a few values differently.
-- **2D datasets:** the same processing code as the website, and the same nmrML writer, which reproduces jsv2's output byte for byte, including JavaScript's number formatting.
-- **Reading 1D nmrML:** follows jsv2's `DataParser`. Spectra are interleaved (ppm, intensity) pairs, as in HMDB and NP-MRD files. Only the needed sections are parsed, because real files are often not well-formed XML as a whole (for example an unclosed `<cv>` tag). Unlike jsv2, zlib-compressed spectra are also read.
+## Individual steps
 
-## Notes on 2D processing
+```bash
+nmrml2d parse   path/to/24001225 -o 24001225.json            # lossless JSON intermediate
+nmrml2d restore 24001225.json -o restored/                    # rebuild the folder, byte for byte
+nmrml2d nmrml   24001225.json                                 # nmrML from the intermediate -> 24001225.2D.nmrML
+nmrml2d validate 24001225.2D.nmrML --deep                     # schema + CV terms + 2D semantic rules + array checksums
+nmrml2d rdf     24001225.json -o 24001225.jsonld --validate   # FAIR metadata, checked with SHACL
+```
 
-- **Bruker:** processed data (`pdata/N/2rr`) is used when present, with TopSpin's referenced axes. Otherwise the raw `ser` is processed. Sign conventions were checked on a real Echo-Antiecho HSQC (HMDB0000001), where the six known cross peaks are the strongest signals. Raw uploads have no TopSpin referencing (SR), so their axes can be off by about 0.1 ppm (¹H) and 2 ppm (¹³C).
-- **Agilent/Varian:** axes come from `procpar` (checked on a real HMDB 1D FID). FID pairs are combined with the file's own `f1coef` recipe. The direction of the indirect axis has not been checked on a real 2D file; if a spectrum looks mirrored top to bottom, use `--reverse-f1`.
-- **Noise suppression (`auto`):** JSpectraViewer draws its lowest contour at one standard deviation of the spectrum, which on a noisy spectrum falls inside the noise and covers the plot in contours. The noise level is estimated robustly (median and median absolute deviation). Only when that lowest contour would be less than 5 noise standard deviations above the baseline is that 5-sigma floor removed, keeping each point's sign. Noise drops to zero, peaks keep their shape, and clean spectra are returned unchanged. Real peaks weaker than about 5× the noise are removed too; use `--noise off` if a faint peak matters.
+`parse --binary external` writes binary files next to the JSON instead of inside it. `python -m nmrml2d` works like `nmrml2d`.
 
+From Python:
 
-## Citation
+```python
+from nmrml2d.convert import convert_dataset
+r = convert_dataset('CSF_2D/24001225', output='out/', dictionary='CSF_2D/nmr_types.csv')
+print(r.ok, r.output, r.json, r.log, r.failed_stage, r.integrity_failures)
 
-If you use this tool, please cite JSpectraViewer:
+# or step by step
+from nmrml2d.bruker import parse_dataset, load_dictionary
+from nmrml2d.nmrml import write_nmrml
+from nmrml2d.nmrml.validate import validate_nmrml
 
-> JSpectraViewer: A web-based interactive visualization tool for metabolomics research.
-> Sukanta Saha, Jason Zhai, Vasuk Gautam, Harrison Peters, Jason Grant, Mark Berjanskii, Eponine Oler, Krishna M. Kovur, Prashanthi Kovur, David S. Wishart.
+doc = parse_dataset('CSF_2D/24001225', context=load_dictionary('CSF_2D/nmr_types.csv')['24001225'])
+xml = write_nmrml(doc)
+report = validate_nmrml(xml, deep=True)
+print(report.schema, report.ok, report.errors)
+```
+
+## What the parsers do
+
+The JSON intermediate keeps **every file byte-exactly**: text as text, everything else as base64 (zlib-compressed). It also parses everything it can understand. For Bruker data:
+- JCAMP-DX parameter files, with typed values, comments, provenance and order;
+- RF and gradient shapes, pulse programs (including parameter definitions and literature references) and audit trails;
+- spectrometer configuration, shim values and frequency lists;
+- binary data: type, byte order, shape, row padding, submatrix tiling, intensity scaling, hypercomplex component and statistics.
+
+For Agilent/Varian data: every procpar parameter (re-formatting reproduces the file byte for byte), the fid header and block headers (aborted and stopped acquisitions), the acquisition log. For JCAMP-DX: every block and label, NTUPLES pages, all ASDF compression forms with the checkpoint rule, the vendor parameter files that exporters embed, and exporter defects (JEOL interleaved rows, missing checkpoints, 32-bit overflow, off-by-one axes), which are repaired only on evidence and reported.
+
+On top of that sits a vendor-neutral description (dimensions, nuclei, quadrature detection, sampling, axes, processing, history). Every derived value names the vendor parameter it came from. Personal names, hosts and paths are listed in `source.private_fields` and not copied into nmrML; for Bruker data the sample barcode (`AUTOPOS`), free-text parameters, user comments in audit trails and absolute paths are left out (specification section 7.6). Spectrum titles are copied as written, so check them before sharing a document. The JSON intermediate is lossless and keeps everything: treat it as private.
+
+Integrity is checked, not assumed:
+- file sizes against parameters;
+- every TopSpin audit-trail data MD5 against the binary files;
+- each audit file's own MD5;
+- the dictionary's experiment label against the pulse program.
+
+On the CSF_2D reference data this found one damaged raw file. In HC_rep, 997 of 1536 FIDs in `ser` are zero and the file no longer matches its acquisition checksum, while its processed spectrum is intact. On NP-MRD deposits it reports stopped and truncated acquisitions, non-uniformly sampled data without their schedule, altered audit trails and exporter defects (see the survey).
+
+## The 2D extension in brief
+
+nmrML 1.0.rc1 has placeholder multidimensional types but no way to give a 2D spectrum's shape, its second axis or its hypercomplex components. The extension adds, without breaking any 1.0.rc1 document:
+
+| Addition | Purpose |
+|---|---|
+| `arrayShape`, `dataComponent`, `sha256` on binary arrays | Shape (row-major, direct dimension last), RR/RI/IR/II component, integrity |
+| `spectrumDimensionList/spectrumDimension` | Per-dimension nucleus, axis (ppm or Hz), reference frequency, spectral width, link to the acquisition dimension |
+| `additionalSpectrumDataArray`, `intensityValueType` | All hypercomplex quadrants; real / magnitude / power |
+| `encodingMethod`, `dwellTime`, `id`, `label` on acquisition dimensions | Quadrature detection per dimension, t1 increment |
+| spectrum lists mixing 1D and 2D; `spectralProjectionParameterSet` | Projections and reference spectra next to the 2D spectrum |
+| `crossPeakList`, `crossPeakAssignment` | 2D peaks with one position and atom set per dimension |
+| `processingStepList` | Processing history with vendor checksums |
+| fidData optional (spectrum-only documents) | Sources without raw data, e.g. JCAMP-DX exports (rule S-12) |
+| 81 new terms (NMR2D) | 2D spectrum and pulse-sequence types (incl. H2BC, ADEQUATE, HSQMBC, NOAH), States/QF/DQD detection, dimensions, components, 2D processing, vendor files, 2D parameters, cross peaks, sampling schedules, quality checks |
+
+## Validation
+
+`nmrml2d validate` checks three layers:
+1. **XML Schema:** the official 1.0.rc1 schema for 1D documents, `spec/schema/nmrML-2D.xsd` for 2D documents.
+2. **Terms:** every term exists with its label in nmrCV 1.1.0 + NMR2D, and the CV mapping rules hold.
+3. **Semantic rules S-1 to S-12:** shapes, dimensions, components, axes, references and spectrum-only documents. With `--deep`, every array is also decoded and its size and SHA-256 checked.
+
+`nmrml2d rdf --validate` adds SHACL validation of the metadata.
+
+## Tests
+
+```bash
+conda activate nmrML2D
+NMRML2D_TEST_DATA=../CSF_2D python -m pytest
+```
+
+Tests that need the example datasets are skipped when `NMRML2D_TEST_DATA` (default `../CSF_2D`) is missing; the Agilent/Varian and JCAMP-DX tests use NP-MRD deposits from `NMRML2D_NPMRD_DATA` and are skipped without it. Neither collection is part of this repository (the Bruker datasets were shared by collaborators; NP-MRD deposits can be downloaded from [np-mrd.org](https://np-mrd.org)). Without them about 100 tests still run: the schema, ontology, mapping rules, small upstream fixtures, the viewer and the unit tests. The suite checks:
+- the byte-exact round trip of every dataset;
+- validity of every output;
+- exact equality of nmrML arrays with the vendor data, and of decoded Varian and JCAMP-DX arrays with nmrglue;
+- that broken documents and inconsistent metadata are rejected;
+- that the extension schema still accepts nmrML 1.0.rc1 examples;
+- that the schema, ontology, mapping rules and code agree.
+
+## Repository layout
+
+```
+spec/
+  nmrML-2D-specification.md        the specification
+  schema/nmrML-2D.xsd              extension schema (generated by spec/tools/build_schema.py)
+  ontology/nmr2d.ttl, nmr2d.owl    NMR2D vocabulary and structural model (OWL 2)
+  ontology/nmr2d-shapes.ttl        SHACL shapes
+  ontology/nmr2d-cv-mapping.xml    CV mapping rules (PSI CvMapping format)
+  json-schema/                     JSON Schema of the intermediate
+  survey/npmrd-survey.md           statistics of the NP-MRD deposits and the corpus conversion
+  examples/                        abridged nmrML, intermediate excerpts and JSON-LD
+  upstream/                        official nmrML 1.0.rc1 schema, CvMapping.xsd, nmrCV 1.1.0 (unchanged)
+  tools/                           build scripts for the schema, ontology export and examples
+environment.yml                    conda environment nmrML2D (runtime + development)
+src/nmrml2d/
+  bruker/     Bruker parser (jcampdx, textformats, binary, vocab, model, reader, restore)
+  varian/     Agilent/Varian VnmrJ parser (procpar, fid, log, model, reader)
+  jcampdx_nmr/ JCAMP-DX NMR parser (ASDF decoder, blocks and NTUPLES, embedded files, model, reader)
+  formats.py  format detection and dispatch
+  nmrml/      writer, vendor adapters, validator, CV terms, vocabulary hierarchy
+  semantic/   RDF / JSON-LD export and SHACL validation
+  convert.py  convert / batch: staged conversion, intermediate JSON lifecycle, failure logs
+  viewer/     nmrml2d view: the self-contained viewer page and its local server
+  cli.py      the nmrml2d command
+tests/
+```
+
+## Licence
+
+Code and schema: MIT ([`LICENSE`](LICENSE)). Specification text and vocabulary: CC BY 4.0 ([`spec/LICENSE`](spec/LICENSE)). Files in `spec/upstream/` and `tests/fixtures/upstream/` are from the nmrML project (MIT, see `spec/upstream/LICENSE-nmrML`).

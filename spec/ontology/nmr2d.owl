@@ -1,0 +1,1010 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rdf:RDF
+  xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+  xmlns:obo="http://purl.obolibrary.org/obo/"
+  xmlns:skos="http://www.w3.org/2004/02/skos/core#"
+  xmlns:vann="http://purl.org/vocab/vann/"
+  xmlns:dcterms="http://purl.org/dc/terms/"
+  xmlns:owl="http://www.w3.org/2002/07/owl#"
+  xmlns:oboInOwl="http://www.geneontology.org/formats/oboInOwl#"
+  xmlns:nmr2d="https://w3id.org/nmrml/nmr2d/"
+  xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+>
+  <owl:Class rdf:about="https://w3id.org/nmrml/nmr2d/NMR2D_0000021">
+    <rdfs:label xml:lang="en">single-channel detection</rdfs:label>
+    <oboInOwl:id>NMR2D:0000021</oboInOwl:id>
+    <rdfs:subClassOf rdf:resource="http://nmrML.org/nmrCV#NMR:1400048"/>
+    <obo:IAO_0000115 xml:lang="en">Detection of one signal component per time point without frequency-sign discrimination; in an indirect dimension the data are usually displayed in magnitude mode (e.g. J-resolved and magnitude COSY spectra).</obo:IAO_0000115>
+    <obo:IAO_0000118 xml:lang="en">QF</obo:IAO_0000118>
+    <nmr2d:brukerParameter>FnMODE = QF (1); MC2 = QF (0); AQ_mod = qf (0)</nmr2d:brukerParameter>
+    <obo:IAO_0000114>
+      <owl:NamedIndividual rdf:about="http://purl.obolibrary.org/obo/IAO_0000125">
+        <rdfs:label>pending final vetting</rdfs:label>
+      </owl:NamedIndividual>
+    </obo:IAO_0000114>
+  </owl:Class>
+  <owl:AnnotationProperty rdf:about="http://www.w3.org/2004/02/skos/core#relatedMatch"/>
+  <owl:Class rdf:about="https://w3id.org/nmrml/nmr2d/NMR2D_0000060">
+    <rdfs:label xml:lang="en">Bruker ser file</rdfs:label>
+    <oboInOwl:id>NMR2D:0000060</oboInOwl:id>
+    <rdfs:subClassOf rdf:resource="http://nmrML.org/nmrCV#NMR:1000264"/>
+    <obo:IAO_0000115 xml:lang="en">Bruker raw data file holding the series of FIDs of a multidimensional (or arrayed) experiment, one FID per row, each row padded to a multiple of 1024 bytes.</obo:IAO_0000115>
+    <nmr2d:brukerParameter>file ser; TD, DTYPA, BYTORDA</nmr2d:brukerParameter>
+    <obo:IAO_0000114 rdf:resource="http://purl.obolibrary.org/obo/IAO_0000125"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://w3id.org/nmrml/nmr2d/NMR2D_0000069">
+    <rdfs:label xml:lang="en">gradient shape file</rdfs:label>
+    <oboInOwl:id>NMR2D:0000069</oboInOwl:id>
+    <rdfs:subClassOf rdf:resource="http://nmrML.org/nmrCV#NMR:1400122"/>
+    <obo:IAO_0000115 xml:lang="en">A pulse sequence file giving the time profile of a pulsed field gradient.</obo:IAO_0000115>
+    <nmr2d:brukerParameter>files gpnam*, EA</nmr2d:brukerParameter>
+    <obo:IAO_0000114 rdf:resource="http://purl.obolibrary.org/obo/IAO_0000125"/>
+  </owl:Class>
+  <owl:Ontology rdf:about="https://w3id.org/nmrml/nmr2d/nmr2d.owl">
+    <owl:versionIRI rdf:resource="https://w3id.org/nmrml/nmr2d/0.1.0/nmr2d.owl"/>
+    <owl:versionInfo>0.1.0 (draft)</owl:versionInfo>
+    <dcterms:title xml:lang="en">nmrML 2D extension vocabulary (NMR2D)</dcterms:title>
+    <dcterms:description xml:lang="en">Controlled vocabulary and structural model for two-dimensional NMR data in nmrML: 2D spectrum and pulse-sequence types, quadrature-detection methods, spectral dimensions, hypercomplex data components, processing operations specific to 2D data, Bruker 2D data files, 2D acquisition parameters, cross peaks and integrity checks. Extends nmrCV 1.1.0; new terms are candidates for inclusion in nmrCV.</dcterms:description>
+    <dcterms:license rdf:resource="https://creativecommons.org/licenses/by/4.0/"/>
+    <dcterms:publisher>Wishart Lab, University of Alberta</dcterms:publisher>
+    <dcterms:created rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2026-11-17</dcterms:created>
+    <dcterms:source rdf:resource="http://nmrml.org/cv/v1.1.0/nmrCV.owl"/>
+    <vann:preferredNamespacePrefix>NMR2D</vann:preferredNamespacePrefix>
+    <vann:preferredNamespaceUri>https://w3id.org/nmrml/nmr2d/NMR2D_</vann:preferredNamespaceUri>
+    <rdfs:comment xml:lang="en">Status: draft for community review. Term IRIs use the w3id.org namespace https://w3id.org/nmrml/nmr2d/ (PURL registration pending). Every new class carries a textual definition (IAO:0000115) and a curation status (IAO:0000114).</rdfs:comment>
+  </owl:Ontology>
+  <owl:Class rdf:about="https://w3id.org/nmrml/nmr2d/NMR2D_0000061">
+    <rdfs:label xml:lang="en">Bruker 2rr file</rdfs:label>
+    <oboInOwl:id>NMR2D:0000061</oboInOwl:id>
+    <rdfs:subClassOf rdf:resource="http://nmrML.org/nmrCV#NMR:1000318"/>
+    <obo:IAO_0000115 xml:lang="en">Bruker processed 2D data file holding the real-real component of the spectrum in submatrix storage layout.</obo:IAO_0000115>
+    <obo:IAO_0000114 rdf:resource="http://purl.obolibrary.org/obo/IAO_0000125"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://w3id.org/nmrml/nmr2d/NMR2D_0000118">
+    <rdfs:label xml:lang="en">data file identity check</rdfs:label>
+    <oboInOwl:id>NMR2D:0000118</oboInOwl:id>
+    <rdfs:subClassOf rdf:resource="http://nmrML.org/nmrCV#NMR:1400116"/>
+    <obo:IAO_0000115 xml:lang="en">A quality check that compares content hashes of the data files of different records, and so detects the same raw data deposited for several records or compounds.</obo:IAO_0000115>
+    <obo:IAO_0000114 rdf:resource="http://purl.obolibrary.org/obo/IAO_0000125"/>
+  </owl:Class>
+  <owl:AnnotationProperty rdf:about="https://w3id.org/nmrml/nmr2d/nmrMLLocation">
+    <rdfs:label xml:lang="en">nmrML location</rdfs:label>
+    <obo:IAO_0000115 xml:lang="en">XPath of the nmrML element or attribute where the annotated term is used.</obo:IAO_0000115>
+  </owl:AnnotationProperty>
+  <owl:Class rdf:about="https://w3id.org/nmrml/nmr2d/NMR2D_0000085">
+    <rdfs:label xml:lang="en">spectral reference frequency</rdfs:label>
+    <oboInOwl:id>NMR2D:0000085</oboInOwl:id>
+    <rdfs:subClassOf rdf:resource="http://nmrML.org/nmrCV#NMR:1000201"/>
+    <obo:IAO_0000115 xml:lang="en">The frequency that corresponds to 0 ppm on the chemical-shift axis of a spectral dimension, used to convert between hertz and ppm.</obo:IAO_0000115>
+    <nmr2d:brukerParameter>SF (procs, proc2s)</nmr2d:brukerParameter>
+    <nmr2d:nmrMLLocation>spectrumDimension/spectrometerFrequency</nmr2d:nmrMLLocation>
+    <obo:IAO_0000114 rdf:resource="http://purl.obolibrary.org/obo/IAO_0000125"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://w3id.org/nmrml/nmr2d/NMR2D_0000009">
+    <rdfs:label xml:lang="en">heteronuclear single quantum coherence-total correlation spectroscopy spectrum</rdfs:label>
+    <oboInOwl:id>NMR2D:0000009</oboInOwl:id>
+    <rdfs:subClassOf rdf:resource="http://nmrML.org/nmrCV#NMR:1400162"/>
+    <rdfs:subClassOf rdf:resource="http://nmrML.org/nmrCV#NMR:1000121"/>
+    <obo:IAO_0000115 xml:lang="en">A heteronuclear 2D spectrum in which HSQC transfer is followed by isotropic proton mixing, so that each heteronucleus shift correlates with all protons of its spin system.</obo:IAO_0000115>
+    <obo:IAO_0000118 xml:lang="en">HSQC-TOCSY spectrum</obo:IAO_0000118>
+    <skos:closeMatch rdf:resource="http://purl.obolibrary.org/obo/CHMO_0001071"/>
+    <obo:IAO_0000114 rdf:resource="http://purl.obolibrary.org/obo/IAO_0000125"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://w3id.org/nmrml/nmr2d/NMR2D_0000090">
+    <rdfs:label xml:lang="en">cross peak</rdfs:label>
+    <oboInOwl:id>NMR2D:0000090</oboInOwl:id>
+    <rdfs:subClassOf rdf:resource="http://nmrML.org/nmrCV#NMR:1000231"/>
+    <obo:IAO_0000115 xml:lang="en">A peak of a multidimensional spectrum whose positions in at least two dimensions belong to different nuclei, revealing an interaction (coupling, NOE, exchange or bond connectivity) between them.</obo:IAO_0000115>
+    <nmr2d:nmrMLLocation>crossPeakList/crossPeak/peakType</nmr2d:nmrMLLocation>
+    <obo:IAO_0000114 rdf:resource="http://purl.obolibrary.org/obo/IAO_0000125"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://w3id.org/nmrml/nmr2d/NMR2D_0000113">
+    <rdfs:label xml:lang="en">selective 1D TOCSY pulse sequence</rdfs:label>
+    <oboInOwl:id>NMR2D:0000113</oboInOwl:id>
+    <rdfs:subClassOf rdf:resource="http://nmrML.org/nmrCV#NMR:1400169"/>
+    <obo:IAO_0000115 xml:lang="en">A 1D pulse sequence that excites one resonance selectively and transfers its magnetisation through the coupled spin system by isotropic mixing.</obo:IAO_0000115>
+    <obo:IAO_0000114 rdf:resource="http://purl.obolibrary.org/obo/IAO_0000125"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://w3id.org/nmrml/nmr2d/NMR2D_0000004">
+    <rdfs:label xml:lang="en">nuclear Overhauser effect spectroscopy spectrum</rdfs:label>
+    <oboInOwl:id>NMR2D:0000004</oboInOwl:id>
+    <rdfs:subClassOf rdf:resource="http://nmrML.org/nmrCV#NMR:1400162"/>
+    <rdfs:subClassOf rdf:resource="http://nmrML.org/nmrCV#NMR:1000120"/>
+    <obo:IAO_0000115 xml:lang="en">A homonuclear 2D spectrum in which cross peaks arise from cross-relaxation (nuclear Overhauser effect) or chemical exchange between nuclei during a mixing time.</obo:IAO_0000115>
+    <obo:IAO_0000118 xml:lang="en">2D NOESY spectrum</obo:IAO_0000118>
+    <skos:relatedMatch rdf:resource="http://purl.obolibrary.org/obo/CHMO_0000607"/>
+    <nmr2d:brukerParameter>PULPROG = noesy* (2D)</nmr2d:brukerParameter>
+    <obo:IAO_0000114 rdf:resource="http://purl.obolibrary.org/obo/IAO_0000125"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://w3id.org/nmrml/nmr2d/NMR2D_0000067">
+    <rdfs:label xml:lang="en">acquisition audit trail file</rdfs:label>
+    <oboInOwl:id>NMR2D:0000067</oboInOwl:id>
+    <rdfs:subClassOf rdf:resource="https://w3id.org/nmrml/nmr2d/NMR2D_0000066"/>
+    <rdfs:subClassOf rdf:resource="http://nmrML.org/nmrCV#NMR:1000310"/>
+    <obo:IAO_0000115 xml:lang="en">An audit trail file for the acquisition of raw data; for Bruker data, audita.txt with the MD5 checksum of the raw data file.</obo:IAO_0000115>
+    <nmr2d:brukerParameter>file audita.txt</nmr2d:brukerParameter>
+    <obo:IAO_0000114 rdf:resource="http://purl.obolibrary.org/obo/IAO_0000125"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://w3id.org/nmrml/nmr2d/NMR2D_0000020">
+    <rdfs:label xml:lang="en">States quadrature detection</rdfs:label>
+    <oboInOwl:id>NMR2D:0000020</oboInOwl:id>
+    <rdfs:subClassOf rdf:resource="http://nmrML.org/nmrCV#NMR:1400048"/>
+    <obo:IAO_0000115 xml:lang="en">Frequency-sign discrimination in an indirect dimension by recording two data sets per increment with the phase of the preparation pulse shifted by 90 degrees, combined as the real and imaginary parts of a hypercomplex signal.</obo:IAO_0000115>
+    <obo:IAO_0000118 xml:lang="en">States method</obo:IAO_0000118>
+    <obo:IAO_0000118 xml:lang="en">hypercomplex method</obo:IAO_0000118>
+    <obo:IAO_0000119>States, Haberkorn and Ruben, J. Magn. Reson. 48, 286 (1982)</obo:IAO_0000119>
+    <nmr2d:brukerParameter>FnMODE = States (4); MC2 = States (3)</nmr2d:brukerParameter>
+    <obo:IAO_0000114 rdf:resource="http://purl.obolibrary.org/obo/IAO_0000125"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://w3id.org/nmrml/nmr2d/NMR2D_0000071">
+    <rdfs:label xml:lang="en">frequency list file</rdfs:label>
+    <oboInOwl:id>NMR2D:0000071</oboInOwl:id>
+    <rdfs:subClassOf rdf:resource="http://nmrML.org/nmrCV#NMR:1400122"/>
+    <obo:IAO_0000115 xml:lang="en">A pulse sequence file listing irradiation frequencies (or offsets) used by the pulse program.</obo:IAO_0000115>
+    <nmr2d:brukerParameter>files fq1list ... fq8list</nmr2d:brukerParameter>
+    <obo:IAO_0000114 rdf:resource="http://purl.obolibrary.org/obo/IAO_0000125"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://w3id.org/nmrml/nmr2d/NMR2D_0000117">
+    <rdfs:label xml:lang="en">sampling schedule availability check</rdfs:label>
+    <oboInOwl:id>NMR2D:0000117</oboInOwl:id>
+    <rdfs:subClassOf rdf:resource="http://nmrML.org/nmrCV#NMR:1400116"/>
+    <obo:IAO_0000115 xml:lang="en">A quality check that the sampling schedule of non-uniformly sampled data is present; without it the data cannot be reconstructed.</obo:IAO_0000115>
+    <obo:IAO_0000114 rdf:resource="http://purl.obolibrary.org/obo/IAO_0000125"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://w3id.org/nmrml/nmr2d/NMR2D_0000006">
+    <rdfs:label xml:lang="en">heteronuclear multiple bond correlation spectrum</rdfs:label>
+    <oboInOwl:id>NMR2D:0000006</oboInOwl:id>
+    <rdfs:subClassOf rdf:resource="http://nmrML.org/nmrCV#NMR:1400162"/>
+    <rdfs:subClassOf rdf:resource="http://nmrML.org/nmrCV#NMR:1000121"/>
+    <obo:IAO_0000115 xml:lang="en">A heteronuclear 2D spectrum correlating protons with heteronuclei (usually 13C) two to four bonds away, through long-range scalar couplings, with one-bond correlations suppressed.</obo:IAO_0000115>
+    <obo:IAO_0000118 xml:lang="en">HMBC spectrum</obo:IAO_0000118>
+    <skos:closeMatch rdf:resource="http://purl.obolibrary.org/obo/CHMO_0000935"/>
+    <nmr2d:brukerParameter>PULPROG = hmbc*</nmr2d:brukerParameter>
+    <obo:IAO_0000114 rdf:resource="http://purl.obolibrary.org/obo/IAO_0000125"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://w3id.org/nmrml/nmr2d/NMR2D_0000103">
+    <rdfs:label xml:lang="en">JCAMP-DX NMR data file</rdfs:label>
+    <oboInOwl:id>NMR2D:0000103</oboInOwl:id>
+    <rdfs:subClassOf rdf:resource="http://nmrML.org/nmrCV#NMR:1400267"/>
+    <obo:IAO_0000115 xml:lang="en">A text file in the JCAMP-DX format (IUPAC) holding NMR data: a spectrum or FID as XYDATA, or one- and multidimensional data as NTUPLES, with labelled header records.</obo:IAO_0000115>
+    <obo:IAO_0000119>Davies and Lampen, Appl. Spectrosc. 47, 1093 (1993); Davies et al., Pure Appl. Chem. 73, 1749 (2001)</obo:IAO_0000119>
+    <obo:IAO_0000114 rdf:resource="http://purl.obolibrary.org/obo/IAO_0000125"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://w3id.org/nmrml/nmr2d/NMR2D_0000099">
+    <rdfs:label xml:lang="en">pulse program include file</rdfs:label>
+    <oboInOwl:id>NMR2D:0000099</oboInOwl:id>
+    <rdfs:subClassOf rdf:resource="http://nmrML.org/nmrCV#NMR:1400122"/>
+    <obo:IAO_0000115 xml:lang="en">A file of definitions or macros included by a pulse program; for Bruker data lists/pp/*.incl copied into the experiment folder by TopSpin 4.x.</obo:IAO_0000115>
+    <nmr2d:brukerParameter>files lists/pp/*.incl</nmr2d:brukerParameter>
+    <obo:IAO_0000114 rdf:resource="http://purl.obolibrary.org/obo/IAO_0000125"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://w3id.org/nmrml/nmr2d/NMR2D_0000042">
+    <rdfs:label xml:lang="en">real-imaginary component</rdfs:label>
+    <oboInOwl:id>NMR2D:0000042</oboInOwl:id>
+    <rdfs:subClassOf rdf:resource="https://w3id.org/nmrml/nmr2d/NMR2D_0000040"/>
+    <obo:IAO_0000115 xml:lang="en">The component of a 2D hypercomplex spectrum that is real in the direct (F2) dimension and imaginary in the indirect (F1) dimension.</obo:IAO_0000115>
+    <obo:IAO_0000118 xml:lang="en">RI</obo:IAO_0000118>
+    <nmr2d:brukerParameter>file 2ri</nmr2d:brukerParameter>
+    <obo:IAO_0000114 rdf:resource="http://purl.obolibrary.org/obo/IAO_0000125"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://w3id.org/nmrml/nmr2d/NMR2D_0000092">
+    <rdfs:label xml:lang="en">cross peak volume</rdfs:label>
+    <oboInOwl:id>NMR2D:0000092</oboInOwl:id>
+    <rdfs:subClassOf rdf:resource="http://nmrML.org/nmrCV#NMR:1000172"/>
+    <obo:IAO_0000115 xml:lang="en">The integral of the intensity of a peak of a multidimensional spectrum over all its dimensions.</obo:IAO_0000115>
+    <nmr2d:nmrMLLocation>crossPeak/@volume</nmr2d:nmrMLLocation>
+    <obo:IAO_0000114 rdf:resource="http://purl.obolibrary.org/obo/IAO_0000125"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://w3id.org/nmrml/nmr2d/NMR2D_0000082">
+    <rdfs:label xml:lang="en">mixing time</rdfs:label>
+    <oboInOwl:id>NMR2D:0000082</oboInOwl:id>
+    <rdfs:subClassOf rdf:resource="http://nmrML.org/nmrCV#NMR:1001954"/>
+    <obo:IAO_0000115 xml:lang="en">The period of a multidimensional pulse sequence during which magnetisation is transferred between spins by isotropic mixing, cross-relaxation or exchange (TOCSY, NOESY, ROESY).</obo:IAO_0000115>
+    <nmr2d:brukerParameter>D[9] (TOCSY), D[8] (NOESY), as defined in the pulse program</nmr2d:brukerParameter>
+    <obo:IAO_0000114 rdf:resource="http://purl.obolibrary.org/obo/IAO_0000125"/>
+  </owl:Class>
+  <owl:DatatypeProperty rdf:about="https://w3id.org/nmrml/nmr2d/NMR2D_0003002">
+    <rdfs:label xml:lang="en">array axis index</rdfs:label>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#nonNegativeInteger"/>
+    <obo:IAO_0000115 xml:lang="en">Index of a spectral dimension in the stored array shape, 0 for the slowest-varying axis.</obo:IAO_0000115>
+  </owl:DatatypeProperty>
+  <owl:Class rdf:about="https://w3id.org/nmrml/nmr2d/NMR2D_0000115">
+    <rdfs:label xml:lang="en">OpenVnmrJ software</rdfs:label>
+    <oboInOwl:id>NMR2D:0000115</oboInOwl:id>
+    <rdfs:subClassOf rdf:resource="http://nmrML.org/nmrCV#NMR:1000276"/>
+    <obo:IAO_0000115 xml:lang="en">The open-source continuation of the Agilent/Varian VnmrJ spectrometer software.</obo:IAO_0000115>
+    <obo:IAO_0000114 rdf:resource="http://purl.obolibrary.org/obo/IAO_0000125"/>
+  </owl:Class>
+  <owl:DatatypeProperty rdf:about="https://w3id.org/nmrml/nmr2d/NMR2D_0003003">
+    <rdfs:label xml:lang="en">number of data points</rdfs:label>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#positiveInteger"/>
+    <obo:IAO_0000115 xml:lang="en">Number of stored points along a spectral dimension.</obo:IAO_0000115>
+  </owl:DatatypeProperty>
+  <owl:Class rdf:about="https://w3id.org/nmrml/nmr2d/NMR2D_0000011">
+    <rdfs:label xml:lang="en">nuclear Overhauser effect spectroscopy pulse sequence</rdfs:label>
+    <oboInOwl:id>NMR2D:0000011</oboInOwl:id>
+    <rdfs:subClassOf rdf:resource="http://nmrML.org/nmrCV#NMR:1000220"/>
+    <obo:IAO_0000115 xml:lang="en">A 2D pulse sequence (90-t1-90-mixing time-90-acquire) that produces a nuclear Overhauser effect spectroscopy spectrum.</obo:IAO_0000115>
+    <obo:IAO_0000118 xml:lang="en">2D NOESY pulse sequence</obo:IAO_0000118>
+    <obo:IAO_0000114 rdf:resource="http://purl.obolibrary.org/obo/IAO_0000125"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://w3id.org/nmrml/nmr2d/NMR2D_0000023">
+    <rdfs:label xml:lang="en">digital quadrature detection</rdfs:label>
+    <oboInOwl:id>NMR2D:0000023</oboInOwl:id>
+    <rdfs:subClassOf rdf:resource="http://nmrML.org/nmrCV#NMR:1000008"/>
+    <obo:IAO_0000115 xml:lang="en">Quadrature detection of the directly acquired signal in which the receiver output is oversampled and mixed down to quadrature components digitally, followed by digital filtering and decimation.</obo:IAO_0000115>
+    <obo:IAO_0000118 xml:lang="en">DQD</obo:IAO_0000118>
+    <nmr2d:brukerParameter>AQ_mod = DQD (3)</nmr2d:brukerParameter>
+    <obo:IAO_0000114 rdf:resource="http://purl.obolibrary.org/obo/IAO_0000125"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://w3id.org/nmrml/nmr2d/NMR2D_0000065">
+    <rdfs:label xml:lang="en">Bruker 1i file</rdfs:label>
+    <oboInOwl:id>NMR2D:0000065</oboInOwl:id>
+    <rdfs:subClassOf rdf:resource="http://nmrML.org/nmrCV#NMR:1000318"/>
+    <obo:IAO_0000115 xml:lang="en">Bruker processed 1D data file holding the imaginary part of the spectrum.</obo:IAO_0000115>
+    <obo:IAO_0000114 rdf:resource="http://purl.obolibrary.org/obo/IAO_0000125"/>
+  </owl:Class>
+  <owl:AnnotationProperty rdf:about="http://purl.obolibrary.org/obo/IAO_0000119">
+    <rdfs:label>definition source</rdfs:label>
+  </owl:AnnotationProperty>
+  <owl:Class rdf:about="https://w3id.org/nmrml/nmr2d/NMR2D_0000086">
+    <rdfs:label xml:lang="en">intensity scaling exponent</rdfs:label>
+    <oboInOwl:id>NMR2D:0000086</oboInOwl:id>
+    <rdfs:subClassOf rdf:resource="http://nmrML.org/nmrCV#NMR:1000172"/>
+    <obo:IAO_0000115 xml:lang="en">Power-of-two exponent by which stored integer spectrum values must be scaled to give intensities (intensity = stored value x 2^exponent).</obo:IAO_0000115>
+    <nmr2d:brukerParameter>NC_proc</nmr2d:brukerParameter>
+    <obo:IAO_0000114 rdf:resource="http://purl.obolibrary.org/obo/IAO_0000125"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://w3id.org/nmrml/nmr2d/NMR2D_0000091">
+    <rdfs:label xml:lang="en">diagonal peak</rdfs:label>
+    <oboInOwl:id>NMR2D:0000091</oboInOwl:id>
+    <rdfs:subClassOf rdf:resource="http://nmrML.org/nmrCV#NMR:1000231"/>
+    <obo:IAO_0000115 xml:lang="en">A peak of a homonuclear multidimensional spectrum with the same frequency in all dimensions, from magnetisation not transferred during the experiment.</obo:IAO_0000115>
+    <obo:IAO_0000114 rdf:resource="http://purl.obolibrary.org/obo/IAO_0000125"/>
+  </owl:Class>
+  <owl:ObjectProperty rdf:about="https://w3id.org/nmrml/nmr2d/NMR2D_0002012">
+    <rdfs:label xml:lang="en">has spectrum type</rdfs:label>
+    <obo:IAO_0000115 xml:lang="en">Relates a spectrum to the nmrCV / NMR2D spectrum class that describes it (class used as an individual).</obo:IAO_0000115>
+  </owl:ObjectProperty>
+  <owl:Class rdf:about="https://w3id.org/nmrml/nmr2d/NMR2D_0000003">
+    <rdfs:label xml:lang="en">total correlation spectroscopy spectrum</rdfs:label>
+    <oboInOwl:id>NMR2D:0000003</oboInOwl:id>
+    <rdfs:subClassOf rdf:resource="http://nmrML.org/nmrCV#NMR:1400162"/>
+    <rdfs:subClassOf rdf:resource="http://nmrML.org/nmrCV#NMR:1000120"/>
+    <obo:IAO_0000115 xml:lang="en">A homonuclear 2D spectrum in which cross peaks connect all nuclei of a scalar-coupled spin system, produced by isotropic mixing (e.g. MLEV-17 or DIPSI-2) during a mixing time.</obo:IAO_0000115>
+    <obo:IAO_0000118 xml:lang="en">TOCSY spectrum</obo:IAO_0000118>
+    <obo:IAO_0000118 xml:lang="en">HOHAHA spectrum</obo:IAO_0000118>
+    <skos:relatedMatch rdf:resource="http://purl.obolibrary.org/obo/CHMO_0000605"/>
+    <obo:IAO_0000119>Braunschweiler and Ernst, J. Magn. Reson. 53, 521 (1983)</obo:IAO_0000119>
+    <nmr2d:brukerParameter>PULPROG = dipsi2*, mlev*</nmr2d:brukerParameter>
+    <obo:IAO_0000114 rdf:resource="http://purl.obolibrary.org/obo/IAO_0000125"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://w3id.org/nmrml/nmr2d/NMR2D_0000051">
+    <rdfs:label xml:lang="en">row-major array storage</rdfs:label>
+    <oboInOwl:id>NMR2D:0000051</oboInOwl:id>
+    <rdfs:subClassOf rdf:resource="http://nmrML.org/nmrCV#NMR:1000011"/>
+    <obo:IAO_0000115 xml:lang="en">Storage of a multidimensional array with the last axis varying fastest; the layout of every nmrML 2D binary array, whose axis sizes are given slowest first by arrayShape.</obo:IAO_0000115>
+    <nmr2d:nmrMLLocation>BinaryDataArrayType/@arrayShape</nmr2d:nmrMLLocation>
+    <obo:IAO_0000114 rdf:resource="http://purl.obolibrary.org/obo/IAO_0000125"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://w3id.org/nmrml/nmr2d/NMR2D_0000031">
+    <rdfs:label xml:lang="en">direct dimension</rdfs:label>
+    <oboInOwl:id>NMR2D:0000031</oboInOwl:id>
+    <rdfs:subClassOf rdf:resource="https://w3id.org/nmrml/nmr2d/NMR2D_0000030"/>
+    <obo:IAO_0000115 xml:lang="en">The spectral dimension sampled in real time during signal acquisition (the detection period); F2 in a 2D experiment.</obo:IAO_0000115>
+    <obo:IAO_0000118 xml:lang="en">acquisition dimension</obo:IAO_0000118>
+    <obo:IAO_0000118 xml:lang="en">F2 dimension (2D)</obo:IAO_0000118>
+    <nmr2d:brukerParameter>acqus, procs</nmr2d:brukerParameter>
+    <obo:IAO_0000114 rdf:resource="http://purl.obolibrary.org/obo/IAO_0000125"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://w3id.org/nmrml/nmr2d/NMR2D_0000007">
+    <rdfs:label xml:lang="en">heteronuclear multiple quantum coherence spectrum</rdfs:label>
+    <oboInOwl:id>NMR2D:0000007</oboInOwl:id>
+    <rdfs:subClassOf rdf:resource="http://nmrML.org/nmrCV#NMR:1400162"/>
+    <rdfs:subClassOf rdf:resource="http://nmrML.org/nmrCV#NMR:1000121"/>
+    <obo:IAO_0000115 xml:lang="en">A heteronuclear 2D spectrum correlating protons with directly bonded heteronuclei, in which heteronuclear multiple-quantum coherence evolves during the indirect evolution period.</obo:IAO_0000115>
+    <obo:IAO_0000118 xml:lang="en">HMQC spectrum</obo:IAO_0000118>
+    <skos:relatedMatch rdf:resource="http://purl.obolibrary.org/obo/CHMO_0000603"/>
+    <nmr2d:brukerParameter>PULPROG = hmqc*</nmr2d:brukerParameter>
+    <obo:IAO_0000114 rdf:resource="http://purl.obolibrary.org/obo/IAO_0000125"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://w3id.org/nmrml/nmr2d/NMR2D_0000070">
+    <rdfs:label xml:lang="en">composite pulse decoupling program file</rdfs:label>
+    <oboInOwl:id>NMR2D:0000070</oboInOwl:id>
+    <rdfs:subClassOf rdf:resource="http://nmrML.org/nmrCV#NMR:1400122"/>
+    <obo:IAO_0000115 xml:lang="en">A pulse sequence file defining the composite pulse or adiabatic sequence used for broadband decoupling.</obo:IAO_0000115>
+    <nmr2d:brukerParameter>files cpdprg*; CPDPRG</nmr2d:brukerParameter>
+    <obo:IAO_0000114 rdf:resource="http://purl.obolibrary.org/obo/IAO_0000125"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://w3id.org/nmrml/nmr2d/NMR2D_0000112">
+    <rdfs:label xml:lang="en">selective 1D NOESY pulse sequence</rdfs:label>
+    <oboInOwl:id>NMR2D:0000112</oboInOwl:id>
+    <rdfs:subClassOf rdf:resource="http://nmrML.org/nmrCV#NMR:1400169"/>
+    <obo:IAO_0000115 xml:lang="en">A 1D pulse sequence that excites one resonance selectively and records the nuclear Overhauser effect it transfers to other spins.</obo:IAO_0000115>
+    <obo:IAO_0000114 rdf:resource="http://purl.obolibrary.org/obo/IAO_0000125"/>
+  </owl:Class>
+  <owl:ObjectProperty rdf:about="https://w3id.org/nmrml/nmr2d/NMR2D_0002009">
+    <rdfs:label xml:lang="en">transformed from dimension</rdfs:label>
+    <obo:IAO_0000115 xml:lang="en">Relates a frequency-domain spectral dimension to the time-domain dimension it was obtained from.</obo:IAO_0000115>
+    <rdfs:domain rdf:resource="https://w3id.org/nmrml/nmr2d/NMR2D_0000030"/>
+    <rdfs:range rdf:resource="https://w3id.org/nmrml/nmr2d/NMR2D_0000030"/>
+  </owl:ObjectProperty>
+  <owl:AnnotationProperty rdf:about="https://w3id.org/nmrml/nmr2d/brukerParameter">
+    <rdfs:label xml:lang="en">Bruker parameter</rdfs:label>
+    <obo:IAO_0000115 xml:lang="en">The Bruker TopSpin parameter, parameter value or file name that corresponds to the annotated term.</obo:IAO_0000115>
+  </owl:AnnotationProperty>
+  <owl:AnnotationProperty rdf:about="http://purl.obolibrary.org/obo/IAO_0000118">
+    <rdfs:label>alternative label</rdfs:label>
+  </owl:AnnotationProperty>
+  <owl:Class rdf:about="https://w3id.org/nmrml/nmr2d/NMR2D_0000022">
+    <rdfs:label xml:lang="en">sequential quadrature detection</rdfs:label>
+    <oboInOwl:id>NMR2D:0000022</oboInOwl:id>
+    <rdfs:subClassOf rdf:resource="http://nmrML.org/nmrCV#NMR:1000008"/>
+    <obo:IAO_0000115 xml:lang="en">Quadrature detection in which the real and imaginary points are sampled alternately, half a dwell time apart, rather than simultaneously.</obo:IAO_0000115>
+    <obo:IAO_0000118 xml:lang="en">QSEQ</obo:IAO_0000118>
+    <obo:IAO_0000118 xml:lang="en">Redfield method</obo:IAO_0000118>
+    <nmr2d:brukerParameter>FnMODE = QSEQ (2); MC2 = QSEQ (1); AQ_mod = qseq (2)</nmr2d:brukerParameter>
+    <obo:IAO_0000114 rdf:resource="http://purl.obolibrary.org/obo/IAO_0000125"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://w3id.org/nmrml/nmr2d/NMR2D_0000080">
+    <rdfs:label xml:lang="en">number of increments</rdfs:label>
+    <oboInOwl:id>NMR2D:0000080</oboInOwl:id>
+    <rdfs:subClassOf rdf:resource="http://nmrML.org/nmrCV#NMR:1400017"/>
+    <obo:IAO_0000115 xml:lang="en">The number of time-domain points recorded in an indirect dimension, counting real and imaginary points separately as Bruker TD does.</obo:IAO_0000115>
+    <nmr2d:brukerParameter>TD (acqu2s)</nmr2d:brukerParameter>
+    <nmr2d:nmrMLLocation>indirectDimensionParameterSet/@numberOfDataPoints</nmr2d:nmrMLLocation>
+    <obo:IAO_0000114 rdf:resource="http://purl.obolibrary.org/obo/IAO_0000125"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://w3id.org/nmrml/nmr2d/NMR2D_0000008">
+    <rdfs:label xml:lang="en">multiplicity-edited heteronuclear single quantum coherence spectrum</rdfs:label>
+    <oboInOwl:id>NMR2D:0000008</oboInOwl:id>
+    <rdfs:subClassOf rdf:resource="http://nmrML.org/nmrCV#NMR:1000107"/>
+    <obo:IAO_0000115 xml:lang="en">A heteronuclear single quantum coherence spectrum in which the sign of each cross peak encodes the number of attached protons (CH and CH3 opposite to CH2).</obo:IAO_0000115>
+    <obo:IAO_0000118 xml:lang="en">edited HSQC spectrum</obo:IAO_0000118>
+    <nmr2d:brukerParameter>PULPROG = hsqced*</nmr2d:brukerParameter>
+    <obo:IAO_0000114 rdf:resource="http://purl.obolibrary.org/obo/IAO_0000125"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://w3id.org/nmrml/nmr2d/NMR2D_0000084">
+    <rdfs:label xml:lang="en">receiver gain</rdfs:label>
+    <oboInOwl:id>NMR2D:0000084</oboInOwl:id>
+    <rdfs:subClassOf rdf:resource="http://nmrML.org/nmrCV#NMR:1001954"/>
+    <obo:IAO_0000115 xml:lang="en">The amplification applied to the NMR signal by the receiver before digitisation.</obo:IAO_0000115>
+    <nmr2d:brukerParameter>RG</nmr2d:brukerParameter>
+    <obo:IAO_0000114 rdf:resource="http://purl.obolibrary.org/obo/IAO_0000125"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://w3id.org/nmrml/nmr2d/NMR2D_0000041">
+    <rdfs:label xml:lang="en">real-real component</rdfs:label>
+    <oboInOwl:id>NMR2D:0000041</oboInOwl:id>
+    <rdfs:subClassOf rdf:resource="https://w3id.org/nmrml/nmr2d/NMR2D_0000040"/>
+    <obo:IAO_0000115 xml:lang="en">The component of a 2D hypercomplex spectrum that is real in both the direct (F2) and the indirect (F1) dimension; the spectrum normally displayed.</obo:IAO_0000115>
+    <obo:IAO_0000118 xml:lang="en">RR</obo:IAO_0000118>
+    <nmr2d:brukerParameter>file 2rr</nmr2d:brukerParameter>
+    <obo:IAO_0000114 rdf:resource="http://purl.obolibrary.org/obo/IAO_0000125"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://w3id.org/nmrml/nmr2d/NMR2D_0000096">
+    <rdfs:label xml:lang="en">SHA-256</rdfs:label>
+    <oboInOwl:id>NMR2D:0000096</oboInOwl:id>
+    <rdfs:subClassOf rdf:resource="http://nmrML.org/nmrCV#NMR:1000561"/>
+    <obo:IAO_0000115 xml:lang="en">The SHA-256 cryptographic hash function (FIPS 180-4), used as a data file checksum.</obo:IAO_0000115>
+    <nmr2d:nmrMLLocation>BinaryDataArrayType/@sha256</nmr2d:nmrMLLocation>
+    <obo:IAO_0000114 rdf:resource="http://purl.obolibrary.org/obo/IAO_0000125"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://w3id.org/nmrml/nmr2d/NMR2D_0000068">
+    <rdfs:label xml:lang="en">processing audit trail file</rdfs:label>
+    <oboInOwl:id>NMR2D:0000068</oboInOwl:id>
+    <rdfs:subClassOf rdf:resource="https://w3id.org/nmrml/nmr2d/NMR2D_0000066"/>
+    <obo:IAO_0000115 xml:lang="en">An audit trail file for the processing of a data set; for Bruker data, pdata/N/auditp.txt with the MD5 checksum of the processed data after each step.</obo:IAO_0000115>
+    <nmr2d:brukerParameter>file pdata/N/auditp.txt</nmr2d:brukerParameter>
+    <obo:IAO_0000114 rdf:resource="http://purl.obolibrary.org/obo/IAO_0000125"/>
+  </owl:Class>
+  <owl:DatatypeProperty rdf:about="https://w3id.org/nmrml/nmr2d/NMR2D_0003004">
+    <rdfs:label xml:lang="en">spectral width in hertz</rdfs:label>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#double"/>
+    <obo:IAO_0000115 xml:lang="en">Spectral width of a spectral dimension, in hertz.</obo:IAO_0000115>
+  </owl:DatatypeProperty>
+  <owl:Class rdf:about="https://w3id.org/nmrml/nmr2d/NMR2D_0000016">
+    <rdfs:label xml:lang="en">gradient-selected J-resolved pulse sequence</rdfs:label>
+    <oboInOwl:id>NMR2D:0000016</oboInOwl:id>
+    <rdfs:subClassOf rdf:resource="http://nmrML.org/nmrCV#NMR:1400170"/>
+    <obo:IAO_0000115 xml:lang="en">A homonuclear J-resolved pulse sequence (spin echo with an incremented echo time) using pulsed field gradients around the refocusing pulse, usually with presaturation of the solvent.</obo:IAO_0000115>
+    <nmr2d:brukerParameter>PULPROG = jresgp*</nmr2d:brukerParameter>
+    <obo:IAO_0000114 rdf:resource="http://purl.obolibrary.org/obo/IAO_0000125"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://w3id.org/nmrml/nmr2d/NMR2D_0000106">
+    <rdfs:label xml:lang="en">INADEQUATE spectrum</rdfs:label>
+    <oboInOwl:id>NMR2D:0000106</oboInOwl:id>
+    <rdfs:subClassOf rdf:resource="http://nmrML.org/nmrCV#NMR:1000120"/>
+    <rdfs:subClassOf rdf:resource="http://nmrML.org/nmrCV#NMR:1400162"/>
+    <obo:IAO_0000115 xml:lang="en">A 2D carbon-carbon double-quantum correlation spectrum showing pairs of directly bonded carbon-13 nuclei at natural abundance.</obo:IAO_0000115>
+    <obo:IAO_0000118 xml:lang="en">incredible natural abundance double quantum transfer experiment spectrum</obo:IAO_0000118>
+    <obo:IAO_0000119>Bax, Freeman and Kempsell, J. Am. Chem. Soc. 102, 4849 (1980)</obo:IAO_0000119>
+    <obo:IAO_0000114 rdf:resource="http://purl.obolibrary.org/obo/IAO_0000125"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://w3id.org/nmrml/nmr2d/NMR2D_0000116">
+    <rdfs:label xml:lang="en">acquisition completeness check</rdfs:label>
+    <oboInOwl:id>NMR2D:0000116</oboInOwl:id>
+    <rdfs:subClassOf rdf:resource="http://nmrML.org/nmrCV#NMR:1400116"/>
+    <obo:IAO_0000115 xml:lang="en">A quality check that compares the raw data rows acquired with those allocated or scheduled, and so detects acquisitions stopped before completion.</obo:IAO_0000115>
+    <obo:IAO_0000114 rdf:resource="http://purl.obolibrary.org/obo/IAO_0000125"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://w3id.org/nmrml/nmr2d/NMR2D_0000015">
+    <rdfs:label xml:lang="en">DIPSI-2 total correlation spectroscopy pulse sequence</rdfs:label>
+    <oboInOwl:id>NMR2D:0000015</oboInOwl:id>
+    <rdfs:subClassOf rdf:resource="http://nmrML.org/nmrCV#NMR:1400168"/>
+    <obo:IAO_0000115 xml:lang="en">A total correlation spectroscopy pulse sequence that uses the DIPSI-2 composite-pulse train for isotropic mixing.</obo:IAO_0000115>
+    <obo:IAO_0000119>Shaka, Lee and Pines, J. Magn. Reson. 77, 274 (1988)</obo:IAO_0000119>
+    <nmr2d:brukerParameter>PULPROG = dipsi2*</nmr2d:brukerParameter>
+    <obo:IAO_0000114 rdf:resource="http://purl.obolibrary.org/obo/IAO_0000125"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://w3id.org/nmrml/nmr2d/NMR2D_0000024">
+    <rdfs:label xml:lang="en">simultaneous quadrature detection</rdfs:label>
+    <oboInOwl:id>NMR2D:0000024</oboInOwl:id>
+    <rdfs:subClassOf rdf:resource="http://nmrML.org/nmrCV#NMR:1000008"/>
+    <obo:IAO_0000115 xml:lang="en">Analog quadrature detection in which the real and imaginary components are sampled at the same time by two receiver channels.</obo:IAO_0000115>
+    <obo:IAO_0000118 xml:lang="en">qsim</obo:IAO_0000118>
+    <nmr2d:brukerParameter>AQ_mod = qsim (1)</nmr2d:brukerParameter>
+    <obo:IAO_0000114 rdf:resource="http://purl.obolibrary.org/obo/IAO_0000125"/>
+  </owl:Class>
+  <owl:DatatypeProperty rdf:about="https://w3id.org/nmrml/nmr2d/NMR2D_0003012">
+    <rdfs:label xml:lang="en">time domain size</rdfs:label>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#positiveInteger"/>
+    <obo:IAO_0000115 xml:lang="en">Number of time-domain points of a dimension, real and imaginary counted separately (Bruker TD).</obo:IAO_0000115>
+  </owl:DatatypeProperty>
+  <owl:Class rdf:about="https://w3id.org/nmrml/nmr2d/NMR2D_0000097">
+    <rdfs:label xml:lang="en">sampling schedule file</rdfs:label>
+    <oboInOwl:id>NMR2D:0000097</oboInOwl:id>
+    <rdfs:subClassOf rdf:resource="http://nmrML.org/nmrCV#NMR:1400267"/>
+    <obo:IAO_0000115 xml:lang="en">A file listing the grid points of the indirect dimension(s) at which data were acquired in a non-uniformly sampled experiment; for Bruker data the file nuslist, for Agilent/Varian data sampling.sch.</obo:IAO_0000115>
+    <nmr2d:brukerParameter>file nuslist</nmr2d:brukerParameter>
+    <obo:IAO_0000114 rdf:resource="http://purl.obolibrary.org/obo/IAO_0000125"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://w3id.org/nmrml/nmr2d/NMR2D_0000109">
+    <rdfs:label xml:lang="en">NOAH supersequence</rdfs:label>
+    <oboInOwl:id>NMR2D:0000109</oboInOwl:id>
+    <rdfs:subClassOf rdf:resource="http://nmrML.org/nmrCV#NMR:1000220"/>
+    <obo:IAO_0000115 xml:lang="en">A pulse sequence that records several 2D experiments (for example HSQC, HMBC and COSY) in one acquisition by nesting their modules; one data set holds several spectra.</obo:IAO_0000115>
+    <obo:IAO_0000119>Kupce and Claridge, Angew. Chem. Int. Ed. 56, 11779 (2017)</obo:IAO_0000119>
+    <obo:IAO_0000114 rdf:resource="http://purl.obolibrary.org/obo/IAO_0000125"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://w3id.org/nmrml/nmr2d/NMR2D_0000108">
+    <rdfs:label xml:lang="en">HETLOC spectrum</rdfs:label>
+    <oboInOwl:id>NMR2D:0000108</oboInOwl:id>
+    <rdfs:subClassOf rdf:resource="http://nmrML.org/nmrCV#NMR:1400162"/>
+    <obo:IAO_0000115 xml:lang="en">A 2D heteronuclear-filtered total correlation spectrum whose cross peaks show an E.COSY-type pattern from which heteronuclear long-range coupling constants are measured.</obo:IAO_0000115>
+    <obo:IAO_0000119>Kurz, Schmieder and Kessler, Angew. Chem. Int. Ed. 30, 1329 (1991)</obo:IAO_0000119>
+    <obo:IAO_0000114 rdf:resource="http://purl.obolibrary.org/obo/IAO_0000125"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://w3id.org/nmrml/nmr2d/NMR2D_0000005">
+    <rdfs:label xml:lang="en">rotating-frame Overhauser effect spectroscopy spectrum</rdfs:label>
+    <oboInOwl:id>NMR2D:0000005</oboInOwl:id>
+    <rdfs:subClassOf rdf:resource="http://nmrML.org/nmrCV#NMR:1400162"/>
+    <rdfs:subClassOf rdf:resource="http://nmrML.org/nmrCV#NMR:1000120"/>
+    <obo:IAO_0000115 xml:lang="en">A homonuclear 2D spectrum in which cross peaks arise from cross-relaxation in the rotating frame during a spin-lock mixing period.</obo:IAO_0000115>
+    <obo:IAO_0000118 xml:lang="en">ROESY spectrum</obo:IAO_0000118>
+    <skos:relatedMatch rdf:resource="http://purl.obolibrary.org/obo/CHMO_0000610"/>
+    <obo:IAO_0000114 rdf:resource="http://purl.obolibrary.org/obo/IAO_0000125"/>
+  </owl:Class>
+  <owl:ObjectProperty rdf:about="https://w3id.org/nmrml/nmr2d/NMR2D_0002011">
+    <rdfs:label xml:lang="en">has raw data</rdfs:label>
+    <obo:IAO_0000115 xml:lang="en">Relates an NMR experiment data set to its free induction decay data.</obo:IAO_0000115>
+    <rdfs:domain rdf:resource="https://w3id.org/nmrml/nmr2d/NMR2D_0000100"/>
+    <rdfs:range rdf:resource="https://w3id.org/nmrml/nmr2d/NMR2D_0000101"/>
+  </owl:ObjectProperty>
+  <owl:DatatypeProperty rdf:about="https://w3id.org/nmrml/nmr2d/NMR2D_0003015">
+    <rdfs:label xml:lang="en">magnetic field strength in tesla</rdfs:label>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#double"/>
+    <obo:IAO_0000115 xml:lang="en">Static magnetic field of the spectrometer, in tesla.</obo:IAO_0000115>
+  </owl:DatatypeProperty>
+  <owl:Class rdf:about="https://w3id.org/nmrml/nmr2d/NMR2D_0000002">
+    <rdfs:label xml:lang="en">double-quantum-filtered correlation spectroscopy spectrum</rdfs:label>
+    <oboInOwl:id>NMR2D:0000002</oboInOwl:id>
+    <rdfs:subClassOf rdf:resource="https://w3id.org/nmrml/nmr2d/NMR2D_0000001"/>
+    <obo:IAO_0000115 xml:lang="en">A correlation spectroscopy spectrum recorded through a double-quantum filter, which suppresses singlets and gives absorptive cross and diagonal peaks.</obo:IAO_0000115>
+    <obo:IAO_0000118 xml:lang="en">DQF-COSY spectrum</obo:IAO_0000118>
+    <skos:relatedMatch rdf:resource="http://purl.obolibrary.org/obo/CHMO_0002382"/>
+    <nmr2d:brukerParameter>PULPROG = cosydq*</nmr2d:brukerParameter>
+    <obo:IAO_0000114 rdf:resource="http://purl.obolibrary.org/obo/IAO_0000125"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://w3id.org/nmrml/nmr2d/NMR2D_0000114">
+    <rdfs:label xml:lang="en">selective 1D ROESY pulse sequence</rdfs:label>
+    <oboInOwl:id>NMR2D:0000114</oboInOwl:id>
+    <rdfs:subClassOf rdf:resource="http://nmrML.org/nmrCV#NMR:1400169"/>
+    <obo:IAO_0000115 xml:lang="en">A 1D pulse sequence that excites one resonance selectively and records the rotating-frame Overhauser effect it transfers to other spins.</obo:IAO_0000115>
+    <obo:IAO_0000114 rdf:resource="http://purl.obolibrary.org/obo/IAO_0000125"/>
+  </owl:Class>
+  <owl:ObjectProperty rdf:about="https://w3id.org/nmrml/nmr2d/NMR2D_0002001">
+    <rdfs:label xml:lang="en">has spectral dimension</rdfs:label>
+    <obo:IAO_0000115 xml:lang="en">Relates a spectrum or a free induction decay data item to one of its spectral dimensions.</obo:IAO_0000115>
+    <rdfs:range rdf:resource="https://w3id.org/nmrml/nmr2d/NMR2D_0000030"/>
+  </owl:ObjectProperty>
+  <owl:Class rdf:about="https://w3id.org/nmrml/nmr2d/NMR2D_0000104">
+    <rdfs:label xml:lang="en">heteronuclear two-bond correlation spectrum</rdfs:label>
+    <oboInOwl:id>NMR2D:0000104</oboInOwl:id>
+    <rdfs:subClassOf rdf:resource="http://nmrML.org/nmrCV#NMR:1000121"/>
+    <rdfs:subClassOf rdf:resource="http://nmrML.org/nmrCV#NMR:1400162"/>
+    <obo:IAO_0000115 xml:lang="en">A 2D heteronuclear correlation spectrum showing mainly two-bond proton-carbon correlations, recorded with a constant-time sequence that suppresses longer-range couplings.</obo:IAO_0000115>
+    <obo:IAO_0000118 xml:lang="en">H2BC spectrum</obo:IAO_0000118>
+    <obo:IAO_0000119>Nyberg, Duus and Sorensen, J. Am. Chem. Soc. 127, 6154 (2005)</obo:IAO_0000119>
+    <obo:IAO_0000114 rdf:resource="http://purl.obolibrary.org/obo/IAO_0000125"/>
+  </owl:Class>
+  <owl:DatatypeProperty rdf:about="https://w3id.org/nmrml/nmr2d/NMR2D_0003011">
+    <rdfs:label xml:lang="en">pulse program name</rdfs:label>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <obo:IAO_0000115 xml:lang="en">Vendor name of the pulse program (Bruker PULPROG).</obo:IAO_0000115>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://w3id.org/nmrml/nmr2d/NMR2D_0003009">
+    <rdfs:label xml:lang="en">number of scans</rdfs:label>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+    <obo:IAO_0000115 xml:lang="en">Number of transients accumulated per FID.</obo:IAO_0000115>
+  </owl:DatatypeProperty>
+  <owl:AnnotationProperty rdf:about="http://purl.obolibrary.org/obo/IAO_0000115">
+    <rdfs:label>definition</rdfs:label>
+  </owl:AnnotationProperty>
+  <owl:Class rdf:about="https://w3id.org/nmrml/nmr2d/NMR2D_0000064">
+    <rdfs:label xml:lang="en">Bruker 2ii file</rdfs:label>
+    <oboInOwl:id>NMR2D:0000064</oboInOwl:id>
+    <rdfs:subClassOf rdf:resource="http://nmrML.org/nmrCV#NMR:1000318"/>
+    <obo:IAO_0000115 xml:lang="en">Bruker processed 2D data file holding the imaginary-imaginary component.</obo:IAO_0000115>
+    <obo:IAO_0000114 rdf:resource="http://purl.obolibrary.org/obo/IAO_0000125"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://w3id.org/nmrml/nmr2d/NMR2D_0000098">
+    <rdfs:label xml:lang="en">precompiled pulse program file</rdfs:label>
+    <oboInOwl:id>NMR2D:0000098</oboInOwl:id>
+    <rdfs:subClassOf rdf:resource="http://nmrML.org/nmrCV#NMR:1400122"/>
+    <obo:IAO_0000115 xml:lang="en">A pulse program after preprocessing (include files and macros expanded), as sent to the spectrometer; for Bruker TopSpin 4.x the file pulseprogram.precomp, written instead of the plain pulseprogram file.</obo:IAO_0000115>
+    <nmr2d:brukerParameter>file pulseprogram.precomp</nmr2d:brukerParameter>
+    <obo:IAO_0000114 rdf:resource="http://purl.obolibrary.org/obo/IAO_0000125"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://w3id.org/nmrml/nmr2d/NMR2D_0000044">
+    <rdfs:label xml:lang="en">imaginary-imaginary component</rdfs:label>
+    <oboInOwl:id>NMR2D:0000044</oboInOwl:id>
+    <rdfs:subClassOf rdf:resource="https://w3id.org/nmrml/nmr2d/NMR2D_0000040"/>
+    <obo:IAO_0000115 xml:lang="en">The component of a 2D hypercomplex spectrum that is imaginary in both the direct (F2) and the indirect (F1) dimension.</obo:IAO_0000115>
+    <obo:IAO_0000118 xml:lang="en">II</obo:IAO_0000118>
+    <nmr2d:brukerParameter>file 2ii</nmr2d:brukerParameter>
+    <obo:IAO_0000114 rdf:resource="http://purl.obolibrary.org/obo/IAO_0000125"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://w3id.org/nmrml/nmr2d/NMR2D_0000018">
+    <rdfs:label xml:lang="en">heteronuclear multiple quantum coherence pulse sequence</rdfs:label>
+    <oboInOwl:id>NMR2D:0000018</oboInOwl:id>
+    <rdfs:subClassOf rdf:resource="http://nmrML.org/nmrCV#NMR:1000220"/>
+    <obo:IAO_0000115 xml:lang="en">A 2D pulse sequence that produces a heteronuclear multiple quantum coherence spectrum.</obo:IAO_0000115>
+    <obo:IAO_0000118 xml:lang="en">HMQC pulse sequence</obo:IAO_0000118>
+    <obo:IAO_0000114 rdf:resource="http://purl.obolibrary.org/obo/IAO_0000125"/>
+  </owl:Class>
+  <owl:ObjectProperty rdf:about="https://w3id.org/nmrml/nmr2d/NMR2D_0002002">
+    <rdfs:label xml:lang="en">has observed nucleus</rdfs:label>
+    <obo:IAO_0000115 xml:lang="en">Relates a spectral dimension to the nuclide observed in it (a ChEBI atom class used as an individual).</obo:IAO_0000115>
+    <rdfs:domain rdf:resource="https://w3id.org/nmrml/nmr2d/NMR2D_0000030"/>
+  </owl:ObjectProperty>
+  <owl:Class rdf:about="https://w3id.org/nmrml/nmr2d/NMR2D_0000017">
+    <rdfs:label xml:lang="en">rotating-frame Overhauser effect spectroscopy pulse sequence</rdfs:label>
+    <oboInOwl:id>NMR2D:0000017</oboInOwl:id>
+    <rdfs:subClassOf rdf:resource="http://nmrML.org/nmrCV#NMR:1000220"/>
+    <obo:IAO_0000115 xml:lang="en">A 2D pulse sequence with a spin-lock mixing period that produces a rotating-frame Overhauser effect spectroscopy spectrum.</obo:IAO_0000115>
+    <obo:IAO_0000118 xml:lang="en">ROESY pulse sequence</obo:IAO_0000118>
+    <obo:IAO_0000114 rdf:resource="http://purl.obolibrary.org/obo/IAO_0000125"/>
+  </owl:Class>
+  <owl:AnnotationProperty rdf:about="http://purl.obolibrary.org/obo/IAO_0000114">
+    <rdfs:label>has curation status</rdfs:label>
+  </owl:AnnotationProperty>
+  <owl:Class rdf:about="https://w3id.org/nmrml/nmr2d/NMR2D_0000032">
+    <rdfs:label xml:lang="en">indirect dimension</rdfs:label>
+    <oboInOwl:id>NMR2D:0000032</oboInOwl:id>
+    <rdfs:subClassOf rdf:resource="https://w3id.org/nmrml/nmr2d/NMR2D_0000030"/>
+    <obo:IAO_0000115 xml:lang="en">A spectral dimension sampled point by point by incrementing an evolution delay between successive acquisitions; F1 in a 2D experiment.</obo:IAO_0000115>
+    <obo:IAO_0000118 xml:lang="en">evolution dimension</obo:IAO_0000118>
+    <obo:IAO_0000118 xml:lang="en">F1 dimension (2D)</obo:IAO_0000118>
+    <nmr2d:brukerParameter>acqu2s, proc2s</nmr2d:brukerParameter>
+    <obo:IAO_0000114 rdf:resource="http://purl.obolibrary.org/obo/IAO_0000125"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://w3id.org/nmrml/nmr2d/NMR2D_0000043">
+    <rdfs:label xml:lang="en">imaginary-real component</rdfs:label>
+    <oboInOwl:id>NMR2D:0000043</oboInOwl:id>
+    <rdfs:subClassOf rdf:resource="https://w3id.org/nmrml/nmr2d/NMR2D_0000040"/>
+    <obo:IAO_0000115 xml:lang="en">The component of a 2D hypercomplex spectrum that is imaginary in the direct (F2) dimension and real in the indirect (F1) dimension.</obo:IAO_0000115>
+    <obo:IAO_0000118 xml:lang="en">IR</obo:IAO_0000118>
+    <nmr2d:brukerParameter>file 2ir</nmr2d:brukerParameter>
+    <obo:IAO_0000114 rdf:resource="http://purl.obolibrary.org/obo/IAO_0000125"/>
+  </owl:Class>
+  <owl:ObjectProperty rdf:about="https://w3id.org/nmrml/nmr2d/NMR2D_0002005">
+    <rdfs:label xml:lang="en">has spectrum</rdfs:label>
+    <obo:IAO_0000115 xml:lang="en">Relates an NMR experiment data set to a spectrum processed from its raw data.</obo:IAO_0000115>
+    <rdfs:domain rdf:resource="https://w3id.org/nmrml/nmr2d/NMR2D_0000100"/>
+  </owl:ObjectProperty>
+  <owl:Class rdf:about="https://w3id.org/nmrml/nmr2d/NMR2D_0000052">
+    <rdfs:label xml:lang="en">spectrum tilt</rdfs:label>
+    <oboInOwl:id>NMR2D:0000052</oboInOwl:id>
+    <rdfs:subClassOf rdf:resource="http://nmrML.org/nmrCV#NMR:1400038"/>
+    <obo:IAO_0000115 xml:lang="en">A shear of a 2D J-resolved spectrum by 45 degrees so that each multiplet lies on a line parallel to the J axis and the direct axis carries chemical shift only.</obo:IAO_0000115>
+    <nmr2d:brukerParameter>command tilt; TILT = yes</nmr2d:brukerParameter>
+    <obo:IAO_0000114 rdf:resource="http://purl.obolibrary.org/obo/IAO_0000125"/>
+  </owl:Class>
+  <owl:ObjectProperty rdf:about="https://w3id.org/nmrml/nmr2d/NMR2D_0002007">
+    <rdfs:label xml:lang="en">has source file</rdfs:label>
+    <obo:IAO_0000115 xml:lang="en">Relates an NMR experiment data set to a file of the vendor data set it was read from.</obo:IAO_0000115>
+    <rdfs:domain rdf:resource="https://w3id.org/nmrml/nmr2d/NMR2D_0000100"/>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://w3id.org/nmrml/nmr2d/NMR2D_0002010">
+    <rdfs:label xml:lang="en">has axis unit</rdfs:label>
+    <obo:IAO_0000115 xml:lang="en">Relates a frequency-domain spectral dimension to the unit of its axis (UO:0000169 parts per million or UO:0000106 hertz).</obo:IAO_0000115>
+    <rdfs:domain rdf:resource="https://w3id.org/nmrml/nmr2d/NMR2D_0000030"/>
+  </owl:ObjectProperty>
+  <owl:DatatypeProperty rdf:about="https://w3id.org/nmrml/nmr2d/NMR2D_0003005">
+    <rdfs:label xml:lang="en">reference frequency in megahertz</rdfs:label>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#double"/>
+    <obo:IAO_0000115 xml:lang="en">Spectral reference frequency (frequency of 0 ppm) of a frequency-domain dimension, or carrier frequency of a time-domain dimension, in megahertz.</obo:IAO_0000115>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://w3id.org/nmrml/nmr2d/NMR2D_0003014">
+    <rdfs:label xml:lang="en">evolution increment in seconds</rdfs:label>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#double"/>
+    <obo:IAO_0000115 xml:lang="en">Evolution time increment between complex points of an indirect dimension, in seconds.</obo:IAO_0000115>
+  </owl:DatatypeProperty>
+  <owl:Class rdf:about="https://w3id.org/nmrml/nmr2d/NMR2D_0000110">
+    <rdfs:label xml:lang="en">DEPT pulse sequence</rdfs:label>
+    <oboInOwl:id>NMR2D:0000110</oboInOwl:id>
+    <rdfs:subClassOf rdf:resource="http://nmrML.org/nmrCV#NMR:1400169"/>
+    <obo:IAO_0000115 xml:lang="en">A 1D polarisation-transfer pulse sequence (distortionless enhancement by polarisation transfer) whose final proton pulse angle (45, 90 or 135 degrees) selects carbons by the number of attached protons.</obo:IAO_0000115>
+    <obo:IAO_0000119>Doddrell, Pegg and Bendall, J. Magn. Reson. 48, 323 (1982)</obo:IAO_0000119>
+    <obo:IAO_0000114 rdf:resource="http://purl.obolibrary.org/obo/IAO_0000125"/>
+  </owl:Class>
+  <owl:DatatypeProperty rdf:about="https://w3id.org/nmrml/nmr2d/NMR2D_0003016">
+    <rdfs:label xml:lang="en">dimensionality</rdfs:label>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#positiveInteger"/>
+    <obo:IAO_0000115 xml:lang="en">Number of spectral dimensions of an NMR experiment data set or spectrum.</obo:IAO_0000115>
+  </owl:DatatypeProperty>
+  <owl:Class rdf:about="https://w3id.org/nmrml/nmr2d/NMR2D_0000014">
+    <rdfs:label xml:lang="en">heteronuclear multiple bond correlation pulse sequence</rdfs:label>
+    <oboInOwl:id>NMR2D:0000014</oboInOwl:id>
+    <rdfs:subClassOf rdf:resource="http://nmrML.org/nmrCV#NMR:1000220"/>
+    <obo:IAO_0000115 xml:lang="en">A 2D pulse sequence that produces a heteronuclear multiple bond correlation spectrum.</obo:IAO_0000115>
+    <obo:IAO_0000118 xml:lang="en">HMBC pulse sequence</obo:IAO_0000118>
+    <obo:IAO_0000114 rdf:resource="http://purl.obolibrary.org/obo/IAO_0000125"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://w3id.org/nmrml/nmr2d/NMR2D_0000054">
+    <rdfs:label xml:lang="en">magnitude calculation</rdfs:label>
+    <oboInOwl:id>NMR2D:0000054</oboInOwl:id>
+    <rdfs:subClassOf rdf:resource="http://nmrML.org/nmrCV#NMR:1400038"/>
+    <obo:IAO_0000115 xml:lang="en">Replacement of each complex (or hypercomplex) spectral point by its modulus, giving a phase-insensitive spectrum.</obo:IAO_0000115>
+    <nmr2d:brukerParameter>PH_mod = mc (2); commands xf2m, xf1m</nmr2d:brukerParameter>
+    <obo:IAO_0000114 rdf:resource="http://purl.obolibrary.org/obo/IAO_0000125"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://w3id.org/nmrml/nmr2d/NMR2D_0000010">
+    <rdfs:label xml:lang="en">correlation spectroscopy pulse sequence</rdfs:label>
+    <oboInOwl:id>NMR2D:0000010</oboInOwl:id>
+    <rdfs:subClassOf rdf:resource="http://nmrML.org/nmrCV#NMR:1000220"/>
+    <obo:IAO_0000115 xml:lang="en">A 2D pulse sequence that produces a correlation spectroscopy spectrum.</obo:IAO_0000115>
+    <obo:IAO_0000118 xml:lang="en">COSY pulse sequence</obo:IAO_0000118>
+    <nmr2d:brukerParameter>PULPROG = cosy*</nmr2d:brukerParameter>
+    <obo:IAO_0000114 rdf:resource="http://purl.obolibrary.org/obo/IAO_0000125"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://w3id.org/nmrml/nmr2d/NMR2D_0000102">
+    <rdfs:label xml:lang="en">raw data not available</rdfs:label>
+    <oboInOwl:id>NMR2D:0000102</oboInOwl:id>
+    <rdfs:subClassOf rdf:resource="http://nmrML.org/nmrCV#NMR:1000524"/>
+    <obo:IAO_0000115 xml:lang="en">Declares that a document holds processed spectra only because its source contained no raw time-domain data (for example a JCAMP-DX spectrum export or a folder with processed data only); the document then has no fidData element.</obo:IAO_0000115>
+    <nmr2d:nmrMLLocation>fileDescription/fileContent/cvParam (rule S-12)</nmr2d:nmrMLLocation>
+    <obo:IAO_0000114 rdf:resource="http://purl.obolibrary.org/obo/IAO_0000125"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://w3id.org/nmrml/nmr2d/NMR2D_0000081">
+    <rdfs:label xml:lang="en">evolution time increment</rdfs:label>
+    <oboInOwl:id>NMR2D:0000081</oboInOwl:id>
+    <rdfs:subClassOf rdf:resource="http://nmrML.org/nmrCV#NMR:1400023"/>
+    <obo:IAO_0000115 xml:lang="en">The increase of the evolution time between successive complex points of an indirect dimension; for Bruker data the delay increment IN times the number of times the delay occurs in the pulse program (ND).</obo:IAO_0000115>
+    <nmr2d:brukerParameter>IN[0] x nd0 (2D)</nmr2d:brukerParameter>
+    <nmr2d:nmrMLLocation>indirectDimensionParameterSet/dwellTime</nmr2d:nmrMLLocation>
+    <obo:IAO_0000114 rdf:resource="http://purl.obolibrary.org/obo/IAO_0000125"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://w3id.org/nmrml/nmr2d/NMR2D_0000107">
+    <rdfs:label xml:lang="en">heteronuclear single quantum multiple bond correlation spectrum</rdfs:label>
+    <oboInOwl:id>NMR2D:0000107</oboInOwl:id>
+    <rdfs:subClassOf rdf:resource="http://nmrML.org/nmrCV#NMR:1000121"/>
+    <rdfs:subClassOf rdf:resource="http://nmrML.org/nmrCV#NMR:1400162"/>
+    <obo:IAO_0000115 xml:lang="en">A 2D heteronuclear long-range correlation spectrum recorded with an HSQC-type sequence tuned to small couplings; the long-range variant (LR-HSQMBC) shows four- and five-bond correlations.</obo:IAO_0000115>
+    <obo:IAO_0000118 xml:lang="en">HSQMBC spectrum</obo:IAO_0000118>
+    <obo:IAO_0000119>Williamson et al., J. Org. Chem. 79, 3887 (2014)</obo:IAO_0000119>
+    <obo:IAO_0000114 rdf:resource="http://purl.obolibrary.org/obo/IAO_0000125"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://w3id.org/nmrml/nmr2d/NMR2D_0000062">
+    <rdfs:label xml:lang="en">Bruker 2ri file</rdfs:label>
+    <oboInOwl:id>NMR2D:0000062</oboInOwl:id>
+    <rdfs:subClassOf rdf:resource="http://nmrML.org/nmrCV#NMR:1000318"/>
+    <obo:IAO_0000115 xml:lang="en">Bruker processed 2D data file holding the component that is real in F2 and imaginary in F1.</obo:IAO_0000115>
+    <obo:IAO_0000114 rdf:resource="http://purl.obolibrary.org/obo/IAO_0000125"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://w3id.org/nmrml/nmr2d/NMR2D_0000050">
+    <rdfs:label xml:lang="en">submatrix storage layout</rdfs:label>
+    <oboInOwl:id>NMR2D:0000050</oboInOwl:id>
+    <rdfs:subClassOf rdf:resource="http://nmrML.org/nmrCV#NMR:1000011"/>
+    <obo:IAO_0000115 xml:lang="en">Storage of a multidimensional array as equally sized rectangular tiles (submatrices), tiles in row-major order and points within a tile in row-major order.</obo:IAO_0000115>
+    <nmr2d:brukerParameter>XDIM (procs, proc2s)</nmr2d:brukerParameter>
+    <obo:IAO_0000114 rdf:resource="http://purl.obolibrary.org/obo/IAO_0000125"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://w3id.org/nmrml/nmr2d/NMR2D_0000013">
+    <rdfs:label xml:lang="en">sensitivity-improved echo-antiecho heteronuclear single quantum coherence pulse sequence</rdfs:label>
+    <oboInOwl:id>NMR2D:0000013</oboInOwl:id>
+    <rdfs:subClassOf rdf:resource="https://w3id.org/nmrml/nmr2d/NMR2D_0000012"/>
+    <obo:IAO_0000115 xml:lang="en">An HSQC pulse sequence with gradient coherence selection in echo-antiecho mode and sensitivity improvement (preservation of equivalent pathways), with heteronuclear decoupling during acquisition.</obo:IAO_0000115>
+    <obo:IAO_0000119>Palmer, Cavanagh, Wright and Rance, J. Magn. Reson. 93, 151 (1991); Kay, Keifer and Saarinen, J. Am. Chem. Soc. 114, 10663 (1992); Schleucher et al., J. Biomol. NMR 4, 301 (1994)</obo:IAO_0000119>
+    <nmr2d:brukerParameter>PULPROG = hsqcetgpsisp*</nmr2d:brukerParameter>
+    <obo:IAO_0000114 rdf:resource="http://purl.obolibrary.org/obo/IAO_0000125"/>
+  </owl:Class>
+  <owl:ObjectProperty rdf:about="https://w3id.org/nmrml/nmr2d/NMR2D_0002008">
+    <rdfs:label xml:lang="en">projection of</rdfs:label>
+    <rdfs:subPropertyOf rdf:resource="http://www.w3.org/ns/prov#wasDerivedFrom"/>
+    <obo:IAO_0000115 xml:lang="en">Relates a 1D spectrum to the multidimensional spectrum it was projected from.</obo:IAO_0000115>
+  </owl:ObjectProperty>
+  <owl:Class rdf:about="http://nmrML.org/nmrCV#NMR:1400161">
+    <rdfs:label>1D spectrum</rdfs:label>
+  </owl:Class>
+  <owl:DatatypeProperty rdf:about="https://w3id.org/nmrml/nmr2d/NMR2D_0003001">
+    <rdfs:label xml:lang="en">dimension label</rdfs:label>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <obo:IAO_0000115 xml:lang="en">Conventional label of a spectral dimension (F2, F1, ...).</obo:IAO_0000115>
+  </owl:DatatypeProperty>
+  <owl:ObjectProperty rdf:about="https://w3id.org/nmrml/nmr2d/NMR2D_0002006">
+    <rdfs:label xml:lang="en">has data component</rdfs:label>
+    <obo:IAO_0000115 xml:lang="en">Relates a spectrum to a hypercomplex data component that is stored for it.</obo:IAO_0000115>
+    <rdfs:range rdf:resource="https://w3id.org/nmrml/nmr2d/NMR2D_0000040"/>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://w3id.org/nmrml/nmr2d/NMR2D_0002003">
+    <rdfs:label xml:lang="en">has encoding method</rdfs:label>
+    <obo:IAO_0000115 xml:lang="en">Relates a spectral dimension to its quadrature-detection or frequency-sign discrimination method (an nmrCV / NMR2D class used as an individual).</obo:IAO_0000115>
+    <rdfs:domain rdf:resource="https://w3id.org/nmrml/nmr2d/NMR2D_0000030"/>
+  </owl:ObjectProperty>
+  <owl:Class rdf:about="https://w3id.org/nmrml/nmr2d/NMR2D_0000087">
+    <rdfs:label xml:lang="en">radiofrequency nutation frequency</rdfs:label>
+    <oboInOwl:id>NMR2D:0000087</oboInOwl:id>
+    <rdfs:subClassOf rdf:resource="http://nmrML.org/nmrCV#NMR:1400027"/>
+    <obo:IAO_0000115 xml:lang="en">The precession frequency of magnetisation about the radiofrequency field, 1/(4 x 90-degree pulse length); equal to gamma B1 / 2 pi.</obo:IAO_0000115>
+    <obo:IAO_0000114 rdf:resource="http://purl.obolibrary.org/obo/IAO_0000125"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://w3id.org/nmrml/nmr2d/NMR2D_0000111">
+    <rdfs:label xml:lang="en">attached proton test pulse sequence</rdfs:label>
+    <oboInOwl:id>NMR2D:0000111</oboInOwl:id>
+    <rdfs:subClassOf rdf:resource="http://nmrML.org/nmrCV#NMR:1400169"/>
+    <obo:IAO_0000115 xml:lang="en">A 1D carbon-13 spin-echo pulse sequence in which the heteronuclear coupling modulates the signal phase, so that CH and CH3 signals appear with opposite sign to C and CH2 signals.</obo:IAO_0000115>
+    <obo:IAO_0000118 xml:lang="en">J-modulated spin echo</obo:IAO_0000118>
+    <obo:IAO_0000119>Patt and Shoolery, J. Magn. Reson. 46, 535 (1982)</obo:IAO_0000119>
+    <obo:IAO_0000114 rdf:resource="http://purl.obolibrary.org/obo/IAO_0000125"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://w3id.org/nmrml/nmr2d/NMR2D_0000083">
+    <rdfs:label xml:lang="en">heteronuclear one-bond coupling constant setting</rdfs:label>
+    <oboInOwl:id>NMR2D:0000083</oboInOwl:id>
+    <rdfs:subClassOf rdf:resource="http://nmrML.org/nmrCV#NMR:1001954"/>
+    <obo:IAO_0000115 xml:lang="en">The value of the one-bond heteronuclear scalar coupling constant from which the INEPT transfer delays of a heteronuclear pulse sequence are calculated.</obo:IAO_0000115>
+    <nmr2d:brukerParameter>CNST[2] = J(XH)</nmr2d:brukerParameter>
+    <obo:IAO_0000114 rdf:resource="http://purl.obolibrary.org/obo/IAO_0000125"/>
+  </owl:Class>
+  <owl:DatatypeProperty rdf:about="https://w3id.org/nmrml/nmr2d/NMR2D_0003010">
+    <rdfs:label xml:lang="en">sample temperature in kelvin</rdfs:label>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#double"/>
+    <obo:IAO_0000115 xml:lang="en">Sample temperature during acquisition, in kelvin.</obo:IAO_0000115>
+  </owl:DatatypeProperty>
+  <owl:Class rdf:about="https://w3id.org/nmrml/nmr2d/NMR2D_0000053">
+    <rdfs:label xml:lang="en">J-resolved symmetrization</rdfs:label>
+    <oboInOwl:id>NMR2D:0000053</oboInOwl:id>
+    <rdfs:subClassOf rdf:resource="http://nmrML.org/nmrCV#NMR:1400081"/>
+    <obo:IAO_0000115 xml:lang="en">Symmetrization of a tilted 2D J-resolved spectrum about the zero-frequency line of the J dimension, replacing each pair of mirror-image points by the smaller of the two.</obo:IAO_0000115>
+    <nmr2d:brukerParameter>command symj; SYMM = symj (3)</nmr2d:brukerParameter>
+    <obo:IAO_0000114 rdf:resource="http://purl.obolibrary.org/obo/IAO_0000125"/>
+  </owl:Class>
+  <owl:ObjectProperty rdf:about="https://w3id.org/nmrml/nmr2d/NMR2D_0002004">
+    <rdfs:label xml:lang="en">has pulse sequence</rdfs:label>
+    <obo:IAO_0000115 xml:lang="en">Relates an NMR experiment data set to the type of pulse sequence used.</obo:IAO_0000115>
+    <rdfs:domain rdf:resource="https://w3id.org/nmrml/nmr2d/NMR2D_0000100"/>
+  </owl:ObjectProperty>
+  <owl:DatatypeProperty rdf:about="https://w3id.org/nmrml/nmr2d/NMR2D_0003008">
+    <rdfs:label xml:lang="en">SHA-256 checksum</rdfs:label>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <obo:IAO_0000115 xml:lang="en">SHA-256 of the bytes of a file or data array, 64 lower-case hexadecimal digits.</obo:IAO_0000115>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://w3id.org/nmrml/nmr2d/NMR2D_0003007">
+    <rdfs:label xml:lang="en">axis end value</rdfs:label>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#double"/>
+    <obo:IAO_0000115 xml:lang="en">Axis value at the last stored point of a frequency-domain dimension, in its axis unit.</obo:IAO_0000115>
+  </owl:DatatypeProperty>
+  <owl:AnnotationProperty rdf:about="http://www.geneontology.org/formats/oboInOwl#id"/>
+  <owl:Class rdf:about="https://w3id.org/nmrml/nmr2d/NMR2D_0000105">
+    <rdfs:label xml:lang="en">ADEQUATE spectrum</rdfs:label>
+    <oboInOwl:id>NMR2D:0000105</oboInOwl:id>
+    <rdfs:subClassOf rdf:resource="http://nmrML.org/nmrCV#NMR:1000121"/>
+    <rdfs:subClassOf rdf:resource="http://nmrML.org/nmrCV#NMR:1400162"/>
+    <obo:IAO_0000115 xml:lang="en">A 2D spectrum correlating protons with pairs of directly bonded carbon-13 nuclei through carbon-carbon double-quantum coherence (1,1- and 1,n-ADEQUATE).</obo:IAO_0000115>
+    <obo:IAO_0000118 xml:lang="en">adequate sensitivity double-quantum spectroscopy spectrum</obo:IAO_0000118>
+    <obo:IAO_0000119>Reif et al., J. Magn. Reson. A 118, 282 (1996)</obo:IAO_0000119>
+    <obo:IAO_0000114 rdf:resource="http://purl.obolibrary.org/obo/IAO_0000125"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://w3id.org/nmrml/nmr2d/NMR2D_0000095">
+    <rdfs:label xml:lang="en">audit trail checksum verification</rdfs:label>
+    <oboInOwl:id>NMR2D:0000095</oboInOwl:id>
+    <rdfs:subClassOf rdf:resource="http://nmrML.org/nmrCV#NMR:1400116"/>
+    <obo:IAO_0000115 xml:lang="en">A quality check that recomputes the checksum of a data file and compares it with the checksum recorded for that file in a vendor audit trail.</obo:IAO_0000115>
+    <obo:IAO_0000114 rdf:resource="http://purl.obolibrary.org/obo/IAO_0000125"/>
+  </owl:Class>
+  <owl:DatatypeProperty rdf:about="https://w3id.org/nmrml/nmr2d/NMR2D_0003013">
+    <rdfs:label xml:lang="en">file path</rdfs:label>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <obo:IAO_0000115 xml:lang="en">Path of a file relative to the root of the vendor data set.</obo:IAO_0000115>
+  </owl:DatatypeProperty>
+  <owl:AnnotationProperty rdf:about="http://purl.obolibrary.org/obo/IAO_0000112">
+    <rdfs:label>example of usage</rdfs:label>
+  </owl:AnnotationProperty>
+  <owl:Class rdf:about="https://w3id.org/nmrml/nmr2d/NMR2D_0000063">
+    <rdfs:label xml:lang="en">Bruker 2ir file</rdfs:label>
+    <oboInOwl:id>NMR2D:0000063</oboInOwl:id>
+    <rdfs:subClassOf rdf:resource="http://nmrML.org/nmrCV#NMR:1000318"/>
+    <obo:IAO_0000115 xml:lang="en">Bruker processed 2D data file holding the component that is imaginary in F2 and real in F1.</obo:IAO_0000115>
+    <obo:IAO_0000114 rdf:resource="http://purl.obolibrary.org/obo/IAO_0000125"/>
+  </owl:Class>
+  <owl:Class rdf:about="http://nmrML.org/nmrCV#NMR:1000128">
+    <rdfs:label>homonuclear J-resolved spectrum</rdfs:label>
+    <rdfs:subClassOf rdf:resource="http://nmrML.org/nmrCV#NMR:1000086"/>
+  </owl:Class>
+  <owl:DatatypeProperty rdf:about="https://w3id.org/nmrml/nmr2d/NMR2D_0003006">
+    <rdfs:label xml:lang="en">axis start value</rdfs:label>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#double"/>
+    <obo:IAO_0000115 xml:lang="en">Axis value at the first stored point of a frequency-domain dimension, in its axis unit.</obo:IAO_0000115>
+  </owl:DatatypeProperty>
+  <owl:AnnotationProperty rdf:about="http://www.w3.org/2004/02/skos/core#closeMatch"/>
+  <owl:AnnotationProperty rdf:about="http://www.geneontology.org/formats/oboInOwl#hasDbXref"/>
+  <owl:Class rdf:about="https://w3id.org/nmrml/nmr2d/NMR2D_0000040">
+    <rdfs:label xml:lang="en">hypercomplex data component</rdfs:label>
+    <oboInOwl:id>NMR2D:0000040</oboInOwl:id>
+    <rdfs:subClassOf rdf:resource="http://nmrML.org/nmrCV#NMR:1000172"/>
+    <obo:IAO_0000115 xml:lang="en">One of the 2^n real-valued parts of an n-dimensional hypercomplex spectrum, identified by whether it is real (R) or imaginary (I) in each dimension.</obo:IAO_0000115>
+    <nmr2d:nmrMLLocation>BinaryDataArrayType/@dataComponent</nmr2d:nmrMLLocation>
+    <obo:IAO_0000114 rdf:resource="http://purl.obolibrary.org/obo/IAO_0000125"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://w3id.org/nmrml/nmr2d/NMR2D_0000030">
+    <rdfs:label xml:lang="en">spectral dimension</rdfs:label>
+    <oboInOwl:id>NMR2D:0000030</oboInOwl:id>
+    <rdfs:subClassOf rdf:resource="http://nmrML.org/nmrCV#NMR:1000201"/>
+    <obo:IAO_0000115 xml:lang="en">One axis of a multidimensional NMR data set: a time axis before Fourier transformation or a frequency axis after it. Each dimension has an observed nucleus, a number of points, a spectral width and a reference frequency.</obo:IAO_0000115>
+    <nmr2d:nmrMLLocation>/nmrML/spectrumList/spectrumMultiD/spectrumDimensionList/spectrumDimension</nmr2d:nmrMLLocation>
+    <obo:IAO_0000114 rdf:resource="http://purl.obolibrary.org/obo/IAO_0000125"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://w3id.org/nmrml/nmr2d/NMR2D_0000066">
+    <rdfs:label xml:lang="en">audit trail file</rdfs:label>
+    <oboInOwl:id>NMR2D:0000066</oboInOwl:id>
+    <rdfs:subClassOf rdf:resource="http://nmrML.org/nmrCV#NMR:1400267"/>
+    <obo:IAO_0000115 xml:lang="en">A data file that records, in order, the operations applied to a data set with their time, user, software version and a checksum of the resulting data.</obo:IAO_0000115>
+    <obo:IAO_0000114 rdf:resource="http://purl.obolibrary.org/obo/IAO_0000125"/>
+  </owl:Class>
+  <owl:Class rdf:about="http://nmrML.org/nmrCV#NMR:1400048">
+    <rdfs:label>data encoding</rdfs:label>
+  </owl:Class>
+  <owl:Class rdf:about="http://nmrML.org/nmrCV#NMR:1000172">
+    <rdfs:label>NMR spectrum descriptor</rdfs:label>
+  </owl:Class>
+  <owl:Class rdf:about="http://nmrML.org/nmrCV#NMR:1000120">
+    <rdfs:label>homonuclear chemical shift spectrum</rdfs:label>
+  </owl:Class>
+  <owl:Class rdf:about="http://nmrML.org/nmrCV#NMR:1400081">
+    <rdfs:label>symmetrisation</rdfs:label>
+  </owl:Class>
+  <owl:Class rdf:about="http://nmrML.org/nmrCV#NMR:1400027">
+    <rdfs:label>field strength</rdfs:label>
+  </owl:Class>
+  <owl:Class rdf:about="http://nmrML.org/nmrCV#NMR:1000264">
+    <rdfs:label>Bruker FID file</rdfs:label>
+  </owl:Class>
+  <owl:Class rdf:about="http://nmrML.org/nmrCV#NMR:1000107">
+    <rdfs:label>heteronuclear single quantum coherence spectrum</rdfs:label>
+    <rdfs:subClassOf rdf:resource="http://nmrML.org/nmrCV#NMR:1400162"/>
+  </owl:Class>
+  <owl:Class rdf:about="http://nmrML.org/nmrCV#NMR:1000524">
+    <rdfs:label>data file content</rdfs:label>
+  </owl:Class>
+  <owl:Class rdf:about="http://nmrML.org/nmrCV#NMR:1000011">
+    <rdfs:label>data file attribute</rdfs:label>
+  </owl:Class>
+  <owl:Class rdf:about="http://nmrML.org/nmrCV#NMR:1400017">
+    <rdfs:label>number of acquisition data points</rdfs:label>
+  </owl:Class>
+  <owl:Class rdf:about="https://w3id.org/nmrml/nmr2d/NMR2D_0000001">
+    <rdfs:label xml:lang="en">correlation spectroscopy spectrum</rdfs:label>
+    <oboInOwl:id>NMR2D:0000001</oboInOwl:id>
+    <rdfs:subClassOf rdf:resource="http://nmrML.org/nmrCV#NMR:1400162"/>
+    <rdfs:subClassOf rdf:resource="http://nmrML.org/nmrCV#NMR:1000120"/>
+    <obo:IAO_0000115 xml:lang="en">A homonuclear 2D spectrum in which cross peaks connect nuclei that share a scalar (J) coupling, obtained with a COSY pulse sequence (two 90-degree pulses separated by an incremented evolution period).</obo:IAO_0000115>
+    <obo:IAO_0000118 xml:lang="en">COSY spectrum</obo:IAO_0000118>
+    <skos:closeMatch rdf:resource="http://purl.obolibrary.org/obo/CHMO_0002450"/>
+    <obo:IAO_0000119>Aue, Bartholdi and Ernst, J. Chem. Phys. 64, 2229 (1976)</obo:IAO_0000119>
+    <nmr2d:brukerParameter>PULPROG = cosy*</nmr2d:brukerParameter>
+    <obo:IAO_0000114 rdf:resource="http://purl.obolibrary.org/obo/IAO_0000125"/>
+  </owl:Class>
+  <owl:Class rdf:about="http://nmrML.org/nmrCV#NMR:1400267">
+    <rdfs:label>data file</rdfs:label>
+  </owl:Class>
+  <owl:Class rdf:about="http://nmrML.org/nmrCV#NMR:1000086">
+    <rdfs:label>2D J-resolved spectrum</rdfs:label>
+    <rdfs:subClassOf rdf:resource="http://nmrML.org/nmrCV#NMR:1400162"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://w3id.org/nmrml/nmr2d/NMR2D_0000101">
+    <rdfs:label xml:lang="en">free induction decay data</rdfs:label>
+    <oboInOwl:id>NMR2D:0000101</oboInOwl:id>
+    <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/IAO_0000027"/>
+    <obo:IAO_0000115 xml:lang="en">Time-domain NMR signal as digitised by the spectrometer, for a multidimensional experiment the full series of FIDs for all increments.</obo:IAO_0000115>
+    <obo:IAO_0000114 rdf:resource="http://purl.obolibrary.org/obo/IAO_0000125"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://w3id.org/nmrml/nmr2d/NMR2D_0000012">
+    <rdfs:label xml:lang="en">heteronuclear single quantum coherence pulse sequence</rdfs:label>
+    <oboInOwl:id>NMR2D:0000012</oboInOwl:id>
+    <rdfs:subClassOf rdf:resource="http://nmrML.org/nmrCV#NMR:1000220"/>
+    <obo:IAO_0000115 xml:lang="en">A 2D pulse sequence that transfers proton magnetisation to a directly bonded heteronucleus by INEPT, lets heteronuclear single-quantum coherence evolve during t1, and transfers it back to protons for detection.</obo:IAO_0000115>
+    <obo:IAO_0000118 xml:lang="en">HSQC pulse sequence</obo:IAO_0000118>
+    <obo:IAO_0000119>Bodenhausen and Ruben, Chem. Phys. Lett. 69, 185 (1980)</obo:IAO_0000119>
+    <nmr2d:brukerParameter>PULPROG = hsqc*</nmr2d:brukerParameter>
+    <obo:IAO_0000114 rdf:resource="http://purl.obolibrary.org/obo/IAO_0000125"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://w3id.org/nmrml/nmr2d/NMR2D_0000100">
+    <rdfs:label xml:lang="en">NMR experiment data set</rdfs:label>
+    <oboInOwl:id>NMR2D:0000100</oboInOwl:id>
+    <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/IAO_0000100"/>
+    <obo:IAO_0000115 xml:lang="en">The data set produced by one NMR experiment: the raw time-domain data, the acquisition parameters and pulse program, and any spectra processed from them (for Bruker data, one experiment folder).</obo:IAO_0000115>
+    <obo:IAO_0000114 rdf:resource="http://purl.obolibrary.org/obo/IAO_0000125"/>
+  </owl:Class>
+  <owl:Class rdf:about="http://nmrML.org/nmrCV#NMR:1000121">
+    <rdfs:label>heteronuclear chemical shift spectrum</rdfs:label>
+  </owl:Class>
+  <owl:Class rdf:about="http://nmrML.org/nmrCV#NMR:1400162">
+    <rdfs:label>2D spectrum</rdfs:label>
+  </owl:Class>
+  <owl:Class rdf:about="http://nmrML.org/nmrCV#NMR:1000318">
+    <rdfs:label>Bruker NMR spectrum file</rdfs:label>
+  </owl:Class>
+  <owl:Class rdf:about="http://nmrML.org/nmrCV#NMR:1000201">
+    <rdfs:label>2D spectrum coordinate system descriptor</rdfs:label>
+  </owl:Class>
+  <owl:Class rdf:about="http://purl.obolibrary.org/obo/IAO_0000027">
+    <rdfs:label>data item</rdfs:label>
+  </owl:Class>
+  <owl:Class rdf:about="http://nmrML.org/nmrCV#NMR:1400023">
+    <rdfs:label>dwell time</rdfs:label>
+  </owl:Class>
+  <owl:Class rdf:about="http://nmrML.org/nmrCV#NMR:1400038">
+    <rdfs:label>frequency domain data processing</rdfs:label>
+  </owl:Class>
+  <owl:Class rdf:about="http://nmrML.org/nmrCV#NMR:1000561">
+    <rdfs:label>data file checksum type</rdfs:label>
+  </owl:Class>
+  <owl:Class rdf:about="http://nmrML.org/nmrCV#NMR:1001954">
+    <rdfs:label>NMR acquisition parameter</rdfs:label>
+  </owl:Class>
+  <owl:Class rdf:about="http://nmrML.org/nmrCV#NMR:1400116">
+    <rdfs:label>NMR quality check</rdfs:label>
+  </owl:Class>
+  <owl:Class rdf:about="http://nmrML.org/nmrCV#NMR:1000231">
+    <rdfs:label>peak feature</rdfs:label>
+  </owl:Class>
+  <owl:Class rdf:about="http://nmrML.org/nmrCV#NMR:1000276">
+    <rdfs:label>Varian NMR software</rdfs:label>
+  </owl:Class>
+  <owl:Class rdf:about="http://nmrML.org/nmrCV#NMR:1400168">
+    <rdfs:label> total correlation spectroscopy pulse sequence</rdfs:label>
+    <rdfs:subClassOf rdf:resource="http://nmrML.org/nmrCV#NMR:1000220"/>
+  </owl:Class>
+  <owl:Class rdf:about="http://nmrML.org/nmrCV#NMR:1400169">
+    <rdfs:label>1D pulse sequence</rdfs:label>
+  </owl:Class>
+  <owl:Class rdf:about="http://nmrML.org/nmrCV#NMR:1400170">
+    <rdfs:label>J-resolved pulse sequence</rdfs:label>
+    <rdfs:subClassOf rdf:resource="http://nmrML.org/nmrCV#NMR:1000220"/>
+  </owl:Class>
+  <owl:Class rdf:about="http://nmrML.org/nmrCV#NMR:1000220">
+    <rdfs:label>2D pulse sequence</rdfs:label>
+  </owl:Class>
+  <owl:Class rdf:about="http://nmrML.org/nmrCV#NMR:1400122">
+    <rdfs:label>pulse sequence file</rdfs:label>
+  </owl:Class>
+  <owl:Class rdf:about="http://nmrML.org/nmrCV#NMR:1000310">
+    <rdfs:label>acquisition log file</rdfs:label>
+  </owl:Class>
+  <owl:Class rdf:about="http://nmrML.org/nmrCV#NMR:1000008">
+    <rdfs:label>quadrature detection</rdfs:label>
+  </owl:Class>
+  <owl:Class rdf:about="http://purl.obolibrary.org/obo/IAO_0000100">
+    <rdfs:label>data set</rdfs:label>
+  </owl:Class>
+</rdf:RDF>

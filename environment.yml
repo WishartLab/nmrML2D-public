@@ -1,0 +1,20 @@
+# Development and runtime environment for nmrml2d.
+#   conda env create -f environment.yml      (run from the repository root)
+#   conda activate nmrML2D
+# The package is installed in editable mode, so source changes take effect immediately.
+name: nmrML2D
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12
+  - numpy>=1.21
+  - lxml>=4.9          # nmrML validation (XML Schema)
+  - rdflib>=7          # CV term checks, RDF / JSON-LD export
+  - pyshacl>=0.25      # SHACL validation
+  - jsonschema>=4      # tests: JSON intermediate schema
+  - scipy              # tests: hypercomplex quadrant check
+  - pytest
+  - pip
+  - pip:
+      - nmrglue>=0.10  # tests: cross-check of Bruker submatrix reordering
+      - -e .

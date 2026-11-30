@@ -1,0 +1,15 @@
+The specification text (nmrML-2D-specification.md), the NMR2D vocabulary
+(ontology/nmr2d.ttl, ontology/nmr2d.owl), the SHACL shapes, the CV mapping rules,
+the survey and the examples in this folder are
+
+Copyright (c) 2026 Wishart Lab, University of Alberta
+
+and licensed under the Creative Commons Attribution 4.0 International licence
+(CC BY 4.0): https://creativecommons.org/licenses/by/4.0/
+
+You may share and adapt them for any purpose, provided you give appropriate
+credit, link to the licence and indicate if changes were made.
+
+The XML Schema (schema/nmrML-2D.xsd), the JSON Schema and the build tools are
+code and are covered by the MIT licence in ../LICENSE. Files in upstream/ come
+from the nmrML project and keep their own licence (upstream/LICENSE-nmrML).

@@ -1,0 +1,1420 @@
+[
+  {
+    "@id": "urn:nmrml2d:7deabb7bb03b76ef80b1e6dcc4e540acf0fcb9fa9f03f2a7681146a50aa5907f#file-pdata-1-portf",
+    "@type": [
+      "http://nmrML.org/nmrCV#NMR:1400267"
+    ],
+    "https://w3id.org/nmrml/nmr2d/NMR2D_0003008": [
+      {
+        "@value": "395b6869eb7ffaec1aac78efad846672c1dab5eac7c38120c29582a3e8c9277d"
+      }
+    ],
+    "https://w3id.org/nmrml/nmr2d/NMR2D_0003013": [
+      {
+        "@value": "pdata/1/portf"
+      }
+    ]
+  },
+  {
+    "@id": "urn:nmrml2d:7deabb7bb03b76ef80b1e6dcc4e540acf0fcb9fa9f03f2a7681146a50aa5907f#file-pdata-1-procs",
+    "@type": [
+      "http://nmrML.org/nmrCV#NMR:1400123",
+      "http://nmrML.org/nmrCV#NMR:1000251"
+    ],
+    "https://w3id.org/nmrml/nmr2d/NMR2D_0003008": [
+      {
+        "@value": "005f01576fb410db71a97e577a78660dfbffefaf4316eee3c42802b9c7bcc3a6"
+      }
+    ],
+    "https://w3id.org/nmrml/nmr2d/NMR2D_0003013": [
+      {
+        "@value": "pdata/1/procs"
+      }
+    ]
+  },
+  {
+    "@id": "urn:nmrml2d:7deabb7bb03b76ef80b1e6dcc4e540acf0fcb9fa9f03f2a7681146a50aa5907f#spectrum-pdata-1-F2",
+    "@type": [
+      "https://w3id.org/nmrml/nmr2d/NMR2D_0000031"
+    ],
+    "https://w3id.org/nmrml/nmr2d/NMR2D_0002002": [
+      {
+        "@id": "http://purl.obolibrary.org/obo/CHEBI_29236"
+      }
+    ],
+    "https://w3id.org/nmrml/nmr2d/NMR2D_0002009": [
+      {
+        "@id": "urn:nmrml2d:7deabb7bb03b76ef80b1e6dcc4e540acf0fcb9fa9f03f2a7681146a50aa5907f#acq-F2"
+      }
+    ],
+    "https://w3id.org/nmrml/nmr2d/NMR2D_0002010": [
+      {
+        "@id": "http://purl.obolibrary.org/obo/UO_0000169"
+      }
+    ],
+    "https://w3id.org/nmrml/nmr2d/NMR2D_0003001": [
+      {
+        "@value": "F2"
+      }
+    ],
+    "https://w3id.org/nmrml/nmr2d/NMR2D_0003002": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#nonNegativeInteger",
+        "@value": "1"
+      }
+    ],
+    "https://w3id.org/nmrml/nmr2d/NMR2D_0003003": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#positiveInteger",
+        "@value": "1024"
+      }
+    ],
+    "https://w3id.org/nmrml/nmr2d/NMR2D_0003004": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#double",
+        "@value": 8403.36134453782
+      }
+    ],
+    "https://w3id.org/nmrml/nmr2d/NMR2D_0003005": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#double",
+        "@value": 700.169932642271
+      }
+    ],
+    "https://w3id.org/nmrml/nmr2d/NMR2D_0003006": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#double",
+        "@value": 10.79672
+      }
+    ],
+    "https://w3id.org/nmrml/nmr2d/NMR2D_0003007": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#double",
+        "@value": -1.1934477372713257
+      }
+    ]
+  },
+  {
+    "@id": "urn:nmrml2d:7deabb7bb03b76ef80b1e6dcc4e540acf0fcb9fa9f03f2a7681146a50aa5907f#file-gradient_calib",
+    "@type": [
+      "http://nmrML.org/nmrCV#NMR:1400267"
+    ],
+    "https://w3id.org/nmrml/nmr2d/NMR2D_0003008": [
+      {
+        "@value": "cb742b5225af9c04c2ebae4292bffd34252a27721b146b3d93e4680d4cfcc33c"
+      }
+    ],
+    "https://w3id.org/nmrml/nmr2d/NMR2D_0003013": [
+      {
+        "@value": "gradient_calib"
+      }
+    ]
+  },
+  {
+    "@id": "urn:nmrml2d:7deabb7bb03b76ef80b1e6dcc4e540acf0fcb9fa9f03f2a7681146a50aa5907f#file-specpar",
+    "@type": [
+      "http://nmrML.org/nmrCV#NMR:1400267"
+    ],
+    "https://w3id.org/nmrml/nmr2d/NMR2D_0003008": [
+      {
+        "@value": "f20bd8ba3391440c4d1381c3ae4d650f72069f9e2438f49c31728b0ba63c9095"
+      }
+    ],
+    "https://w3id.org/nmrml/nmr2d/NMR2D_0003013": [
+      {
+        "@value": "specpar"
+      }
+    ]
+  },
+  {
+    "@id": "urn:nmrml2d:7deabb7bb03b76ef80b1e6dcc4e540acf0fcb9fa9f03f2a7681146a50aa5907f#file-acqu2",
+    "@type": [
+      "http://nmrML.org/nmrCV#NMR:1002006"
+    ],
+    "https://w3id.org/nmrml/nmr2d/NMR2D_0003008": [
+      {
+        "@value": "dafbd07caae3c73686a8e6c4b2dff788c460b72cfe37b1fd4ce799f193246e53"
+      }
+    ],
+    "https://w3id.org/nmrml/nmr2d/NMR2D_0003013": [
+      {
+        "@value": "acqu2"
+      }
+    ]
+  },
+  {
+    "@id": "urn:nmrml2d:7deabb7bb03b76ef80b1e6dcc4e540acf0fcb9fa9f03f2a7681146a50aa5907f#file-spnam1",
+    "@type": [
+      "http://nmrML.org/nmrCV#NMR:1400121"
+    ],
+    "https://w3id.org/nmrml/nmr2d/NMR2D_0003008": [
+      {
+        "@value": "af93751c22bef31841bef10bf35383ad9a495ab4d91b44719bbd5c8a24f4b20f"
+      }
+    ],
+    "https://w3id.org/nmrml/nmr2d/NMR2D_0003013": [
+      {
+        "@value": "spnam1"
+      }
+    ]
+  },
+  {
+    "@id": "urn:nmrml2d:7deabb7bb03b76ef80b1e6dcc4e540acf0fcb9fa9f03f2a7681146a50aa5907f#spectrum-pdata-98-F2",
+    "@type": [
+      "https://w3id.org/nmrml/nmr2d/NMR2D_0000031"
+    ],
+    "https://w3id.org/nmrml/nmr2d/NMR2D_0002002": [
+      {
+        "@id": "http://purl.obolibrary.org/obo/CHEBI_29236"
+      }
+    ],
+    "https://w3id.org/nmrml/nmr2d/NMR2D_0002010": [
+      {
+        "@id": "http://purl.obolibrary.org/obo/UO_0000169"
+      }
+    ],
+    "https://w3id.org/nmrml/nmr2d/NMR2D_0003001": [
+      {
+        "@value": "F2"
+      }
+    ],
+    "https://w3id.org/nmrml/nmr2d/NMR2D_0003002": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#nonNegativeInteger",
+        "@value": "0"
+      }
+    ],
+    "https://w3id.org/nmrml/nmr2d/NMR2D_0003003": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#positiveInteger",
+        "@value": "1024"
+      }
+    ],
+    "https://w3id.org/nmrml/nmr2d/NMR2D_0003004": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#double",
+        "@value": 8403.36134453782
+      }
+    ],
+    "https://w3id.org/nmrml/nmr2d/NMR2D_0003005": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#double",
+        "@value": 700.169929499008
+      }
+    ],
+    "https://w3id.org/nmrml/nmr2d/NMR2D_0003006": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#double",
+        "@value": 10.80121
+      }
+    ],
+    "https://w3id.org/nmrml/nmr2d/NMR2D_0003007": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#double",
+        "@value": -1.1889577910986162
+      }
+    ]
+  },
+  {
+    "@id": "urn:nmrml2d:7deabb7bb03b76ef80b1e6dcc4e540acf0fcb9fa9f03f2a7681146a50aa5907f#file-pdata-1-proc2",
+    "@type": [
+      "http://nmrML.org/nmrCV#NMR:1400123"
+    ],
+    "https://w3id.org/nmrml/nmr2d/NMR2D_0003008": [
+      {
+        "@value": "0accbea61046e31f37446c71df2ae7e2ea0c9f2728e06726bbcbf6abfc4001fb"
+      }
+    ],
+    "https://w3id.org/nmrml/nmr2d/NMR2D_0003013": [
+      {
+        "@value": "pdata/1/proc2"
+      }
+    ]
+  },
+  {
+    "@id": "urn:nmrml2d:7deabb7bb03b76ef80b1e6dcc4e540acf0fcb9fa9f03f2a7681146a50aa5907f#file-ser",
+    "@type": [
+      "http://nmrML.org/nmrCV#NMR:1400119",
+      "https://w3id.org/nmrml/nmr2d/NMR2D_0000060"
+    ],
+    "https://w3id.org/nmrml/nmr2d/NMR2D_0003008": [
+      {
+        "@value": "8074b43c3f6e4f10e5f44c5695bff5f2adf30aad160134a358481be06c08a5be"
+      }
+    ],
+    "https://w3id.org/nmrml/nmr2d/NMR2D_0003013": [
+      {
+        "@value": "ser"
+      }
+    ]
+  },
+  {
+    "@id": "urn:nmrml2d:7deabb7bb03b76ef80b1e6dcc4e540acf0fcb9fa9f03f2a7681146a50aa5907f#file-format.temp",
+    "@type": [
+      "http://nmrML.org/nmrCV#NMR:1400267"
+    ],
+    "https://w3id.org/nmrml/nmr2d/NMR2D_0003008": [
+      {
+        "@value": "1436925aea02ee8d8ec0b3e55326afa08f761a13d5b15238003747e70ad50888"
+      }
+    ],
+    "https://w3id.org/nmrml/nmr2d/NMR2D_0003013": [
+      {
+        "@value": "format.temp"
+      }
+    ]
+  },
+  {
+    "@id": "urn:nmrml2d:7deabb7bb03b76ef80b1e6dcc4e540acf0fcb9fa9f03f2a7681146a50aa5907f#spectrum-pdata-1-F1",
+    "@type": [
+      "https://w3id.org/nmrml/nmr2d/NMR2D_0000032"
+    ],
+    "https://w3id.org/nmrml/nmr2d/NMR2D_0002002": [
+      {
+        "@id": "http://purl.obolibrary.org/obo/CHEBI_29236"
+      }
+    ],
+    "https://w3id.org/nmrml/nmr2d/NMR2D_0002009": [
+      {
+        "@id": "urn:nmrml2d:7deabb7bb03b76ef80b1e6dcc4e540acf0fcb9fa9f03f2a7681146a50aa5907f#acq-F1"
+      }
+    ],
+    "https://w3id.org/nmrml/nmr2d/NMR2D_0002010": [
+      {
+        "@id": "http://purl.obolibrary.org/obo/UO_0000169"
+      }
+    ],
+    "https://w3id.org/nmrml/nmr2d/NMR2D_0003001": [
+      {
+        "@value": "F1"
+      }
+    ],
+    "https://w3id.org/nmrml/nmr2d/NMR2D_0003002": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#nonNegativeInteger",
+        "@value": "0"
+      }
+    ],
+    "https://w3id.org/nmrml/nmr2d/NMR2D_0003003": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#positiveInteger",
+        "@value": "1024"
+      }
+    ],
+    "https://w3id.org/nmrml/nmr2d/NMR2D_0003004": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#double",
+        "@value": 8403.36134453782
+      }
+    ],
+    "https://w3id.org/nmrml/nmr2d/NMR2D_0003005": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#double",
+        "@value": 700.169930119599
+      }
+    ],
+    "https://w3id.org/nmrml/nmr2d/NMR2D_0003006": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#double",
+        "@value": 10.80032
+      }
+    ],
+    "https://w3id.org/nmrml/nmr2d/NMR2D_0003007": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#double",
+        "@value": -1.1898477804712098
+      }
+    ]
+  },
+  {
+    "@id": "urn:nmrml2d:7deabb7bb03b76ef80b1e6dcc4e540acf0fcb9fa9f03f2a7681146a50aa5907f#file-pdata-1-parm.txt",
+    "@type": [
+      "http://nmrML.org/nmrCV#NMR:1400267"
+    ],
+    "https://w3id.org/nmrml/nmr2d/NMR2D_0003008": [
+      {
+        "@value": "cf5fa5298a1ffb14ecd33de40218f094edc0f707300d947c6b7792442a65961f"
+      }
+    ],
+    "https://w3id.org/nmrml/nmr2d/NMR2D_0003013": [
+      {
+        "@value": "pdata/1/parm.txt"
+      }
+    ]
+  },
+  {
+    "@id": "urn:nmrml2d:7deabb7bb03b76ef80b1e6dcc4e540acf0fcb9fa9f03f2a7681146a50aa5907f#file-pdata-1-proc2s",
+    "@type": [
+      "http://nmrML.org/nmrCV#NMR:1400123",
+      "http://nmrML.org/nmrCV#NMR:1000315"
+    ],
+    "https://w3id.org/nmrml/nmr2d/NMR2D_0003008": [
+      {
+        "@value": "44fc90d6592843bf3e6c15d46d49eac54f43405f81e9a4bb5a176ca429bd10bd"
+      }
+    ],
+    "https://w3id.org/nmrml/nmr2d/NMR2D_0003013": [
+      {
+        "@value": "pdata/1/proc2s"
+      }
+    ]
+  },
+  {
+    "@id": "urn:nmrml2d:7deabb7bb03b76ef80b1e6dcc4e540acf0fcb9fa9f03f2a7681146a50aa5907f#file-vtc_pid_settings",
+    "@type": [
+      "http://nmrML.org/nmrCV#NMR:1400267"
+    ],
+    "https://w3id.org/nmrml/nmr2d/NMR2D_0003008": [
+      {
+        "@value": "04173d40f54919dadbbb98428686ff7c93f7065fc62e424f804ff5e2f8ec0e84"
+      }
+    ],
+    "https://w3id.org/nmrml/nmr2d/NMR2D_0003013": [
+      {
+        "@value": "vtc_pid_settings"
+      }
+    ]
+  },
+  {
+    "@id": "urn:nmrml2d:7deabb7bb03b76ef80b1e6dcc4e540acf0fcb9fa9f03f2a7681146a50aa5907f#file-pdata-1-thumb.png",
+    "@type": [
+      "http://nmrML.org/nmrCV#NMR:1400267"
+    ],
+    "https://w3id.org/nmrml/nmr2d/NMR2D_0003008": [
+      {
+        "@value": "38c3d5241c4542509626e0abb6eb834c87b24f4061f4cf81e8452abbc5b71ba4"
+      }
+    ],
+    "https://w3id.org/nmrml/nmr2d/NMR2D_0003013": [
+      {
+        "@value": "pdata/1/thumb.png"
+      }
+    ]
+  },
+  {
+    "@id": "urn:nmrml2d:7deabb7bb03b76ef80b1e6dcc4e540acf0fcb9fa9f03f2a7681146a50aa5907f#file-pdata-1-2ir",
+    "@type": [
+      "http://nmrML.org/nmrCV#NMR:1000318",
+      "https://w3id.org/nmrml/nmr2d/NMR2D_0000063"
+    ],
+    "https://w3id.org/nmrml/nmr2d/NMR2D_0003008": [
+      {
+        "@value": "fd92ee5e4fc874643aefe90bdccb315d50939a90098c32784fa90131f39dde03"
+      }
+    ],
+    "https://w3id.org/nmrml/nmr2d/NMR2D_0003013": [
+      {
+        "@value": "pdata/1/2ir"
+      }
+    ]
+  },
+  {
+    "@id": "urn:nmrml2d:7deabb7bb03b76ef80b1e6dcc4e540acf0fcb9fa9f03f2a7681146a50aa5907f#file-gpnam3",
+    "@type": [
+      "http://nmrML.org/nmrCV#NMR:1400122",
+      "https://w3id.org/nmrml/nmr2d/NMR2D_0000069"
+    ],
+    "https://w3id.org/nmrml/nmr2d/NMR2D_0003008": [
+      {
+        "@value": "bbf72e8c1de6ded495cfa4ffaf265c77895a2592577593c91012c72c1df7b1a0"
+      }
+    ],
+    "https://w3id.org/nmrml/nmr2d/NMR2D_0003013": [
+      {
+        "@value": "gpnam3"
+      }
+    ]
+  },
+  {
+    "@id": "urn:nmrml2d:7deabb7bb03b76ef80b1e6dcc4e540acf0fcb9fa9f03f2a7681146a50aa5907f#file-pdata-98-auditp.txt",
+    "@type": [
+      "http://nmrML.org/nmrCV#NMR:1400267",
+      "https://w3id.org/nmrml/nmr2d/NMR2D_0000068"
+    ],
+    "https://w3id.org/nmrml/nmr2d/NMR2D_0003008": [
+      {
+        "@value": "e2961f15d8a9c866c7096be26ec04c412360d2360c0e397f3f3a30fcef107c59"
+      }
+    ],
+    "https://w3id.org/nmrml/nmr2d/NMR2D_0003013": [
+      {
+        "@value": "pdata/98/auditp.txt"
+      }
+    ]
+  },
+  {
+    "@id": "urn:nmrml2d:7deabb7bb03b76ef80b1e6dcc4e540acf0fcb9fa9f03f2a7681146a50aa5907f#dataset",
+    "@type": [
+      "https://w3id.org/nmrml/nmr2d/NMR2D_0000100"
+    ],
+    "http://purl.org/dc/terms/description": [
+      {
+        "@value": "sample: Glucose"
+      }
+    ],
+    "http://purl.org/dc/terms/identifier": [
+      {
+        "@value": "24001224"
+      }
+    ],
+    "http://purl.org/dc/terms/title": [
+      {
+        "@value": "1H-1H TOCSY"
+      }
+    ],
+    "https://w3id.org/nmrml/nmr2d/NMR2D_0002004": [
+      {
+        "@id": "https://w3id.org/nmrml/nmr2d/NMR2D_0000015"
+      }
+    ],
+    "https://w3id.org/nmrml/nmr2d/NMR2D_0002005": [
+      {
+        "@id": "urn:nmrml2d:7deabb7bb03b76ef80b1e6dcc4e540acf0fcb9fa9f03f2a7681146a50aa5907f#spectrum-pdata-1"
+      },
+      {
+        "@id": "urn:nmrml2d:7deabb7bb03b76ef80b1e6dcc4e540acf0fcb9fa9f03f2a7681146a50aa5907f#spectrum-pdata-98"
+      }
+    ],
+    "https://w3id.org/nmrml/nmr2d/NMR2D_0002007": [
+      {
+        "@id": "urn:nmrml2d:7deabb7bb03b76ef80b1e6dcc4e540acf0fcb9fa9f03f2a7681146a50aa5907f#file-EA"
+      },
+      {
+        "@id": "urn:nmrml2d:7deabb7bb03b76ef80b1e6dcc4e540acf0fcb9fa9f03f2a7681146a50aa5907f#file-acqu"
+      },
+      {
+        "@id": "urn:nmrml2d:7deabb7bb03b76ef80b1e6dcc4e540acf0fcb9fa9f03f2a7681146a50aa5907f#file-acqu2"
+      },
+      {
+        "@id": "urn:nmrml2d:7deabb7bb03b76ef80b1e6dcc4e540acf0fcb9fa9f03f2a7681146a50aa5907f#file-acqu2s"
+      },
+      {
+        "@id": "urn:nmrml2d:7deabb7bb03b76ef80b1e6dcc4e540acf0fcb9fa9f03f2a7681146a50aa5907f#file-acqum"
+      },
+      {
+        "@id": "urn:nmrml2d:7deabb7bb03b76ef80b1e6dcc4e540acf0fcb9fa9f03f2a7681146a50aa5907f#file-acqus"
+      },
+      {
+        "@id": "urn:nmrml2d:7deabb7bb03b76ef80b1e6dcc4e540acf0fcb9fa9f03f2a7681146a50aa5907f#file-audita.txt"
+      },
+      {
+        "@id": "urn:nmrml2d:7deabb7bb03b76ef80b1e6dcc4e540acf0fcb9fa9f03f2a7681146a50aa5907f#file-format.temp"
+      },
+      {
+        "@id": "urn:nmrml2d:7deabb7bb03b76ef80b1e6dcc4e540acf0fcb9fa9f03f2a7681146a50aa5907f#file-fq1list"
+      },
+      {
+        "@id": "urn:nmrml2d:7deabb7bb03b76ef80b1e6dcc4e540acf0fcb9fa9f03f2a7681146a50aa5907f#file-gpnam1"
+      },
+      {
+        "@id": "urn:nmrml2d:7deabb7bb03b76ef80b1e6dcc4e540acf0fcb9fa9f03f2a7681146a50aa5907f#file-gpnam2"
+      },
+      {
+        "@id": "urn:nmrml2d:7deabb7bb03b76ef80b1e6dcc4e540acf0fcb9fa9f03f2a7681146a50aa5907f#file-gpnam3"
+      },
+      {
+        "@id": "urn:nmrml2d:7deabb7bb03b76ef80b1e6dcc4e540acf0fcb9fa9f03f2a7681146a50aa5907f#file-gpnam4"
+      },
+      {
+        "@id": "urn:nmrml2d:7deabb7bb03b76ef80b1e6dcc4e540acf0fcb9fa9f03f2a7681146a50aa5907f#file-gradient_calib"
+      },
+      {
+        "@id": "urn:nmrml2d:7deabb7bb03b76ef80b1e6dcc4e540acf0fcb9fa9f03f2a7681146a50aa5907f#file-pdata-1-2ii"
+      },
+      {
+        "@id": "urn:nmrml2d:7deabb7bb03b76ef80b1e6dcc4e540acf0fcb9fa9f03f2a7681146a50aa5907f#file-pdata-1-2ir"
+      },
+      {
+        "@id": "urn:nmrml2d:7deabb7bb03b76ef80b1e6dcc4e540acf0fcb9fa9f03f2a7681146a50aa5907f#file-pdata-1-2ri"
+      },
+      {
+        "@id": "urn:nmrml2d:7deabb7bb03b76ef80b1e6dcc4e540acf0fcb9fa9f03f2a7681146a50aa5907f#file-pdata-1-2rr"
+      },
+      {
+        "@id": "urn:nmrml2d:7deabb7bb03b76ef80b1e6dcc4e540acf0fcb9fa9f03f2a7681146a50aa5907f#file-pdata-1-auditp.txt"
+      },
+      {
+        "@id": "urn:nmrml2d:7deabb7bb03b76ef80b1e6dcc4e540acf0fcb9fa9f03f2a7681146a50aa5907f#file-pdata-1-clevels"
+      },
+      {
+        "@id": "urn:nmrml2d:7deabb7bb03b76ef80b1e6dcc4e540acf0fcb9fa9f03f2a7681146a50aa5907f#file-pdata-1-curdat2"
+      },
+      {
+        "@id": "urn:nmrml2d:7deabb7bb03b76ef80b1e6dcc4e540acf0fcb9fa9f03f2a7681146a50aa5907f#file-pdata-1-email_Standards_251114_7_2024294_1.pdf"
+      },
+      {
+        "@id": "urn:nmrml2d:7deabb7bb03b76ef80b1e6dcc4e540acf0fcb9fa9f03f2a7681146a50aa5907f#file-pdata-1-eretic"
+      },
+      {
+        "@id": "urn:nmrml2d:7deabb7bb03b76ef80b1e6dcc4e540acf0fcb9fa9f03f2a7681146a50aa5907f#file-pdata-1-outd"
+      },
+      {
+        "@id": "urn:nmrml2d:7deabb7bb03b76ef80b1e6dcc4e540acf0fcb9fa9f03f2a7681146a50aa5907f#file-pdata-1-parm.txt"
+      },
+      {
+        "@id": "urn:nmrml2d:7deabb7bb03b76ef80b1e6dcc4e540acf0fcb9fa9f03f2a7681146a50aa5907f#file-pdata-1-portf"
+      },
+      {
+        "@id": "urn:nmrml2d:7deabb7bb03b76ef80b1e6dcc4e540acf0fcb9fa9f03f2a7681146a50aa5907f#file-pdata-1-proc"
+      },
+      {
+        "@id": "urn:nmrml2d:7deabb7bb03b76ef80b1e6dcc4e540acf0fcb9fa9f03f2a7681146a50aa5907f#file-pdata-1-proc2"
+      },
+      {
+        "@id": "urn:nmrml2d:7deabb7bb03b76ef80b1e6dcc4e540acf0fcb9fa9f03f2a7681146a50aa5907f#file-pdata-1-proc2s"
+      },
+      {
+        "@id": "urn:nmrml2d:7deabb7bb03b76ef80b1e6dcc4e540acf0fcb9fa9f03f2a7681146a50aa5907f#file-pdata-1-procs"
+      },
+      {
+        "@id": "urn:nmrml2d:7deabb7bb03b76ef80b1e6dcc4e540acf0fcb9fa9f03f2a7681146a50aa5907f#file-pdata-1-t1par"
+      },
+      {
+        "@id": "urn:nmrml2d:7deabb7bb03b76ef80b1e6dcc4e540acf0fcb9fa9f03f2a7681146a50aa5907f#file-pdata-1-thumb.png"
+      },
+      {
+        "@id": "urn:nmrml2d:7deabb7bb03b76ef80b1e6dcc4e540acf0fcb9fa9f03f2a7681146a50aa5907f#file-pdata-1-title"
+      },
+      {
+        "@id": "urn:nmrml2d:7deabb7bb03b76ef80b1e6dcc4e540acf0fcb9fa9f03f2a7681146a50aa5907f#file-pdata-98-1r"
+      },
+      {
+        "@id": "urn:nmrml2d:7deabb7bb03b76ef80b1e6dcc4e540acf0fcb9fa9f03f2a7681146a50aa5907f#file-pdata-98-auditp.txt"
+      },
+      {
+        "@id": "urn:nmrml2d:7deabb7bb03b76ef80b1e6dcc4e540acf0fcb9fa9f03f2a7681146a50aa5907f#file-pdata-98-outd"
+      },
+      {
+        "@id": "urn:nmrml2d:7deabb7bb03b76ef80b1e6dcc4e540acf0fcb9fa9f03f2a7681146a50aa5907f#file-pdata-98-parm.txt"
+      },
+      {
+        "@id": "urn:nmrml2d:7deabb7bb03b76ef80b1e6dcc4e540acf0fcb9fa9f03f2a7681146a50aa5907f#file-pdata-98-proc"
+      },
+      {
+        "@id": "urn:nmrml2d:7deabb7bb03b76ef80b1e6dcc4e540acf0fcb9fa9f03f2a7681146a50aa5907f#file-pdata-98-procs"
+      },
+      {
+        "@id": "urn:nmrml2d:7deabb7bb03b76ef80b1e6dcc4e540acf0fcb9fa9f03f2a7681146a50aa5907f#file-pdata-98-used_from"
+      },
+      {
+        "@id": "urn:nmrml2d:7deabb7bb03b76ef80b1e6dcc4e540acf0fcb9fa9f03f2a7681146a50aa5907f#file-precom.output"
+      },
+      {
+        "@id": "urn:nmrml2d:7deabb7bb03b76ef80b1e6dcc4e540acf0fcb9fa9f03f2a7681146a50aa5907f#file-prosol_History"
+      },
+      {
+        "@id": "urn:nmrml2d:7deabb7bb03b76ef80b1e6dcc4e540acf0fcb9fa9f03f2a7681146a50aa5907f#file-pulseprogram"
+      },
+      {
+        "@id": "urn:nmrml2d:7deabb7bb03b76ef80b1e6dcc4e540acf0fcb9fa9f03f2a7681146a50aa5907f#file-scon2"
+      },
+      {
+        "@id": "urn:nmrml2d:7deabb7bb03b76ef80b1e6dcc4e540acf0fcb9fa9f03f2a7681146a50aa5907f#file-ser"
+      },
+      {
+        "@id": "urn:nmrml2d:7deabb7bb03b76ef80b1e6dcc4e540acf0fcb9fa9f03f2a7681146a50aa5907f#file-shimvalues"
+      },
+      {
+        "@id": "urn:nmrml2d:7deabb7bb03b76ef80b1e6dcc4e540acf0fcb9fa9f03f2a7681146a50aa5907f#file-specpar"
+      },
+      {
+        "@id": "urn:nmrml2d:7deabb7bb03b76ef80b1e6dcc4e540acf0fcb9fa9f03f2a7681146a50aa5907f#file-spnam1"
+      },
+      {
+        "@id": "urn:nmrml2d:7deabb7bb03b76ef80b1e6dcc4e540acf0fcb9fa9f03f2a7681146a50aa5907f#file-stanprogram30042"
+      },
+      {
+        "@id": "urn:nmrml2d:7deabb7bb03b76ef80b1e6dcc4e540acf0fcb9fa9f03f2a7681146a50aa5907f#file-uxnmr.info"
+      },
+      {
+        "@id": "urn:nmrml2d:7deabb7bb03b76ef80b1e6dcc4e540acf0fcb9fa9f03f2a7681146a50aa5907f#file-uxnmr.par"
+      },
+      {
+        "@id": "urn:nmrml2d:7deabb7bb03b76ef80b1e6dcc4e540acf0fcb9fa9f03f2a7681146a50aa5907f#file-vtc_pid_settings"
+      }
+    ],
+    "https://w3id.org/nmrml/nmr2d/NMR2D_0002011": [
+      {
+        "@id": "urn:nmrml2d:7deabb7bb03b76ef80b1e6dcc4e540acf0fcb9fa9f03f2a7681146a50aa5907f#raw"
+      }
+    ],
+    "https://w3id.org/nmrml/nmr2d/NMR2D_0003009": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#integer",
+        "@value": 4
+      }
+    ],
+    "https://w3id.org/nmrml/nmr2d/NMR2D_0003010": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#double",
+        "@value": 298.0023
+      }
+    ],
+    "https://w3id.org/nmrml/nmr2d/NMR2D_0003011": [
+      {
+        "@value": "dipsi2esgpph"
+      }
+    ],
+    "https://w3id.org/nmrml/nmr2d/NMR2D_0003015": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#double",
+        "@value": 16.444609302691983
+      }
+    ],
+    "https://w3id.org/nmrml/nmr2d/NMR2D_0003016": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#positiveInteger",
+        "@value": "2"
+      }
+    ]
+  },
+  {
+    "@id": "urn:nmrml2d:7deabb7bb03b76ef80b1e6dcc4e540acf0fcb9fa9f03f2a7681146a50aa5907f#file-pdata-1-curdat2",
+    "@type": [
+      "http://nmrML.org/nmrCV#NMR:1400267"
+    ],
+    "https://w3id.org/nmrml/nmr2d/NMR2D_0003008": [
+      {
+        "@value": "c51e211bd5638c80e7d399949c6d63b5350126a998a97ce8141d5a924d6fe579"
+      }
+    ],
+    "https://w3id.org/nmrml/nmr2d/NMR2D_0003013": [
+      {
+        "@value": "pdata/1/curdat2"
+      }
+    ]
+  },
+  {
+    "@id": "urn:nmrml2d:7deabb7bb03b76ef80b1e6dcc4e540acf0fcb9fa9f03f2a7681146a50aa5907f#file-EA",
+    "@type": [
+      "http://nmrML.org/nmrCV#NMR:1400122",
+      "https://w3id.org/nmrml/nmr2d/NMR2D_0000069"
+    ],
+    "https://w3id.org/nmrml/nmr2d/NMR2D_0003008": [
+      {
+        "@value": "69c96c5d5ad971f6b86c3c2443a47faa8dd9403ee42c39d0b62f33ff846283bf"
+      }
+    ],
+    "https://w3id.org/nmrml/nmr2d/NMR2D_0003013": [
+      {
+        "@value": "EA"
+      }
+    ]
+  },
+  {
+    "@id": "urn:nmrml2d:7deabb7bb03b76ef80b1e6dcc4e540acf0fcb9fa9f03f2a7681146a50aa5907f#file-pdata-1-title",
+    "@type": [
+      "http://nmrML.org/nmrCV#NMR:1400123",
+      "http://nmrML.org/nmrCV#NMR:1000320"
+    ],
+    "https://w3id.org/nmrml/nmr2d/NMR2D_0003008": [
+      {
+        "@value": "eda0c7cf4f0841488fa45071a8c2535bfce315058aeb6632141b5d5c5e64b63f"
+      }
+    ],
+    "https://w3id.org/nmrml/nmr2d/NMR2D_0003013": [
+      {
+        "@value": "pdata/1/title"
+      }
+    ]
+  },
+  {
+    "@id": "urn:nmrml2d:7deabb7bb03b76ef80b1e6dcc4e540acf0fcb9fa9f03f2a7681146a50aa5907f#file-pdata-98-outd",
+    "@type": [
+      "http://nmrML.org/nmrCV#NMR:1400267"
+    ],
+    "https://w3id.org/nmrml/nmr2d/NMR2D_0003008": [
+      {
+        "@value": "29d5dfac71a0bbd6feb56c1c2b7f1b36a3cd6cade7b6dc25629a85df499d3c2c"
+      }
+    ],
+    "https://w3id.org/nmrml/nmr2d/NMR2D_0003013": [
+      {
+        "@value": "pdata/98/outd"
+      }
+    ]
+  },
+  {
+    "@id": "urn:nmrml2d:7deabb7bb03b76ef80b1e6dcc4e540acf0fcb9fa9f03f2a7681146a50aa5907f#file-stanprogram30042",
+    "@type": [
+      "http://nmrML.org/nmrCV#NMR:1400267"
+    ],
+    "https://w3id.org/nmrml/nmr2d/NMR2D_0003008": [
+      {
+        "@value": "e401e384a00f4cf52491b4ad61ac559647cd07338d90f0340f5ca39a265f6513"
+      }
+    ],
+    "https://w3id.org/nmrml/nmr2d/NMR2D_0003013": [
+      {
+        "@value": "stanprogram30042"
+      }
+    ]
+  },
+  {
+    "@id": "urn:nmrml2d:7deabb7bb03b76ef80b1e6dcc4e540acf0fcb9fa9f03f2a7681146a50aa5907f#raw",
+    "@type": [
+      "https://w3id.org/nmrml/nmr2d/NMR2D_0000101"
+    ],
+    "https://w3id.org/nmrml/nmr2d/NMR2D_0002001": [
+      {
+        "@id": "urn:nmrml2d:7deabb7bb03b76ef80b1e6dcc4e540acf0fcb9fa9f03f2a7681146a50aa5907f#acq-F2"
+      },
+      {
+        "@id": "urn:nmrml2d:7deabb7bb03b76ef80b1e6dcc4e540acf0fcb9fa9f03f2a7681146a50aa5907f#acq-F1"
+      }
+    ]
+  },
+  {
+    "@id": "urn:nmrml2d:7deabb7bb03b76ef80b1e6dcc4e540acf0fcb9fa9f03f2a7681146a50aa5907f#file-scon2",
+    "@type": [
+      "http://nmrML.org/nmrCV#NMR:1400267"
+    ],
+    "https://w3id.org/nmrml/nmr2d/NMR2D_0003008": [
+      {
+        "@value": "2d67a0a0836480483b60f0d001ea801bf7ea6016fdf158cf5e0de77d053ecc72"
+      }
+    ],
+    "https://w3id.org/nmrml/nmr2d/NMR2D_0003013": [
+      {
+        "@value": "scon2"
+      }
+    ]
+  },
+  {
+    "@id": "urn:nmrml2d:7deabb7bb03b76ef80b1e6dcc4e540acf0fcb9fa9f03f2a7681146a50aa5907f#file-uxnmr.par",
+    "@type": [
+      "http://nmrML.org/nmrCV#NMR:1400267"
+    ],
+    "https://w3id.org/nmrml/nmr2d/NMR2D_0003008": [
+      {
+        "@value": "3204414d594c93c25202c8c22561d9a883bab206a5975e059b9c111eb70d1e0c"
+      }
+    ],
+    "https://w3id.org/nmrml/nmr2d/NMR2D_0003013": [
+      {
+        "@value": "uxnmr.par"
+      }
+    ]
+  },
+  {
+    "@id": "urn:nmrml2d:7deabb7bb03b76ef80b1e6dcc4e540acf0fcb9fa9f03f2a7681146a50aa5907f#file-gpnam1",
+    "@type": [
+      "http://nmrML.org/nmrCV#NMR:1400122",
+      "https://w3id.org/nmrml/nmr2d/NMR2D_0000069"
+    ],
+    "https://w3id.org/nmrml/nmr2d/NMR2D_0003008": [
+      {
+        "@value": "bbf72e8c1de6ded495cfa4ffaf265c77895a2592577593c91012c72c1df7b1a0"
+      }
+    ],
+    "https://w3id.org/nmrml/nmr2d/NMR2D_0003013": [
+      {
+        "@value": "gpnam1"
+      }
+    ]
+  },
+  {
+    "@id": "urn:nmrml2d:7deabb7bb03b76ef80b1e6dcc4e540acf0fcb9fa9f03f2a7681146a50aa5907f#acq-F1",
+    "@type": [
+      "https://w3id.org/nmrml/nmr2d/NMR2D_0000032"
+    ],
+    "https://w3id.org/nmrml/nmr2d/NMR2D_0002002": [
+      {
+        "@id": "http://purl.obolibrary.org/obo/CHEBI_29236"
+      }
+    ],
+    "https://w3id.org/nmrml/nmr2d/NMR2D_0002003": [
+      {
+        "@id": "http://nmrML.org/nmrCV#NMR:1400053"
+      }
+    ],
+    "https://w3id.org/nmrml/nmr2d/NMR2D_0003001": [
+      {
+        "@value": "F1"
+      }
+    ],
+    "https://w3id.org/nmrml/nmr2d/NMR2D_0003004": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#double",
+        "@value": 8403.36134453782
+      }
+    ],
+    "https://w3id.org/nmrml/nmr2d/NMR2D_0003005": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#double",
+        "@value": 700.1732905
+      }
+    ],
+    "https://w3id.org/nmrml/nmr2d/NMR2D_0003012": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#positiveInteger",
+        "@value": "512"
+      }
+    ],
+    "https://w3id.org/nmrml/nmr2d/NMR2D_0003014": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#double",
+        "@value": 0.000119
+      }
+    ]
+  },
+  {
+    "@id": "urn:nmrml2d:7deabb7bb03b76ef80b1e6dcc4e540acf0fcb9fa9f03f2a7681146a50aa5907f#file-pdata-1-2ri",
+    "@type": [
+      "http://nmrML.org/nmrCV#NMR:1000318",
+      "https://w3id.org/nmrml/nmr2d/NMR2D_0000062"
+    ],
+    "https://w3id.org/nmrml/nmr2d/NMR2D_0003008": [
+      {
+        "@value": "cb8e396e39fa52e8f2ce41652f28bc78d5304d3b1d97057dbcd27b56b1dcb1c2"
+      }
+    ],
+    "https://w3id.org/nmrml/nmr2d/NMR2D_0003013": [
+      {
+        "@value": "pdata/1/2ri"
+      }
+    ]
+  },
+  {
+    "@id": "urn:nmrml2d:7deabb7bb03b76ef80b1e6dcc4e540acf0fcb9fa9f03f2a7681146a50aa5907f#file-pdata-98-parm.txt",
+    "@type": [
+      "http://nmrML.org/nmrCV#NMR:1400267"
+    ],
+    "https://w3id.org/nmrml/nmr2d/NMR2D_0003008": [
+      {
+        "@value": "15b41f4481b6002a39baf976ee47abc9c8f28fba556034f3c8a13eeb99f091d3"
+      }
+    ],
+    "https://w3id.org/nmrml/nmr2d/NMR2D_0003013": [
+      {
+        "@value": "pdata/98/parm.txt"
+      }
+    ]
+  },
+  {
+    "@id": "urn:nmrml2d:7deabb7bb03b76ef80b1e6dcc4e540acf0fcb9fa9f03f2a7681146a50aa5907f#file-pulseprogram",
+    "@type": [
+      "http://nmrML.org/nmrCV#NMR:1400122"
+    ],
+    "https://w3id.org/nmrml/nmr2d/NMR2D_0003008": [
+      {
+        "@value": "c95698db6dfe25a41cc48a667e3ab3bcc72d65f88dd577fcba29dc04c893a09b"
+      }
+    ],
+    "https://w3id.org/nmrml/nmr2d/NMR2D_0003013": [
+      {
+        "@value": "pulseprogram"
+      }
+    ]
+  },
+  {
+    "@id": "urn:nmrml2d:7deabb7bb03b76ef80b1e6dcc4e540acf0fcb9fa9f03f2a7681146a50aa5907f#file-pdata-98-used_from",
+    "@type": [
+      "http://nmrML.org/nmrCV#NMR:1400267"
+    ],
+    "https://w3id.org/nmrml/nmr2d/NMR2D_0003008": [
+      {
+        "@value": "acb1c607018feceab44350453e5d7a26958ade5b719167ae606d33ee67eec710"
+      }
+    ],
+    "https://w3id.org/nmrml/nmr2d/NMR2D_0003013": [
+      {
+        "@value": "pdata/98/used_from"
+      }
+    ]
+  },
+  {
+    "@id": "urn:nmrml2d:7deabb7bb03b76ef80b1e6dcc4e540acf0fcb9fa9f03f2a7681146a50aa5907f#file-prosol_History",
+    "@type": [
+      "http://nmrML.org/nmrCV#NMR:1400267"
+    ],
+    "https://w3id.org/nmrml/nmr2d/NMR2D_0003008": [
+      {
+        "@value": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    ],
+    "https://w3id.org/nmrml/nmr2d/NMR2D_0003013": [
+      {
+        "@value": "prosol_History"
+      }
+    ]
+  },
+  {
+    "@id": "urn:nmrml2d:7deabb7bb03b76ef80b1e6dcc4e540acf0fcb9fa9f03f2a7681146a50aa5907f#file-pdata-98-proc",
+    "@type": [
+      "http://nmrML.org/nmrCV#NMR:1400123"
+    ],
+    "https://w3id.org/nmrml/nmr2d/NMR2D_0003008": [
+      {
+        "@value": "f380b97edcbcfb24fa9f63d7b255b8c674dc4351e38a61fea4cae0e0672a87b9"
+      }
+    ],
+    "https://w3id.org/nmrml/nmr2d/NMR2D_0003013": [
+      {
+        "@value": "pdata/98/proc"
+      }
+    ]
+  },
+  {
+    "@id": "urn:nmrml2d:7deabb7bb03b76ef80b1e6dcc4e540acf0fcb9fa9f03f2a7681146a50aa5907f#file-pdata-1-t1par",
+    "@type": [
+      "http://nmrML.org/nmrCV#NMR:1400267"
+    ],
+    "https://w3id.org/nmrml/nmr2d/NMR2D_0003008": [
+      {
+        "@value": "9e01d77a9ed9cbab728caa5f061dbc93ec2a46fd5911acf7be019fdbd07402f7"
+      }
+    ],
+    "https://w3id.org/nmrml/nmr2d/NMR2D_0003013": [
+      {
+        "@value": "pdata/1/t1par"
+      }
+    ]
+  },
+  {
+    "@id": "urn:nmrml2d:7deabb7bb03b76ef80b1e6dcc4e540acf0fcb9fa9f03f2a7681146a50aa5907f#file-pdata-1-clevels",
+    "@type": [
+      "http://nmrML.org/nmrCV#NMR:1400267"
+    ],
+    "https://w3id.org/nmrml/nmr2d/NMR2D_0003008": [
+      {
+        "@value": "5a473028491aefaf0a82e90bc9efa2375a7c8bce4f339e7a5c8a1b22e78242ca"
+      }
+    ],
+    "https://w3id.org/nmrml/nmr2d/NMR2D_0003013": [
+      {
+        "@value": "pdata/1/clevels"
+      }
+    ]
+  },
+  {
+    "@id": "urn:nmrml2d:7deabb7bb03b76ef80b1e6dcc4e540acf0fcb9fa9f03f2a7681146a50aa5907f#file-fq1list",
+    "@type": [
+      "http://nmrML.org/nmrCV#NMR:1400122",
+      "https://w3id.org/nmrml/nmr2d/NMR2D_0000071"
+    ],
+    "https://w3id.org/nmrml/nmr2d/NMR2D_0003008": [
+      {
+        "@value": "d0fc2064c0ebeeb98067fe5d915a3dbc4109bdc5fe2d8cf49bc282df94fb450b"
+      }
+    ],
+    "https://w3id.org/nmrml/nmr2d/NMR2D_0003013": [
+      {
+        "@value": "fq1list"
+      }
+    ]
+  },
+  {
+    "@id": "urn:nmrml2d:7deabb7bb03b76ef80b1e6dcc4e540acf0fcb9fa9f03f2a7681146a50aa5907f#file-uxnmr.info",
+    "@type": [
+      "http://nmrML.org/nmrCV#NMR:1400267"
+    ],
+    "https://w3id.org/nmrml/nmr2d/NMR2D_0003008": [
+      {
+        "@value": "fe704fbe601d085a84826137973fe68ad5c225aa0a45e81bbcd84ced8527ed18"
+      }
+    ],
+    "https://w3id.org/nmrml/nmr2d/NMR2D_0003013": [
+      {
+        "@value": "uxnmr.info"
+      }
+    ]
+  },
+  {
+    "@id": "urn:nmrml2d:7deabb7bb03b76ef80b1e6dcc4e540acf0fcb9fa9f03f2a7681146a50aa5907f#file-pdata-1-outd",
+    "@type": [
+      "http://nmrML.org/nmrCV#NMR:1400267"
+    ],
+    "https://w3id.org/nmrml/nmr2d/NMR2D_0003008": [
+      {
+        "@value": "f6062bb2aaf9e56549fa3d31c1eb24a2e4243415deaef61e7cf87ae840bce665"
+      }
+    ],
+    "https://w3id.org/nmrml/nmr2d/NMR2D_0003013": [
+      {
+        "@value": "pdata/1/outd"
+      }
+    ]
+  },
+  {
+    "@id": "urn:nmrml2d:7deabb7bb03b76ef80b1e6dcc4e540acf0fcb9fa9f03f2a7681146a50aa5907f#file-audita.txt",
+    "@type": [
+      "http://nmrML.org/nmrCV#NMR:1000310",
+      "https://w3id.org/nmrml/nmr2d/NMR2D_0000067"
+    ],
+    "https://w3id.org/nmrml/nmr2d/NMR2D_0003008": [
+      {
+        "@value": "e862d90f9f4bbe23c3f23fe34acec760b362c84dcc0cd979edb406b88220fc75"
+      }
+    ],
+    "https://w3id.org/nmrml/nmr2d/NMR2D_0003013": [
+      {
+        "@value": "audita.txt"
+      }
+    ]
+  },
+  {
+    "@id": "urn:nmrml2d:7deabb7bb03b76ef80b1e6dcc4e540acf0fcb9fa9f03f2a7681146a50aa5907f#file-pdata-1-email_Standards_251114_7_2024294_1.pdf",
+    "@type": [
+      "http://nmrML.org/nmrCV#NMR:1400267"
+    ],
+    "https://w3id.org/nmrml/nmr2d/NMR2D_0003008": [
+      {
+        "@value": "40942f3942d08ee027a846c08dbc3e9bc7958dd2511b1f72956c7a231a9f6706"
+      }
+    ],
+    "https://w3id.org/nmrml/nmr2d/NMR2D_0003013": [
+      {
+        "@value": "pdata/1/email_Standards_251114_7_2024294_1.pdf"
+      }
+    ]
+  },
+  {
+    "@id": "urn:nmrml2d:7deabb7bb03b76ef80b1e6dcc4e540acf0fcb9fa9f03f2a7681146a50aa5907f#file-pdata-1-2ii",
+    "@type": [
+      "http://nmrML.org/nmrCV#NMR:1000318",
+      "https://w3id.org/nmrml/nmr2d/NMR2D_0000064"
+    ],
+    "https://w3id.org/nmrml/nmr2d/NMR2D_0003008": [
+      {
+        "@value": "3c16d94cdac6c22c2049e9ca653158c4c571162f7c6b8d0cd8ac5df0056af59b"
+      }
+    ],
+    "https://w3id.org/nmrml/nmr2d/NMR2D_0003013": [
+      {
+        "@value": "pdata/1/2ii"
+      }
+    ]
+  },
+  {
+    "@id": "urn:nmrml2d:7deabb7bb03b76ef80b1e6dcc4e540acf0fcb9fa9f03f2a7681146a50aa5907f#file-acqu2s",
+    "@type": [
+      "http://nmrML.org/nmrCV#NMR:1002006",
+      "http://nmrML.org/nmrCV#NMR:1000313"
+    ],
+    "https://w3id.org/nmrml/nmr2d/NMR2D_0003008": [
+      {
+        "@value": "8d05137d13b88dd8a58bc842e83cc161fda97e9199cf42cb93bd269a5fc6a31f"
+      }
+    ],
+    "https://w3id.org/nmrml/nmr2d/NMR2D_0003013": [
+      {
+        "@value": "acqu2s"
+      }
+    ]
+  },
+  {
+    "@id": "urn:nmrml2d:7deabb7bb03b76ef80b1e6dcc4e540acf0fcb9fa9f03f2a7681146a50aa5907f#file-gpnam4",
+    "@type": [
+      "http://nmrML.org/nmrCV#NMR:1400122",
+      "https://w3id.org/nmrml/nmr2d/NMR2D_0000069"
+    ],
+    "https://w3id.org/nmrml/nmr2d/NMR2D_0003008": [
+      {
+        "@value": "bbf72e8c1de6ded495cfa4ffaf265c77895a2592577593c91012c72c1df7b1a0"
+      }
+    ],
+    "https://w3id.org/nmrml/nmr2d/NMR2D_0003013": [
+      {
+        "@value": "gpnam4"
+      }
+    ]
+  },
+  {
+    "@id": "urn:nmrml2d:7deabb7bb03b76ef80b1e6dcc4e540acf0fcb9fa9f03f2a7681146a50aa5907f#spectrum-pdata-98",
+    "@type": [
+      "http://nmrML.org/nmrCV#NMR:1400161"
+    ],
+    "http://purl.org/dc/terms/identifier": [
+      {
+        "@value": "pdata/98"
+      }
+    ],
+    "https://w3id.org/nmrml/nmr2d/NMR2D_0002001": [
+      {
+        "@id": "urn:nmrml2d:7deabb7bb03b76ef80b1e6dcc4e540acf0fcb9fa9f03f2a7681146a50aa5907f#spectrum-pdata-98-F2"
+      }
+    ],
+    "https://w3id.org/nmrml/nmr2d/NMR2D_0002008": [
+      {
+        "@id": "urn:nmrml2d:7deabb7bb03b76ef80b1e6dcc4e540acf0fcb9fa9f03f2a7681146a50aa5907f#spectrum-pdata-1"
+      }
+    ]
+  },
+  {
+    "@id": "urn:nmrml2d:7deabb7bb03b76ef80b1e6dcc4e540acf0fcb9fa9f03f2a7681146a50aa5907f#file-acqum",
+    "@type": [
+      "http://nmrML.org/nmrCV#NMR:1002006"
+    ],
+    "https://w3id.org/nmrml/nmr2d/NMR2D_0003008": [
+      {
+        "@value": "a281a577eb5c6d0ab5cc2a086d909a184a5e86464b9006c577b74da04a36c2b5"
+      }
+    ],
+    "https://w3id.org/nmrml/nmr2d/NMR2D_0003013": [
+      {
+        "@value": "acqum"
+      }
+    ]
+  },
+  {
+    "@id": "urn:nmrml2d:7deabb7bb03b76ef80b1e6dcc4e540acf0fcb9fa9f03f2a7681146a50aa5907f#file-pdata-1-auditp.txt",
+    "@type": [
+      "http://nmrML.org/nmrCV#NMR:1400267",
+      "https://w3id.org/nmrml/nmr2d/NMR2D_0000068"
+    ],
+    "https://w3id.org/nmrml/nmr2d/NMR2D_0003008": [
+      {
+        "@value": "f493b9b28fd9d9300b6be385ffcbdb138d4e412f3667ee401bb70f755f759235"
+      }
+    ],
+    "https://w3id.org/nmrml/nmr2d/NMR2D_0003013": [
+      {
+        "@value": "pdata/1/auditp.txt"
+      }
+    ]
+  },
+  {
+    "@id": "urn:nmrml2d:7deabb7bb03b76ef80b1e6dcc4e540acf0fcb9fa9f03f2a7681146a50aa5907f#file-shimvalues",
+    "@type": [
+      "http://nmrML.org/nmrCV#NMR:1400267"
+    ],
+    "https://w3id.org/nmrml/nmr2d/NMR2D_0003008": [
+      {
+        "@value": "248a4ce52d6469708cd56ded09bc478a18b57588df18bf13fa5ff2e38c721bee"
+      }
+    ],
+    "https://w3id.org/nmrml/nmr2d/NMR2D_0003013": [
+      {
+        "@value": "shimvalues"
+      }
+    ]
+  },
+  {
+    "@id": "urn:nmrml2d:7deabb7bb03b76ef80b1e6dcc4e540acf0fcb9fa9f03f2a7681146a50aa5907f#file-acqu",
+    "@type": [
+      "http://nmrML.org/nmrCV#NMR:1002006"
+    ],
+    "https://w3id.org/nmrml/nmr2d/NMR2D_0003008": [
+      {
+        "@value": "d4bc6beea5e28416cd4bbedeb24ab52eb8bc8dd05ada2e1567b2225ef1aa9090"
+      }
+    ],
+    "https://w3id.org/nmrml/nmr2d/NMR2D_0003013": [
+      {
+        "@value": "acqu"
+      }
+    ]
+  },
+  {
+    "@id": "urn:nmrml2d:7deabb7bb03b76ef80b1e6dcc4e540acf0fcb9fa9f03f2a7681146a50aa5907f#file-pdata-98-1r",
+    "@type": [
+      "http://nmrML.org/nmrCV#NMR:1000318",
+      "http://nmrML.org/nmrCV#NMR:1000319"
+    ],
+    "https://w3id.org/nmrml/nmr2d/NMR2D_0003008": [
+      {
+        "@value": "d26921455893ca04c03205498cb8af029f74c529bfcd11628b8c748e28bb00b4"
+      }
+    ],
+    "https://w3id.org/nmrml/nmr2d/NMR2D_0003013": [
+      {
+        "@value": "pdata/98/1r"
+      }
+    ]
+  },
+  {
+    "@id": "urn:nmrml2d:7deabb7bb03b76ef80b1e6dcc4e540acf0fcb9fa9f03f2a7681146a50aa5907f#file-pdata-98-procs",
+    "@type": [
+      "http://nmrML.org/nmrCV#NMR:1400123",
+      "http://nmrML.org/nmrCV#NMR:1000251"
+    ],
+    "https://w3id.org/nmrml/nmr2d/NMR2D_0003008": [
+      {
+        "@value": "d568eec23107067d4e5c6f50052f3207da64510cb866c4838c486039a86bc5bb"
+      }
+    ],
+    "https://w3id.org/nmrml/nmr2d/NMR2D_0003013": [
+      {
+        "@value": "pdata/98/procs"
+      }
+    ]
+  },
+  {
+    "@id": "urn:nmrml2d:7deabb7bb03b76ef80b1e6dcc4e540acf0fcb9fa9f03f2a7681146a50aa5907f#file-pdata-1-proc",
+    "@type": [
+      "http://nmrML.org/nmrCV#NMR:1400123"
+    ],
+    "https://w3id.org/nmrml/nmr2d/NMR2D_0003008": [
+      {
+        "@value": "50906159c48172e30075a7bbdb419d2c5798c3501f783d578f97b4606e32a544"
+      }
+    ],
+    "https://w3id.org/nmrml/nmr2d/NMR2D_0003013": [
+      {
+        "@value": "pdata/1/proc"
+      }
+    ]
+  },
+  {
+    "@id": "urn:nmrml2d:7deabb7bb03b76ef80b1e6dcc4e540acf0fcb9fa9f03f2a7681146a50aa5907f#file-pdata-1-eretic",
+    "@type": [
+      "http://nmrML.org/nmrCV#NMR:1400267"
+    ],
+    "https://w3id.org/nmrml/nmr2d/NMR2D_0003008": [
+      {
+        "@value": "111c058d2d72dc2d6fbee4da5130ea3009c61c1473a0c18f15b6a9cd423facb8"
+      }
+    ],
+    "https://w3id.org/nmrml/nmr2d/NMR2D_0003013": [
+      {
+        "@value": "pdata/1/eretic"
+      }
+    ]
+  },
+  {
+    "@id": "urn:nmrml2d:7deabb7bb03b76ef80b1e6dcc4e540acf0fcb9fa9f03f2a7681146a50aa5907f#file-gpnam2",
+    "@type": [
+      "http://nmrML.org/nmrCV#NMR:1400122",
+      "https://w3id.org/nmrml/nmr2d/NMR2D_0000069"
+    ],
+    "https://w3id.org/nmrml/nmr2d/NMR2D_0003008": [
+      {
+        "@value": "bbf72e8c1de6ded495cfa4ffaf265c77895a2592577593c91012c72c1df7b1a0"
+      }
+    ],
+    "https://w3id.org/nmrml/nmr2d/NMR2D_0003013": [
+      {
+        "@value": "gpnam2"
+      }
+    ]
+  },
+  {
+    "@id": "urn:nmrml2d:7deabb7bb03b76ef80b1e6dcc4e540acf0fcb9fa9f03f2a7681146a50aa5907f#acq-F2",
+    "@type": [
+      "https://w3id.org/nmrml/nmr2d/NMR2D_0000031"
+    ],
+    "https://w3id.org/nmrml/nmr2d/NMR2D_0002002": [
+      {
+        "@id": "http://purl.obolibrary.org/obo/CHEBI_29236"
+      }
+    ],
+    "https://w3id.org/nmrml/nmr2d/NMR2D_0002003": [
+      {
+        "@id": "https://w3id.org/nmrml/nmr2d/NMR2D_0000023"
+      }
+    ],
+    "https://w3id.org/nmrml/nmr2d/NMR2D_0003001": [
+      {
+        "@value": "F2"
+      }
+    ],
+    "https://w3id.org/nmrml/nmr2d/NMR2D_0003004": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#double",
+        "@value": 8403.36134453782
+      }
+    ],
+    "https://w3id.org/nmrml/nmr2d/NMR2D_0003005": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#double",
+        "@value": 700.1732905
+      }
+    ],
+    "https://w3id.org/nmrml/nmr2d/NMR2D_0003012": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#positiveInteger",
+        "@value": "2048"
+      }
+    ]
+  },
+  {
+    "@id": "urn:nmrml2d:7deabb7bb03b76ef80b1e6dcc4e540acf0fcb9fa9f03f2a7681146a50aa5907f#file-precom.output",
+    "@type": [
+      "http://nmrML.org/nmrCV#NMR:1400267"
+    ],
+    "https://w3id.org/nmrml/nmr2d/NMR2D_0003008": [
+      {
+        "@value": "2b3385752182782225c8da3de498674fcf4d3f574db68e99526658eec3322b47"
+      }
+    ],
+    "https://w3id.org/nmrml/nmr2d/NMR2D_0003013": [
+      {
+        "@value": "precom.output"
+      }
+    ]
+  },
+  {
+    "@id": "urn:nmrml2d:7deabb7bb03b76ef80b1e6dcc4e540acf0fcb9fa9f03f2a7681146a50aa5907f#spectrum-pdata-1",
+    "@type": [
+      "http://nmrML.org/nmrCV#NMR:1400162",
+      "https://w3id.org/nmrml/nmr2d/NMR2D_0000003"
+    ],
+    "http://purl.org/dc/terms/identifier": [
+      {
+        "@value": "pdata/1"
+      }
+    ],
+    "https://w3id.org/nmrml/nmr2d/NMR2D_0002001": [
+      {
+        "@id": "urn:nmrml2d:7deabb7bb03b76ef80b1e6dcc4e540acf0fcb9fa9f03f2a7681146a50aa5907f#spectrum-pdata-1-F2"
+      },
+      {
+        "@id": "urn:nmrml2d:7deabb7bb03b76ef80b1e6dcc4e540acf0fcb9fa9f03f2a7681146a50aa5907f#spectrum-pdata-1-F1"
+      }
+    ],
+    "https://w3id.org/nmrml/nmr2d/NMR2D_0002006": [
+      {
+        "@id": "https://w3id.org/nmrml/nmr2d/NMR2D_0000044"
+      },
+      {
+        "@id": "https://w3id.org/nmrml/nmr2d/NMR2D_0000043"
+      },
+      {
+        "@id": "https://w3id.org/nmrml/nmr2d/NMR2D_0000042"
+      },
+      {
+        "@id": "https://w3id.org/nmrml/nmr2d/NMR2D_0000041"
+      }
+    ],
+    "https://w3id.org/nmrml/nmr2d/NMR2D_0002012": [
+      {
+        "@id": "https://w3id.org/nmrml/nmr2d/NMR2D_0000003"
+      }
+    ]
+  },
+  {
+    "@id": "urn:nmrml2d:7deabb7bb03b76ef80b1e6dcc4e540acf0fcb9fa9f03f2a7681146a50aa5907f#file-acqus",
+    "@type": [
+      "http://nmrML.org/nmrCV#NMR:1002006",
+      "http://nmrML.org/nmrCV#NMR:1000229"
+    ],
+    "https://w3id.org/nmrml/nmr2d/NMR2D_0003008": [
+      {
+        "@value": "2211deb3147a78e3fe12801a91d71bd9842dfff243d8579503ab7588108d9aa0"
+      }
+    ],
+    "https://w3id.org/nmrml/nmr2d/NMR2D_0003013": [
+      {
+        "@value": "acqus"
+      }
+    ]
+  },
+  {
+    "@id": "urn:nmrml2d:7deabb7bb03b76ef80b1e6dcc4e540acf0fcb9fa9f03f2a7681146a50aa5907f#file-pdata-1-2rr",
+    "@type": [
+      "http://nmrML.org/nmrCV#NMR:1000318",
+      "https://w3id.org/nmrml/nmr2d/NMR2D_0000061"
+    ],
+    "https://w3id.org/nmrml/nmr2d/NMR2D_0003008": [
+      {
+        "@value": "6c04a061a2d1d62a4edd27e090de297aec9904fc5afad6681475d80f86c7c260"
+      }
+    ],
+    "https://w3id.org/nmrml/nmr2d/NMR2D_0003013": [
+      {
+        "@value": "pdata/1/2rr"
+      }
+    ]
+  }
+]
