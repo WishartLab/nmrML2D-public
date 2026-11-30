@@ -3,27 +3,28 @@ requires = ["setuptools>=61"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "nmrml-2d-generator"
-version = "0.1.0"
-description = "Generate 2D NMR nmrML files: predicted 1H-13C HSQC from assigned 1D spectra, or from a 2D COSY/HSQC dataset processed with nmrglue."
+name = "nmrml2d"
+version = "0.1.0b1"
+description = "Lossless NMR parsers (Bruker TopSpin, Agilent/Varian VnmrJ, JCAMP-DX) and an nmrML writer: nmrML 1.0.rc1 for 1D data and a proposed nmrML 2D extension for 2D data."
 readme = "README.md"
 requires-python = ">=3.9"
-dependencies = [
-    "numpy",
-    "scipy",
-    "nmrglue>=0.10",
-    "streamlit>=1.30",
-]
+license = { text = "MIT" }
+dependencies = ["numpy>=1.21"]
 
 [project.optional-dependencies]
-test = ["pytest"]
+validate = ["lxml>=4.9"]
+semantic = ["rdflib>=7", "pyshacl>=0.25"]
+test = ["pytest", "lxml>=4.9", "rdflib>=7", "pyshacl>=0.25", "jsonschema>=4", "nmrglue>=0.10"]
 
 [project.scripts]
-nmr2d = "nmr2d.cli:main"
+nmrml2d = "nmrml2d.cli:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
 
+[tool.setuptools.package-data]
+nmrml2d = ["viewer/*.html"]
+
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-markers = ["network: downloads real HMDB test files from MolDB (skipped when offline)"]
+markers = ["data: needs the CSF_2D example datasets (set NMRML2D_TEST_DATA; skipped when absent)"]

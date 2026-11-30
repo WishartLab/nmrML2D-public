@@ -1,0 +1,1649 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>nmrML Viewer</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M1 15h3l2-11 2 9 1.5-5 1.5 4 1-2h5' fill='none' stroke='%232a78d6' stroke-width='1.8' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E">
+<!--
+  nmrML Viewer: one self-contained page, no external dependencies.
+  Reads nmrML 1.0.rc1 and the nmrML 2D extension (1.1.0-draft.1): raw FIDs (fidData), 1D spectra
+  (spectrum1D) and 2D spectra (spectrumMultiD), decoding the arrays in the browser
+  (base64 -> zlib via DecompressionStream -> little-endian numbers). Open it directly and drop a file
+  on it, or run `nmrml2d view <files or folders>` to browse many files.
+-->
+<style>
+:root {
+  color-scheme: light;
+  --page: #f3f2ee; --surface: #fcfcfb; --surface-2: #f0efec; --border: #dcdbd5; --grid: #ecebe6; --axis: #a9a8a0;
+  --text: #0b0b0b; --text-2: #52514e; --text-3: #77766f;
+  --accent: #2a78d6; --accent-soft: #e3eefc; --band: rgba(42, 120, 214, .12);
+  --s1: #2a78d6; --s2: #eb6834; --s3: #1baf7a; --neg: #e34948;
+  --ok: #006300; --bad: #d03b3b;
+  --ramp-lo: #fcfcfb; --ramp-hi: #0d366b;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --page: #121211; --surface: #1a1a19; --surface-2: #252523; --border: #393935; --grid: #272725; --axis: #5e5d57;
+    --text: #f0efec; --text-2: #c3c2b7; --text-3: #8f8e86;
+    --accent: #3987e5; --accent-soft: #1d2d42; --band: rgba(57, 135, 229, .2);
+    --s1: #3987e5; --s2: #d95926; --s3: #199e70; --neg: #e66767;
+    --ok: #0ca30c; --bad: #e66767;
+    --ramp-lo: #1a1a19; --ramp-hi: #cde2fb;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --page: #121211; --surface: #1a1a19; --surface-2: #252523; --border: #393935; --grid: #272725; --axis: #5e5d57;
+  --text: #f0efec; --text-2: #c3c2b7; --text-3: #8f8e86;
+  --accent: #3987e5; --accent-soft: #1d2d42; --band: rgba(57, 135, 229, .2);
+  --s1: #3987e5; --s2: #d95926; --s3: #199e70; --neg: #e66767;
+  --ok: #0ca30c; --bad: #e66767;
+  --ramp-lo: #1a1a19; --ramp-hi: #cde2fb;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body { height: 100%; margin: 0; }
+body {
+  background: var(--page); color: var(--text);
+  font: 13px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  display: flex; flex-direction: column;
+}
+code, .mono { font-family: var(--mono); font-size: 12px; }
+.muted { color: var(--text-3); }
+button, input, select { font: inherit; color: inherit; }
+
+header.top {
+  display: flex; align-items: center; gap: 12px; padding: 8px 16px;
+  background: var(--surface); border-bottom: 1px solid var(--border);
+}
+.brand { font-weight: 650; font-size: 14px; white-space: nowrap; display: flex; align-items: center; gap: 8px; }
+.brand svg { color: var(--accent); }
+.doc { flex: 1; min-width: 0; display: flex; align-items: center; gap: 8px; color: var(--text-2); overflow: hidden; }
+.doc .name { color: var(--text); font-weight: 550; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.badge { font-size: 11px; padding: 1px 8px; border-radius: 999px; border: 1px solid var(--border); color: var(--text-2); white-space: nowrap; }
+.badge.strong { border-color: var(--accent); color: var(--accent); }
+.btn {
+  appearance: none; border: 1px solid var(--border); background: var(--surface); color: var(--text);
+  border-radius: 6px; padding: 4px 10px; cursor: pointer; white-space: nowrap; line-height: 1.4;
+}
+.btn:hover { background: var(--surface-2); }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+.btn.primary:hover { filter: brightness(1.08); }
+.btn:disabled { opacity: .5; cursor: default; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+
+.layout { flex: 1; min-height: 0; display: grid; grid-template-columns: 280px minmax(0, 1fr); }
+aside.side { background: var(--surface); border-right: 1px solid var(--border); display: flex; flex-direction: column; min-height: 0; }
+.sec { display: flex; flex-direction: column; min-height: 0; border-bottom: 1px solid var(--border); }
+.sec.files { flex: 1 1 60%; }
+.sec.items { flex: 0 1 auto; max-height: 45%; }
+.sec-head {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 10px 12px 6px; font-size: 11px; font-weight: 650; letter-spacing: .04em; text-transform: uppercase; color: var(--text-3);
+}
+.icon { appearance: none; border: 1px solid transparent; background: none; border-radius: 5px; padding: 0 6px; cursor: pointer; color: var(--text-2); font-size: 14px; line-height: 20px; }
+.icon:hover { background: var(--surface-2); border-color: var(--border); }
+.filter { margin: 0 12px 6px; padding: 4px 8px; border: 1px solid var(--border); border-radius: 6px; background: var(--page); }
+.list { list-style: none; margin: 0; padding: 0 6px 8px; overflow: auto; min-height: 0; }
+.list li.empty { padding: 6px 8px; color: var(--text-3); }
+.list button {
+  display: block; width: 100%; text-align: left; border: 0; background: none; border-radius: 6px;
+  padding: 5px 8px; cursor: pointer; overflow: hidden;
+}
+.list button:hover { background: var(--surface-2); }
+.list button.on { background: var(--accent-soft); }
+.list .t { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.list .s { display: block; font-size: 11.5px; color: var(--text-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.list .dir { color: var(--text-3); }
+
+main { overflow: auto; padding: 12px 16px 28px; min-width: 0; }
+.empty-state { height: 100%; display: grid; place-items: center; }
+.drop-card {
+  max-width: 520px; padding: 28px 32px; border: 1.5px dashed var(--border); border-radius: 12px; background: var(--surface); text-align: center;
+}
+.drop-card h2 { margin: 0 0 8px; font-size: 17px; }
+.drop-card p { margin: 6px 0; color: var(--text-2); }
+
+.toolbar { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 14px; margin-bottom: 8px; }
+.tb-title { font-weight: 600; font-size: 14px; margin-right: auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tb-title .muted { font-weight: 400; }
+.tb-ctl { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+.seg { display: inline-flex; border: 1px solid var(--border); border-radius: 6px; overflow: hidden; background: var(--surface); }
+.seg button { border: 0; background: none; padding: 4px 10px; cursor: pointer; border-right: 1px solid var(--border); }
+.seg button:last-child { border-right: 0; }
+.seg button.on { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+.chip {
+  display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--border); background: var(--surface);
+  border-radius: 999px; padding: 3px 10px 3px 8px; cursor: pointer;
+}
+.chip .sw { width: 10px; height: 10px; border-radius: 3px; border: 2px solid currentColor; }
+.chip:not(.on) { color: var(--text-3); }
+.chip:not(.on) .sw { background: transparent !important; }
+.chip.on .sw { border-color: transparent; }
+.field { display: inline-flex; align-items: center; gap: 6px; color: var(--text-2); white-space: nowrap; }
+.num { width: 72px; padding: 3px 6px; border: 1px solid var(--border); border-radius: 6px; background: var(--surface); }
+input[type="range"] { width: 160px; accent-color: var(--accent); }
+.floor { font-variant-numeric: tabular-nums; min-width: 4.5em; text-align: center; }
+
+.plot-wrap {
+  position: relative; height: min(62vh, 640px); min-height: 300px;
+  background: var(--surface); border: 1px solid var(--border); border-radius: 8px; overflow: hidden;
+}
+.plot-wrap canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.plot-wrap canvas.over { cursor: crosshair; }
+.tip {
+  position: absolute; z-index: 3; pointer-events: none; min-width: 140px;
+  background: var(--surface); border: 1px solid var(--border); border-radius: 6px; padding: 6px 9px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, .12); font-size: 12px; font-variant-numeric: tabular-nums;
+}
+.tip .h { color: var(--text-2); margin-bottom: 3px; white-space: nowrap; }
+.tip .r { display: flex; align-items: center; gap: 6px; white-space: nowrap; }
+.tip .r .k { color: var(--text-2); }
+.tip .r .v { margin-left: auto; padding-left: 12px; color: var(--text); font-weight: 550; }
+.tip .sw { width: 9px; height: 9px; border-radius: 2px; flex: none; }
+.busy {
+  position: absolute; inset: 0; z-index: 4; display: flex; align-items: center; justify-content: center; gap: 10px;
+  background: color-mix(in srgb, var(--surface) 78%, transparent); color: var(--text-2);
+}
+.busy[hidden], .tip[hidden] { display: none; }
+.spinner { width: 16px; height: 16px; border-radius: 50%; border: 2px solid var(--border); border-top-color: var(--accent); animation: spin .8s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.plot-msg { position: absolute; inset: 0; display: grid; place-items: center; color: var(--text-2); padding: 24px; text-align: center; z-index: 2; }
+.hint { margin: 6px 2px 14px; color: var(--text-3); font-size: 12px; display: flex; flex-wrap: wrap; gap: 4px 16px; }
+.hint .info { color: var(--text-2); }
+.hint .warn { color: var(--bad); }
+
+.tabs { display: flex; gap: 2px; border-bottom: 1px solid var(--border); margin-bottom: 12px; }
+.tabs button { border: 0; background: none; padding: 7px 12px; cursor: pointer; color: var(--text-2); border-bottom: 2px solid transparent; margin-bottom: -1px; }
+.tabs button[aria-selected="true"] { color: var(--text); border-bottom-color: var(--accent); font-weight: 600; }
+.panel { min-height: 120px; }
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(380px, 1fr)); gap: 12px; align-items: start; }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 12px 14px; min-width: 0; }
+.card.wide { grid-column: 1 / -1; }
+.card h3 { margin: 0 0 8px; font-size: 13px; }
+.card h4 { margin: 12px 0 4px; font-size: 12.5px; }
+.kv { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 3px 14px; margin: 0; }
+.kv dt { color: var(--text-2); }
+.kv dd { margin: 0; overflow-wrap: anywhere; }
+.tbl-wrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+th, td { text-align: left; padding: 4px 10px 4px 0; border-bottom: 1px solid var(--grid); vertical-align: top; }
+th { color: var(--text-2); font-weight: 600; font-size: 12px; white-space: nowrap; }
+td.wrap { overflow-wrap: anywhere; }
+ul.plain { margin: 4px 0 0; padding-left: 18px; }
+.ok { color: var(--ok); }
+.bad { color: var(--bad); }
+.params-bar { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+.params-bar input { flex: 0 1 360px; padding: 5px 9px; border: 1px solid var(--border); border-radius: 6px; background: var(--surface); }
+.xml { font-family: var(--mono); font-size: 12px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; overflow: auto; }
+.xml details { margin-left: 14px; }
+.xml > details { margin-left: 0; }
+.xml summary { cursor: pointer; white-space: nowrap; }
+.xml .leaf, .xml .txt { margin-left: 28px; white-space: nowrap; }
+.xml .tag { color: var(--accent); }
+.xml .an { color: var(--text-2); }
+.xml .av { color: var(--s2); }
+.xml .txt, .xml .com { color: var(--text-3); }
+.xml .com { margin-left: 28px; white-space: pre-wrap; }
+.dropzone {
+  position: fixed; inset: 10px; z-index: 10; display: grid; place-items: center; font-size: 16px; font-weight: 600;
+  border: 2px dashed var(--accent); border-radius: 14px; background: color-mix(in srgb, var(--surface) 85%, transparent); color: var(--accent);
+}
+.dropzone[hidden] { display: none; }
+
+@media (max-width: 820px) {
+  body { display: block; height: auto; }
+  .layout { display: block; }
+  aside.side { border-right: 0; border-bottom: 1px solid var(--border); max-height: 50vh; }
+  header.top { flex-wrap: wrap; }
+  .cards { grid-template-columns: 1fr; }
+  input[type="range"] { width: 110px; }
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M1 15h3l2-11 2 9 1.5-5 1.5 4 1-2h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></svg>
+    nmrML Viewer
+  </div>
+  <div class="doc" id="doc"><span class="muted">No file loaded</span></div>
+  <label class="btn primary" for="fileInput" tabindex="0" id="openLabel">Open file…</label>
+  <input type="file" id="fileInput" accept=".nmrML,.nmrml,.xml" hidden>
+  <button class="btn" id="themeBtn" type="button" title="Colour theme">Theme: auto</button>
+</header>
+<div class="layout">
+  <aside class="side">
+    <section class="sec files" id="filesSec" hidden>
+      <div class="sec-head">
+        <span>Files <span id="fileCount"></span></span>
+        <span>
+          <button class="icon" id="prevFile" type="button" title="Previous file (k)">‹</button>
+          <button class="icon" id="nextFile" type="button" title="Next file (j)">›</button>
+          <button class="icon" id="refreshFiles" type="button" title="Rescan the folders">↻</button>
+        </span>
+      </div>
+      <input class="filter" id="fileFilter" type="search" placeholder="Filter by path" aria-label="Filter files">
+      <ul class="list" id="fileList"></ul>
+    </section>
+    <section class="sec items">
+      <div class="sec-head"><span>In this file</span></div>
+      <ul class="list" id="itemList"><li class="empty">Open an nmrML file to list its FID and spectra.</li></ul>
+    </section>
+  </aside>
+  <main id="main">
+    <div class="empty-state" id="empty">
+      <div class="drop-card">
+        <h2>View an nmrML file</h2>
+        <p>Drop a <code>.nmrML</code> file anywhere on this page, or use <b>Open file…</b>. The file is decoded in this browser and is not uploaded anywhere.</p>
+        <p class="muted">To browse a folder of converted files: <code>nmrml2d view out/</code></p>
+      </div>
+    </div>
+    <div id="viewer" hidden>
+      <div class="toolbar" id="toolbar"></div>
+      <div class="plot-wrap" id="plotWrap">
+        <div class="tip" id="tip" hidden></div>
+        <div class="busy" id="busy" hidden><span class="spinner"></span><span id="busyMsg">Decoding…</span></div>
+      </div>
+      <div class="hint" id="hint"></div>
+      <div class="tabs" role="tablist">
+        <button type="button" role="tab" data-tab="summary" aria-selected="true">Summary</button>
+        <button type="button" role="tab" data-tab="params" aria-selected="false">Parameters</button>
+        <button type="button" role="tab" data-tab="xml" aria-selected="false">XML</button>
+      </div>
+      <section class="panel" id="panel"></section>
+    </div>
+  </main>
+</div>
+<div class="dropzone" id="dropzone" hidden>Drop the nmrML file to open it</div>
+
+<script>
+'use strict';
+(() => {
+
+// ------------------------------------------------------------------ small helpers
+const $ = (s, r = document) => r.querySelector(s);
+function h(tag, props, ...children) {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(props || {})) {
+    if (v == null || v === false) continue;
+    if (k === 'class') e.className = v;
+    else if (k === 'text') e.textContent = v;
+    else if (k === 'html') e.innerHTML = v;
+    else if (k.startsWith('on') && typeof v === 'function') e.addEventListener(k.slice(2), v);
+    else if (typeof v === 'boolean') e[k] = v;
+    else e.setAttribute(k, v);
+  }
+  for (const c of children.flat()) if (c != null && c !== false) e.append(c instanceof Node ? c : String(c));
+  return e;
+}
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+const nextFrame = () => new Promise(r => requestAnimationFrame(() => setTimeout(r, 0)));
+
+function fmt(v, sig = 6) {
+  if (v == null || v === '') return '—';
+  const x = typeof v === 'number' ? v : Number(v);
+  if (!Number.isFinite(x)) return String(v);
+  if (x === 0) return '0';
+  const a = Math.abs(x);
+  if (a >= 1e6 || a < 1e-3) return x.toExponential(3).replace('e+', 'e');
+  return String(+x.toPrecision(sig));
+}
+function fmtBytes(n) {
+  if (n == null) return '—';
+  if (n < 1024) return n + ' B';
+  if (n < 1048576) return (n / 1024).toFixed(1) + ' KB';
+  if (n < 1073741824) return (n / 1048576).toFixed(1) + ' MB';
+  return (n / 1073741824).toFixed(2) + ' GB';
+}
+// a coordinate printed to the resolution of one screen pixel
+function fmtAt(v, perPixel) {
+  if (!Number.isFinite(v)) return '—';
+  const d = clamp(Math.ceil(-Math.log10(Math.abs(perPixel) || 1)), 0, 8);
+  if (Math.abs(v) >= 1e6 || (Math.abs(v) < 1e-3 && v !== 0 && d > 6)) return v.toExponential(3).replace('e+', 'e');
+  return v.toFixed(d);
+}
+function niceTicks(lo, hi, count) {
+  const span = hi - lo;
+  if (!(span > 0) || !Number.isFinite(span)) return { ticks: [lo], step: 1 };
+  const raw = span / Math.max(1, count), p = Math.pow(10, Math.floor(Math.log10(raw))), f = raw / p;
+  const step = (f < 1.5 ? 1 : f < 3.5 ? 2 : f < 7.5 ? 5 : 10) * p;
+  const ticks = [];
+  for (let k = Math.ceil(lo / step); k * step <= hi + step * 1e-9 && ticks.length < 200; k++) ticks.push(k * step);
+  return { ticks, step };
+}
+function tickLabel(v, step) {
+  if (Math.abs(v) < step * 1e-6) return '0';
+  const a = Math.max(Math.abs(v), step);
+  if (a >= 1e5 || step < 1e-4) {
+    const digits = clamp(Math.floor(Math.log10(a)) - Math.floor(Math.log10(step)), 0, 4);
+    return v.toExponential(digits).replace('e+', 'e');
+  }
+  return v.toFixed(Math.max(0, -Math.floor(Math.log10(step) + 1e-9)));
+}
+
+// ------------------------------------------------------------------ XML access (namespace-agnostic)
+const kids = (el, name) => el ? Array.from(el.children).filter(c => name == null || c.localName === name) : [];
+const kid = (el, name) => el ? Array.from(el.children).find(c => c.localName === name) || null : null;
+const at = (el, name) => el ? el.getAttribute(name) : null;
+const num = v => (v == null || v === '' || !Number.isFinite(+v)) ? null : +v;
+const UNIT = {
+  'parts per million': 'ppm', 'hertz': 'Hz', 'megaHertz': 'MHz', 'megahertz': 'MHz', 'kilohertz': 'kHz', 'second': 's',
+  'millisecond': 'ms', 'microsecond': 'µs', 'kelvin': 'K', 'degree': '°', 'tesla': 'T', 'dimensionless unit': '',
+  'watt': 'W', 'decibel': 'dB', 'degree Celsius': '°C'
+};
+const unitOf = el => { const n = at(el, 'unitName'); return n == null ? '' : (n in UNIT ? UNIT[n] : n); };
+const valUnit = el => el && at(el, 'value') != null ? `${fmt(at(el, 'value'))} ${unitOf(el)}`.trim() : null;
+const NUC = {
+  'protium atom': '1H', 'hydrogen atom': '1H', 'proton': '1H', 'deuterium atom': '2H', 'carbon-13 atom': '13C',
+  'nitrogen-15 atom': '15N', 'fluorine-19 atom': '19F', 'phosphorus-31 atom': '31P', 'silicon-29 atom': '29Si',
+  'oxygen-17 atom': '17O', 'boron-11 atom': '11B', 'lithium-7 atom': '7Li', 'selenium-77 atom': '77Se', 'tin-119 atom': '119Sn'
+};
+const nucOf = el => { if (!el) return null; const n = at(el, 'name') || ''; return NUC[n] || n || null; };
+const words = s => s.replace(/([a-z0-9])([A-Z])/g, '$1 $2').toLowerCase();
+
+// ------------------------------------------------------------------ binary arrays
+const LITTLE = new Uint8Array(new Uint16Array([1]).buffer)[0] === 1;
+const SIZE = { f64: 8, f32: 4, i64: 8, i32: 4, i16: 2 };
+function parseFormat(s) {
+  const f = String(s || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+  const table = {
+    complex128: ['f64', true], complex64: ['f32', true], complex32int: ['i16', true],
+    float64: ['f64', false], double: ['f64', false], real64: ['f64', false],
+    float32: ['f32', false], float: ['f32', false], real32: ['f32', false],
+    integer64: ['i64', false], int64: ['i64', false], integer32: ['i32', false], int32: ['i32', false],
+    integer16: ['i16', false], int16: ['i16', false]
+  };
+  return table[f] ? { type: table[f][0], complex: table[f][1] } : null;
+}
+function b64decode(s) {
+  if (typeof Uint8Array.fromBase64 === 'function') { try { return Uint8Array.fromBase64(s); } catch (e) { /* fall back */ } }
+  const bin = atob(s), n = bin.length, out = new Uint8Array(n);
+  for (let i = 0; i < n; i++) out[i] = bin.charCodeAt(i);
+  return out;
+}
+async function inflate(bytes) {
+  let lastErr;
+  for (const fmt of ['deflate', 'deflate-raw', 'gzip']) {          // nmrML uses zlib ('deflate')
+    try {
+      const stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream(fmt));
+      return new Uint8Array(await new Response(stream).arrayBuffer());
+    } catch (e) { lastErr = e; }
+  }
+  throw new Error('the array is marked compressed but is not zlib data (' + (lastErr && lastErr.message) + ')');
+}
+function toFloat64(bytes, type) {
+  const sz = SIZE[type], n = Math.floor(bytes.byteLength / sz);
+  if (LITTLE && bytes.byteOffset % sz === 0) {
+    const b = bytes.buffer, o = bytes.byteOffset;
+    if (type === 'f64') return new Float64Array(b, o, n);
+    if (type === 'f32') return Float64Array.from(new Float32Array(b, o, n));
+    if (type === 'i32') return Float64Array.from(new Int32Array(b, o, n));
+    if (type === 'i16') return Float64Array.from(new Int16Array(b, o, n));
+  }
+  const dv = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength), r = new Float64Array(n);
+  for (let i = 0; i < n; i++) {
+    const p = i * sz;
+    r[i] = type === 'f64' ? dv.getFloat64(p, true) : type === 'f32' ? dv.getFloat32(p, true)
+      : type === 'i32' ? dv.getInt32(p, true) : type === 'i16' ? dv.getInt16(p, true) : Number(dv.getBigInt64(p, true));
+  }
+  return r;
+}
+async function sha256hex(bytes) {
+  if (!(window.crypto && crypto.subtle)) return null;
+  const d = await crypto.subtle.digest('SHA-256', bytes);
+  return Array.from(new Uint8Array(d), b => b.toString(16).padStart(2, '0')).join('');
+}
+const decoded = new WeakMap();
+function decodeArray(el) {
+  if (decoded.has(el)) return decoded.get(el);
+  const job = (async () => {
+    const fmtAttr = at(el, 'byteFormat');
+    const f = parseFormat(fmtAttr);
+    if (!f) throw new Error(`unsupported byteFormat "${fmtAttr}"`);
+    const text = el.textContent.replace(/\s+/g, '');
+    let bytes = b64decode(text);
+    const compressed = /^(true|1)$/i.test(at(el, 'compressed') || '');
+    if (compressed) bytes = await inflate(bytes);
+    const checks = {};
+    const declaredLen = num(at(el, 'encodedLength'));
+    checks.encodedLength = declaredLen == null ? null : { ok: declaredLen === text.length, declared: declaredLen, found: text.length };
+    const declaredSha = at(el, 'sha256');
+    if (declaredSha) {
+      const got = await sha256hex(bytes);
+      checks.sha256 = got == null ? { ok: null } : { ok: got === declaredSha.toLowerCase(), found: got };
+    }
+    const values = toFloat64(bytes, f.type);
+    const shapeAttr = at(el, 'arrayShape');
+    const shape = shapeAttr ? shapeAttr.trim().split(/\s+/).map(Number) : null;
+    return { values, complex: f.complex, shape, format: fmtAttr, compressed, bytes: bytes.byteLength, encoded: text.length, checks };
+  })();
+  decoded.set(el, job);
+  job.catch(() => decoded.delete(el));
+  return job;
+}
+
+// ------------------------------------------------------------------ document model
+function describeParam(e) {
+  const name = words(e.localName);
+  if (e.localName === 'windowFunction') {
+    const m = kid(e, 'windowFunctionMethod');
+    const ps = kids(e, 'windowFunctionParameter').map(p => `${at(p, 'name')} ${fmt(at(p, 'value'))}`);
+    return `window function: ${at(m, 'name') || '?'}${ps.length ? ' (' + ps.join(', ') + ')' : ''}`;
+  }
+  if (e.localName === 'cvParam' || e.localName === 'userParam' || e.localName === 'cvParamWithUnit')
+    return at(e, 'value') != null ? `${at(e, 'name')}: ${at(e, 'value')} ${unitOf(e)}`.trim() : at(e, 'name');
+  if (at(e, 'value') != null) return `${name}: ${valUnit(e)}`;
+  if (at(e, 'name') != null) return `${name}: ${at(e, 'name')}`;
+  return name;
+}
+function parseAcqDim(d, role) {
+  const v = n => num(at(kid(d, n), 'value'));
+  return {
+    role, label: at(d, 'label') || (role === 'direct' ? 'direct' : 'indirect'),
+    nucleus: nucOf(kid(d, 'acquisitionNucleus')), td: num(at(d, 'numberOfDataPoints')),
+    sw: v('sweepWidth'), sfo: v('irradiationFrequency'), offset: v('irradiationFrequencyOffset'), dwell: v('dwellTime'),
+    pulse: v('pulseWidth'), sampling: at(kid(d, 'samplingStrategy'), 'name'), encoding: at(kid(d, 'encodingMethod'), 'name'),
+    decoupled: at(d, 'decoupled'), samplingTimes: kid(d, 'samplingTimePoints')
+  };
+}
+function parseAcquisition(acq) {
+  const aps = kid(acq, 'acquisitionParameterSet');
+  const a = { el: acq, multi: acq.localName === 'acquisitionMultiD', fidEl: kid(acq, 'fidData'), dims: [] };
+  if (!aps) return a;
+  const ps = kid(aps, 'pulseSequence');
+  const prog = kids(ps, 'userParam').find(u => at(u, 'name') === 'pulse program');
+  Object.assign(a, {
+    scans: at(aps, 'numberOfScans'), dummy: at(aps, 'numberOfSteadyStateScans'),
+    temperature: valUnit(kid(aps, 'sampleAcquisitionTemperature')), relaxationDelay: valUnit(kid(aps, 'relaxationDelay')),
+    spinning: valUnit(kid(aps, 'spinningRate')), sequence: at(kid(ps, 'cvParam'), 'name'), pulseProgram: prog ? at(prog, 'value') : null,
+    groupDelay: num(at(kid(aps, 'groupDelay'), 'value')), encodingScheme: at(kid(aps, 'encodingScheme'), 'name'),
+    solventSuppression: at(kid(aps, 'solventSuppressionMethod'), 'name'), software: at(kid(aps, 'softwareRef'), 'ref')
+  });
+  const dd = kid(aps, 'DirectDimensionParameterSet') || kid(aps, 'directDimensionParameterSet');
+  if (dd) a.dims.push(parseAcqDim(dd, 'direct'));
+  for (const d of kids(aps, 'indirectDimensionParameterSet')) a.dims.push(parseAcqDim(d, 'indirect'));
+  return a;
+}
+function parseProcessing(s) {
+  const out = [];
+  for (const c of kids(kid(s, 'processingParameterSet'))) out.push(['', describeParam(c)]);
+  for (const c of kids(s)) {
+    if (c.localName === 'firstDimensionProcessingParameterSet') for (const p of kids(c)) out.push(['direct', describeParam(p)]);
+    if (c.localName === 'higherDimensionProcessingParameterSet') for (const p of kids(c)) out.push(['indirect', describeParam(p)]);
+  }
+  return out;
+}
+function specLabel(id, fallback) {
+  if (!id) return fallback;
+  return id.replace(/^spectrum_/, '').replace(/^pdata_(\d+)/, 'pdata/$1');
+}
+function parseSpec1D(s) {
+  const x = kid(s, 'xAxis'), pr = kid(s, 'spectralProjectionParameterSet');
+  return {
+    kind: '1d', el: s, id: at(s, 'id'), name: at(s, 'name'), n: num(at(s, 'numberOfDataPoints')), dataEl: kid(s, 'spectrumDataArray'),
+    axis: x ? { unit: unitOf(x), start: num(at(x, 'startValue')), end: num(at(x, 'endValue')) } : null,
+    projection: pr ? { axis: at(pr, 'projectionAxis'), method: at(kid(pr, 'projectionMethod'), 'name'), source: at(pr, 'sourceSpectrumRef') } : null,
+    processing: parseProcessing(s), software: kids(kid(s, 'processingSoftwareRefList'), 'softwareRef').map(r => at(r, 'ref'))
+  };
+}
+function parseSpec2D(s) {
+  const dataEl = kid(s, 'spectrumDataArray');
+  const dims = kids(kid(s, 'spectrumDimensionList'), 'spectrumDimension').map(d => {
+    const ax = kid(d, 'axis');
+    return {
+      label: at(d, 'label'), role: at(d, 'role'), arrayAxis: num(at(d, 'arrayAxis')), n: num(at(d, 'numberOfDataPoints')),
+      nucleus: nucOf(kid(d, 'nucleus')), unit: unitOf(ax), start: num(at(ax, 'startValue')), end: num(at(ax, 'endValue')),
+      sf: num(at(kid(d, 'spectrometerFrequency'), 'value')), sw: num(at(kid(d, 'spectralWidth'), 'value'))
+    };
+  });
+  const comps = [];
+  if (dataEl) comps.push({ code: at(dataEl, 'dataComponent') || 'RR', el: dataEl });
+  for (const e of kids(s, 'additionalSpectrumDataArray')) comps.push({ code: at(e, 'dataComponent') || 'extra', el: e });
+  const shape = (at(dataEl, 'arrayShape') || '').trim().split(/\s+/).filter(Boolean).map(Number);
+  const x = kid(s, 'xAxis');
+  return {
+    kind: '2d', el: s, id: at(s, 'id'), name: at(s, 'name'), dataEl, dims, comps, shape,
+    xAxis: x ? { unit: unitOf(x), start: num(at(x, 'startValue')), end: num(at(x, 'endValue')) } : null,
+    valueType: at(kid(s, 'intensityValueType'), 'name'), processing: parseProcessing(s),
+    software: kids(kid(s, 'processingSoftwareRefList'), 'softwareRef').map(r => at(r, 'ref'))
+  };
+}
+function arrayLabel(el) {
+  const p = el.parentElement, comp = at(el, 'dataComponent');
+  const owner = p ? (at(p, 'id') || at(p, 'label') || p.localName) : '';
+  return `${el.localName}${comp ? ' (' + comp + ')' : ''}${owner ? ' · ' + specLabel(owner, owner) : ''}`;
+}
+function buildModel(doc, name, size) {
+  const root = doc.documentElement;
+  const m = {
+    doc, root, name, size, version: at(root, 'version'), comment: '', notes: [], software: [], instrument: [],
+    sourceFiles: [], groups: [], spectra: [], items: [], acq: null
+  };
+  for (const n of doc.childNodes) if (n.nodeType === Node.COMMENT_NODE) { m.comment = n.data.trim(); break; }
+  for (const c of kids(kid(kid(root, 'fileDescription'), 'fileContent')))
+    if (c.localName === 'cvParam' || c.localName === 'userParam') m.notes.push({ kind: c.localName, name: at(c, 'name'), value: at(c, 'value') });
+  for (const s of kids(kid(root, 'softwareList'), 'software')) m.software.push({ id: at(s, 'id'), name: at(s, 'name'), version: at(s, 'version') });
+  for (const ic of kids(kid(root, 'instrumentConfigurationList'), 'instrumentConfiguration'))
+    for (const c of kids(ic)) if (c.localName !== 'softwareRef') m.instrument.push(describeParam(c));
+  for (const f of kids(kid(root, 'sourceFileList'), 'sourceFile')) {
+    const role = kids(f, 'userParam').find(u => at(u, 'name') === 'file role');
+    m.sourceFiles.push({ name: at(f, 'name'), location: at(f, 'location'), sha1: at(f, 'sha1'), role: role ? at(role, 'value') : null,
+      terms: kids(f, 'cvParam').map(c => at(c, 'name')) });
+  }
+  m.groups = kids(kid(root, 'referenceableParamGroupList'), 'referenceableParamGroup');
+  const acq = kid(kid(root, 'acquisition'), 'acquisition1D') || kid(kid(root, 'acquisition'), 'acquisitionMultiD');
+  if (acq) m.acq = parseAcquisition(acq);
+  for (const s of kids(kid(root, 'spectrumList'))) {
+    if (s.localName === 'spectrum1D') m.spectra.push(parseSpec1D(s));
+    else if (s.localName === 'spectrumMultiD') m.spectra.push(parseSpec2D(s));
+  }
+  if (m.acq && m.acq.fidEl) m.items.push({ type: 'fid' });
+  for (const s of m.spectra) if (s.dataEl) m.items.push({ type: s.kind === '2d' ? 'spec2d' : 'spec1d', spec: s });
+  m.arrays = Array.from(root.getElementsByTagNameNS('*', '*')).filter(e => e.hasAttribute('byteFormat'));
+  m.extension = !!(m.version && !/^1\.0/.test(m.version));
+  return m;
+}
+function fidShape(m) {
+  const el = m.acq && m.acq.fidEl;
+  const s = el && at(el, 'arrayShape');
+  if (!s) return null;
+  return s.trim().split(/\s+/).map(Number);
+}
+function fidRowsDeclared(m) {
+  const s = fidShape(m);
+  return s && s.length > 1 ? s.slice(0, -1).reduce((p, q) => p * q, 1) : 1;
+}
+function itemTitle(m, it) {
+  if (it.type === 'fid') {
+    const s = fidShape(m);
+    return { t: 'Raw FID', s: s && s.length > 1 ? `${s.slice(0, -1).join(' × ')} rows × ${s[s.length - 1]} complex points` : 'complex time-domain data' };
+  }
+  const sp = it.spec;
+  if (it.type === 'spec2d') {
+    const shape = sp.shape.length ? sp.shape.join(' × ') : '';
+    return { t: `2D spectrum ${specLabel(sp.id, '')}`.trim(), s: [shape, sp.comps.map(c => c.code).join(' ')].filter(Boolean).join(' · ') };
+  }
+  const ax = sp.axis && sp.axis.start != null ? `${fmt(sp.axis.start, 4)} … ${fmt(sp.axis.end, 4)} ${sp.axis.unit}` : '';
+  const t = sp.projection ? `Projection ${sp.projection.axis || ''}`.trim() : `Spectrum ${specLabel(sp.id, '')}`.trim();
+  return { t, s: [sp.n ? sp.n + ' points' : '', ax].filter(Boolean).join(' · ') };
+}
+
+// ------------------------------------------------------------------ signal helpers
+const twiddles = new Map();
+function fft(re, im) {                       // in place, radix 2, forward (exp(-2πi kn/N)), as numpy.fft.fft
+  const n = re.length;
+  for (let i = 1, j = 0; i < n; i++) {
+    let bit = n >> 1;
+    for (; j & bit; bit >>= 1) j ^= bit;
+    j ^= bit;
+    if (i < j) { let t = re[i]; re[i] = re[j]; re[j] = t; t = im[i]; im[i] = im[j]; im[j] = t; }
+  }
+  let tw = twiddles.get(n);
+  if (!tw) {
+    tw = { c: new Float64Array(n / 2), s: new Float64Array(n / 2) };
+    for (let k = 0; k < n / 2; k++) { tw.c[k] = Math.cos(-2 * Math.PI * k / n); tw.s[k] = Math.sin(-2 * Math.PI * k / n); }
+    twiddles.clear(); twiddles.set(n, tw);
+  }
+  for (let len = 2; len <= n; len <<= 1) {
+    const half = len >> 1, step = n / len;
+    for (let i = 0; i < n; i += len) {
+      for (let k = 0; k < half; k++) {
+        const wr = tw.c[k * step], wi = tw.s[k * step], a = i + k, b = a + half;
+        const tr = re[b] * wr - im[b] * wi, ti = re[b] * wi + im[b] * wr;
+        re[b] = re[a] - tr; im[b] = im[a] - ti; re[a] += tr; im[a] += ti;
+      }
+    }
+  }
+}
+function arrayStats(v) {
+  let mx = 0, mn = 0;
+  for (let i = 0; i < v.length; i++) { const x = v[i]; if (x > mx) mx = x; else if (x < mn) mn = x; }
+  const stride = Math.max(1, Math.floor(v.length / 200000)), sample = [];
+  for (let i = 0; i < v.length; i += stride) sample.push(Math.abs(v[i]));
+  const a = Float64Array.from(sample).sort();
+  let sigma = a.length ? a[a.length >> 1] / 0.6745 : 0;
+  if (!(sigma > 0)) sigma = Math.max(mx, -mn) * 1e-4 || 1;
+  return { max: mx, min: mn, sigma };
+}
+function parseColor(c) {
+  const m = /^#([0-9a-f]{6})$/i.exec(c.trim());
+  if (m) { const n = parseInt(m[1], 16); return [n >> 16, (n >> 8) & 255, n & 255]; }
+  const r = /rgba?\(([^)]+)\)/.exec(c);
+  return r ? r[1].split(',').slice(0, 3).map(Number) : [128, 128, 128];
+}
+
+// ------------------------------------------------------------------ plot
+const P0 = [0, 0], P1 = [0, 0];
+const SEG = [null, [3, 2], [2, 1], [3, 1], [0, 1], null, [0, 2], [3, 0], [3, 0], [0, 2], null, [0, 1], [3, 1], [2, 1], [3, 2], null];
+function edgePoint(e, i, j, a, b, c, d, L, o) {
+  if (e === 0) { o[0] = i + (L - a) / (b - a); o[1] = j; }            // top    a-b
+  else if (e === 1) { o[0] = i + 1; o[1] = j + (L - b) / (c - b); }  // right  b-c
+  else if (e === 2) { o[0] = i + (L - d) / (c - d); o[1] = j + 1; }  // bottom d-c
+  else { o[0] = i; o[1] = j + (L - a) / (d - a); }                   // left   a-d
+}
+// marching squares on grid g (gx × gy, row-major) at level L (sign -1 contours negative values at |L|)
+function contourPath(ctx, g, gx, gy, L, sign, ax, bx, ay, by) {
+  const seg = (e1, e2, i, j, a, b, c, d) => {
+    edgePoint(e1, i, j, a, b, c, d, L, P0); edgePoint(e2, i, j, a, b, c, d, L, P1);
+    ctx.moveTo(ax * P0[0] + bx, ay * P0[1] + by); ctx.lineTo(ax * P1[0] + bx, ay * P1[1] + by);
+  };
+  for (let j = 0; j < gy - 1; j++) {
+    const o = j * gx, o2 = o + gx;
+    for (let i = 0; i < gx - 1; i++) {
+      const a = sign * g[o + i], b = sign * g[o + i + 1], c = sign * g[o2 + i + 1], d = sign * g[o2 + i];
+      const idx = (a > L ? 8 : 0) | (b > L ? 4 : 0) | (c > L ? 2 : 0) | (d > L ? 1 : 0);
+      if (idx === 0 || idx === 15) continue;
+      if (idx === 5 || idx === 10) {
+        const centreAbove = (a + b + c + d) / 4 > L;
+        if ((idx === 5) === centreAbove) { seg(3, 0, i, j, a, b, c, d); seg(2, 1, i, j, a, b, c, d); }
+        else { seg(0, 1, i, j, a, b, c, d); seg(3, 2, i, j, a, b, c, d); }
+      } else seg(SEG[idx][0], SEG[idx][1], i, j, a, b, c, d);
+    }
+  }
+}
+
+class Plot {
+  constructor(wrap, tip) {
+    this.wrap = wrap; this.tip = tip;
+    this.base = h('canvas', { class: 'base' }); this.over = h('canvas', { class: 'over' });
+    wrap.prepend(this.base, this.over);
+    this.m = { l: 76, r: 16, t: 12, b: 42 };
+    this.cfg = null; this.view = null; this.drag = null; this.last = null; this.W = 0; this.H = 0; this.dpr = 1; this.raf = 0;
+    new ResizeObserver(() => this.resize()).observe(wrap);
+    this.over.addEventListener('mousedown', e => this.onDown(e));
+    window.addEventListener('mousemove', e => this.onMove(e));
+    window.addEventListener('mouseup', e => this.onUp(e));
+    this.over.addEventListener('mouseleave', () => { this.last = null; if (!this.drag) this.clearOverlay(); });
+    this.over.addEventListener('dblclick', e => { e.preventDefault(); this.reset(); });
+    this.over.addEventListener('wheel', e => this.onWheel(e), { passive: false });
+  }
+  get L() { return this.m.l; }
+  get T() { return this.m.t; }
+  get PW() { return Math.max(10, this.W - this.m.l - this.m.r); }
+  get PH() { return Math.max(10, this.H - this.m.t - this.m.b); }
+  resize() {
+    const r = this.wrap.getBoundingClientRect();
+    if (!r.width || !r.height) return;
+    this.dpr = window.devicePixelRatio || 1; this.W = r.width; this.H = r.height;
+    for (const c of [this.base, this.over]) { c.width = Math.round(r.width * this.dpr); c.height = Math.round(r.height * this.dpr); }
+    this.draw();
+  }
+  clear() { this.cfg = null; const c = this.base.getContext('2d'); c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, this.base.width, this.base.height); this.clearOverlay(); }
+  // keep: null (fit everything), 'x' (keep the x range, refit y), 'xy' (keep the whole view)
+  set(cfg, keep) {
+    const prev = this.cfg;
+    this.cfg = cfg; this.full = this.extent(cfg);
+    if (keep && prev && this.view && prev.kind === cfg.kind) {
+      if (keep === 'x') { this.view = { ...this.view }; if (cfg.kind === 'line') this.autoY(); }
+    } else {
+      this.view = { ...this.full };
+      if (cfg.kind === 'line') this.autoY();
+    }
+    this.requestDraw();
+  }
+  extent(c) {
+    if (c.kind === 'line') {
+      const a = c.x0, b = c.x0 + c.dx * Math.max(0, c.n - 1);
+      return { x0: Math.min(a, b), x1: a === b ? a + 1 : Math.max(a, b), y0: -1, y1: 1 };
+    }
+    if (c.kind === 'contour') {
+      return { x0: Math.min(c.xAx.start, c.xAx.end), x1: Math.max(c.xAx.start, c.xAx.end),
+        y0: Math.min(c.yAx.start, c.yAx.end), y1: Math.max(c.yAx.start, c.yAx.end) };
+    }
+    return { x0: -0.5 * c.dt, x1: (c.cols - 0.5) * c.dt, y0: 0.5, y1: c.rows + 0.5 };
+  }
+  idxRange() {
+    const c = this.cfg, v = this.view;
+    let a = (v.x0 - c.x0) / c.dx, b = (v.x1 - c.x0) / c.dx;
+    if (a > b) [a, b] = [b, a];
+    return [clamp(Math.floor(a), 0, c.n - 1), clamp(Math.ceil(b), 0, c.n - 1)];
+  }
+  autoY() {
+    const c = this.cfg;
+    if (!c || c.kind !== 'line') return;
+    const [i0, i1] = this.idxRange();
+    let lo = Infinity, hi = -Infinity;
+    for (const s of c.series) { const y = s.y; for (let i = i0; i <= i1; i++) { const v = y[i]; if (v < lo) lo = v; if (v > hi) hi = v; } }
+    if (!Number.isFinite(lo) || !Number.isFinite(hi)) { lo = -1; hi = 1; }
+    if (lo === hi) { lo -= Math.abs(lo) || 1; hi += Math.abs(hi) || 1; }
+    const pad = (hi - lo) * 0.06;
+    this.view.y0 = lo - pad; this.view.y1 = hi + pad;
+  }
+  reset() { if (!this.cfg) return; this.view = { ...this.full }; this.autoY(); this.requestDraw(); }
+  px(x) { const v = this.view, f = (x - v.x0) / (v.x1 - v.x0); return this.L + (this.cfg.xRev ? 1 - f : f) * this.PW; }
+  py(y) { const v = this.view, f = (y - v.y0) / (v.y1 - v.y0); return this.T + (this.cfg.yDown ? f : 1 - f) * this.PH; }
+  xAt(p) { let f = (p - this.L) / this.PW; if (this.cfg.xRev) f = 1 - f; return this.view.x0 + f * (this.view.x1 - this.view.x0); }
+  yAt(p) { let f = (p - this.T) / this.PH; if (!this.cfg.yDown) f = 1 - f; return this.view.y0 + f * (this.view.y1 - this.view.y0); }
+  requestDraw() { if (this.raf) return; this.raf = requestAnimationFrame(() => { this.raf = 0; this.draw(); }); }
+  draw() {
+    if (!this.cfg || !this.W) return;
+    const ctx = this.base.getContext('2d');
+    ctx.setTransform(this.dpr, 0, 0, this.dpr, 0, 0);
+    ctx.clearRect(0, 0, this.W, this.H);
+    const cs = getComputedStyle(document.documentElement);
+    this.col = n => cs.getPropertyValue(n).trim();
+    this.axes(ctx);
+    ctx.save();
+    ctx.beginPath(); ctx.rect(this.L, this.T, this.PW, this.PH); ctx.clip();
+    if (this.cfg.kind === 'line') this.drawLines(ctx);
+    else if (this.cfg.kind === 'contour') this.drawContours(ctx);
+    else this.drawImage(ctx);
+    ctx.restore();
+    if (this.last && !this.drag && this.inside(...this.last)) this.hover(...this.last); else this.clearOverlay();
+  }
+  axes(ctx) {
+    const c = this.cfg, v = this.view, L = this.L, T = this.T, W = this.PW, H = this.PH, col = this.col;
+    ctx.font = '11px system-ui, -apple-system, "Segoe UI", sans-serif'; ctx.lineWidth = 1;
+    const xt = niceTicks(v.x0, v.x1, Math.max(2, Math.floor(W / 90))), yt = niceTicks(v.y0, v.y1, Math.max(2, Math.floor(H / 46)));
+    ctx.strokeStyle = col('--grid'); ctx.beginPath();
+    for (const t of xt.ticks) { const x = Math.round(this.px(t)) + 0.5; ctx.moveTo(x, T); ctx.lineTo(x, T + H); }
+    for (const t of yt.ticks) { const y = Math.round(this.py(t)) + 0.5; ctx.moveTo(L, y); ctx.lineTo(L + W, y); }
+    ctx.stroke();
+    ctx.strokeStyle = col('--axis'); ctx.beginPath();
+    ctx.moveTo(L + 0.5, T); ctx.lineTo(L + 0.5, T + H + 0.5); ctx.lineTo(L + W, T + H + 0.5); ctx.stroke();
+    ctx.fillStyle = col('--text-2'); ctx.textAlign = 'center'; ctx.textBaseline = 'top';
+    for (const t of xt.ticks) ctx.fillText(tickLabel(t, xt.step), this.px(t), T + H + 6);
+    ctx.textAlign = 'right'; ctx.textBaseline = 'middle';
+    for (const t of yt.ticks) ctx.fillText(tickLabel(t, yt.step), L - 6, this.py(t));
+    ctx.textAlign = 'center'; ctx.textBaseline = 'bottom';
+    if (c.xLabel) ctx.fillText(c.xLabel, L + W / 2, this.H - 3);
+    if (c.yLabel) { ctx.save(); ctx.translate(12, T + H / 2); ctx.rotate(-Math.PI / 2); ctx.textBaseline = 'middle'; ctx.fillText(c.yLabel, 0, 0); ctx.restore(); }
+  }
+  drawLines(ctx) {
+    const c = this.cfg, [i0, i1] = this.idxRange(), col = this.col;
+    if (this.view.y0 < 0 && this.view.y1 > 0) {
+      const y = Math.round(this.py(0)) + 0.5;
+      ctx.strokeStyle = col('--axis'); ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(this.L, y); ctx.lineTo(this.L + this.PW, y); ctx.stroke();
+    }
+    const bx = this.px(c.x0), ax = this.px(c.x0 + c.dx) - bx;          // pixel x of point i = ax*i + bx
+    const by = this.py(0), ay = this.py(1) - by;                        // pixel y of value v = ay*v + by
+    ctx.lineWidth = 1.25; ctx.lineJoin = 'round';
+    for (const s of c.series) {
+      const y = s.y;
+      ctx.strokeStyle = col(s.color); ctx.beginPath();
+      if (i1 - i0 + 1 <= this.PW * 2) {
+        for (let i = i0; i <= i1; i++) { const X = ax * i + bx, Y = ay * y[i] + by; if (i === i0) ctx.moveTo(X, Y); else ctx.lineTo(X, Y); }
+      } else {                                                          // per-pixel min/max decimation
+        let cur = null, first = 0, last = 0, mn = 0, mx = 0, started = false;
+        const flush = () => {
+          const X = cur + 0.5;
+          if (!started) { ctx.moveTo(X, ay * first + by); started = true; } else ctx.lineTo(X, ay * first + by);
+          ctx.lineTo(X, ay * mn + by); ctx.lineTo(X, ay * mx + by); ctx.lineTo(X, ay * last + by);
+        };
+        for (let i = i0; i <= i1; i++) {
+          const v = y[i], X = Math.floor(ax * i + bx);
+          if (X !== cur) { if (cur !== null) flush(); cur = X; first = mn = mx = last = v; }
+          else { if (v < mn) mn = v; if (v > mx) mx = v; last = v; }
+        }
+        if (cur !== null) flush();
+      }
+      ctx.stroke();
+    }
+  }
+  drawContours(ctx) {
+    const c = this.cfg, v = this.view, { values, rows, cols } = c.data, xa = c.xAx, ya = c.yAx;
+    const ci = x => (x - xa.start) / (xa.end - xa.start) * (cols - 1);
+    const ri = y => (y - ya.start) / (ya.end - ya.start) * (rows - 1);
+    const c0 = clamp(Math.floor(Math.min(ci(v.x0), ci(v.x1))) - 1, 0, cols - 1), c1 = clamp(Math.ceil(Math.max(ci(v.x0), ci(v.x1))) + 1, 0, cols - 1);
+    const r0 = clamp(Math.floor(Math.min(ri(v.y0), ri(v.y1))) - 1, 0, rows - 1), r1 = clamp(Math.ceil(Math.max(ri(v.y0), ri(v.y1))) + 1, 0, rows - 1);
+    const spanC = c1 - c0 + 1, spanR = r1 - r0 + 1;
+    if (spanC < 2 || spanR < 2) return;
+    const gx = Math.min(spanC, Math.max(2, Math.round(this.PW / 1.25))), gy = Math.min(spanR, Math.max(2, Math.round(this.PH / 1.25)));
+    const g = new Float32Array(gx * gy), cs = new Int32Array(gx + 1);
+    for (let k = 0; k <= gx; k++) cs[k] = c0 + Math.floor(k * spanC / gx);
+    for (let j = 0; j < gy; j++) {                                      // pool blocks, keeping the value of largest magnitude
+      const ra = r0 + Math.floor(j * spanR / gy), rb = r0 + Math.floor((j + 1) * spanR / gy), go = j * gx;
+      for (let r = ra; r < rb; r++) {
+        const ro = r * cols;
+        for (let k = 0; k < gx; k++) {
+          let best = g[go + k], ba = best < 0 ? -best : best;
+          for (let q = cs[k], qe = cs[k + 1]; q < qe; q++) { const x = values[ro + q], av = x < 0 ? -x : x; if (av > ba) { ba = av; best = x; } }
+          g[go + k] = best;
+        }
+      }
+    }
+    // grid coordinate -> pixel, through the block centres (affine)
+    const colPpm = k => xa.start + (xa.end - xa.start) * (c0 + (k + 0.5) * spanC / gx - 0.5) / (cols - 1);
+    const rowPpm = j => ya.start + (ya.end - ya.start) * (r0 + (j + 0.5) * spanR / gy - 0.5) / (rows - 1);
+    const bx = this.px(colPpm(0)), ax = this.px(colPpm(1)) - bx, by = this.py(rowPpm(0)), ay = this.py(rowPpm(1)) - by;
+    ctx.lineWidth = 1;
+    const draw = (levels, sign, color) => {
+      ctx.strokeStyle = color;
+      for (const L of levels) { ctx.beginPath(); contourPath(ctx, g, gx, gy, L, sign, ax, bx, ay, by); ctx.stroke(); }
+    };
+    draw(c.levels.pos, 1, this.col('--s1'));
+    draw(c.levels.neg, -1, this.col('--neg'));
+  }
+  drawImage(ctx) {
+    const c = this.cfg, v = this.view, vals = c.values, cols = c.cols, rows = c.rows, dt = c.dt;
+    const k0 = clamp(Math.floor(v.x0 / dt + 0.5), 0, cols - 1), k1 = clamp(Math.ceil(v.x1 / dt - 0.5), 0, cols - 1);
+    const r0 = clamp(Math.floor(v.y0 + 0.5) - 1, 0, rows - 1), r1 = clamp(Math.ceil(v.y1 - 0.5) - 1, 0, rows - 1);
+    const spanC = k1 - k0 + 1, spanR = r1 - r0 + 1;
+    const gx = Math.min(spanC, Math.max(1, Math.round(this.PW))), gy = Math.min(spanR, Math.max(1, Math.round(this.PH)));
+    const m2 = new Float64Array(gx * gy), cs = new Int32Array(gx + 1);
+    for (let k = 0; k <= gx; k++) cs[k] = k0 + Math.floor(k * spanC / gx);
+    for (let j = 0; j < gy; j++) {
+      const ra = r0 + Math.floor(j * spanR / gy), rb = r0 + Math.floor((j + 1) * spanR / gy), go = j * gx;
+      for (let r = ra; r < rb; r++) {
+        const ro = r * cols * 2;
+        for (let k = 0; k < gx; k++) {
+          let best = m2[go + k];
+          for (let q = cs[k], qe = cs[k + 1]; q < qe; q++) { const re = vals[ro + 2 * q], im = vals[ro + 2 * q + 1], s = re * re + im * im; if (s > best) best = s; }
+          m2[go + k] = best;
+        }
+      }
+    }
+    const hi = Math.log10(c.maxAbs || 1), lo = hi - c.decades;
+    const a = parseColor(this.col('--ramp-lo')), b = parseColor(this.col('--ramp-hi'));
+    const img = new ImageData(gx, gy);
+    for (let i = 0; i < gx * gy; i++) {
+      const m = m2[i] > 0 ? 0.5 * Math.log10(m2[i]) : -Infinity;
+      const t = clamp((m - lo) / (hi - lo), 0, 1), o = i * 4;
+      img.data[o] = a[0] + (b[0] - a[0]) * t; img.data[o + 1] = a[1] + (b[1] - a[1]) * t; img.data[o + 2] = a[2] + (b[2] - a[2]) * t; img.data[o + 3] = 255;
+    }
+    const off = new OffscreenCanvas(gx, gy);
+    off.getContext('2d').putImageData(img, 0, 0);
+    const X0 = this.px((k0 - 0.5) * dt), X1 = this.px((k1 + 0.5) * dt), Y0 = this.py(r0 + 0.5), Y1 = this.py(r1 + 1.5);
+    ctx.imageSmoothingEnabled = false;
+    ctx.drawImage(off, Math.min(X0, X1), Math.min(Y0, Y1), Math.abs(X1 - X0), Math.abs(Y1 - Y0));
+  }
+  // ---- overlay: crosshair, rubber band, tooltip
+  octx() {
+    const ctx = this.over.getContext('2d');
+    ctx.setTransform(this.dpr, 0, 0, this.dpr, 0, 0); ctx.clearRect(0, 0, this.W, this.H);
+    return ctx;
+  }
+  clearOverlay() { this.octx(); this.tip.hidden = true; }
+  inside(x, y) { return x >= this.L && x <= this.L + this.PW && y >= this.T && y <= this.T + this.PH; }
+  pos(e) { const r = this.over.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; }
+  onDown(e) {
+    if (e.button !== 0 || !this.cfg) return;
+    const [x, y] = this.pos(e);
+    if (!this.inside(x, y)) return;
+    e.preventDefault();
+    this.drag = { x0: x, y0: y, x1: x, y1: y, pan: e.shiftKey, v0: { ...this.view } };
+  }
+  onMove(e) {
+    if (!this.cfg) return;
+    const [x, y] = this.pos(e);
+    const d = this.drag;
+    if (d) {
+      d.x1 = clamp(x, this.L, this.L + this.PW); d.y1 = clamp(y, this.T, this.T + this.PH);
+      if (d.pan) {
+        const sx = (x - d.x0) / this.PW * (d.v0.x1 - d.v0.x0) * (this.cfg.xRev ? 1 : -1);
+        const sy = (y - d.y0) / this.PH * (d.v0.y1 - d.v0.y0) * (this.cfg.yDown ? -1 : 1);
+        this.view = { x0: d.v0.x0 + sx, x1: d.v0.x1 + sx, y0: d.v0.y0 + sy, y1: d.v0.y1 + sy };
+        this.requestDraw();
+      } else this.drawBand();
+      return;
+    }
+    if (e.target !== this.over) return;
+    if (!this.inside(x, y)) { this.last = null; this.clearOverlay(); return; }
+    this.last = [x, y];
+    this.hover(x, y);
+  }
+  onUp() {
+    const d = this.drag;
+    if (!d) return;
+    this.drag = null;
+    this.last = [d.x1, d.y1];
+    if (d.pan) return;
+    const c = this.cfg, dx = Math.abs(d.x1 - d.x0), dy = Math.abs(d.y1 - d.y0);
+    if (c.kind === 'line' ? dx > 4 : dx > 4 && dy > 4) {
+      const xa = this.xAt(d.x0), xb = this.xAt(d.x1);
+      this.view.x0 = Math.min(xa, xb); this.view.x1 = Math.max(xa, xb);
+      if (c.kind === 'line') this.autoY();
+      else { const ya = this.yAt(d.y0), yb = this.yAt(d.y1); this.view.y0 = Math.min(ya, yb); this.view.y1 = Math.max(ya, yb); }
+      this.requestDraw();
+    } else if (dx <= 4 && dy <= 4 && c.onClick) c.onClick(this.xAt(d.x0), this.yAt(d.y0));
+    this.clearOverlay();
+  }
+  onWheel(e) {
+    if (!this.cfg) return;
+    e.preventDefault();
+    const c = this.cfg, v = this.view, f = Math.exp(clamp(e.deltaY, -60, 60) * 0.004);
+    const zoom = e.shiftKey || e.ctrlKey || e.metaKey;
+    if (!zoom && c.onWheel) { c.onWheel(f); return; }
+    if (!zoom && c.kind === 'line') {                                   // vertical scale, anchored at zero
+      const a = v.y0 < 0 && v.y1 > 0 ? 0 : (v.y0 + v.y1) / 2;
+      v.y0 = a + (v.y0 - a) * f; v.y1 = a + (v.y1 - a) * f;
+      this.requestDraw(); return;
+    }
+    const [x, y] = this.pos(e), mx = this.xAt(x), my = this.yAt(y);
+    v.x0 = mx + (v.x0 - mx) * f; v.x1 = mx + (v.x1 - mx) * f;
+    if (c.kind === 'line') this.autoY(); else { v.y0 = my + (v.y0 - my) * f; v.y1 = my + (v.y1 - my) * f; }
+    this.requestDraw();
+  }
+  drawBand() {
+    const d = this.drag, ctx = this.octx(), col = this.col;
+    const x = Math.min(d.x0, d.x1), w = Math.abs(d.x1 - d.x0);
+    const line = this.cfg.kind === 'line', y = line ? this.T : Math.min(d.y0, d.y1), hgt = line ? this.PH : Math.abs(d.y1 - d.y0);
+    ctx.fillStyle = col('--band'); ctx.fillRect(x, y, w, hgt);
+    ctx.strokeStyle = col('--accent'); ctx.lineWidth = 1; ctx.strokeRect(x + 0.5, y + 0.5, w, hgt);
+  }
+  hover(x, y) {
+    const c = this.cfg, ctx = this.octx(), col = this.col;
+    ctx.strokeStyle = col('--text-3'); ctx.lineWidth = 1; ctx.setLineDash([3, 3]);
+    const vline = X => { ctx.beginPath(); ctx.moveTo(X, this.T); ctx.lineTo(X, this.T + this.PH); ctx.stroke(); };
+    const hline = Y => { ctx.beginPath(); ctx.moveTo(this.L, Y); ctx.lineTo(this.L + this.PW, Y); ctx.stroke(); };
+    const perPxX = (this.view.x1 - this.view.x0) / this.PW, perPxY = (this.view.y1 - this.view.y0) / this.PH;
+    const row = (k, v, color) => `<div class="r">${color ? `<span class="sw" style="background:var(${color})"></span>` : ''}<span class="k">${esc(k)}</span><span class="v">${esc(v)}</span></div>`;
+    let html = '';
+    if (c.kind === 'line') {
+      const i = clamp(Math.round((this.xAt(x) - c.x0) / c.dx), 0, c.n - 1), X = Math.round(this.px(c.x0 + i * c.dx)) + 0.5;
+      vline(X); ctx.setLineDash([]);
+      html = `<div class="h">${esc(fmtAt(c.x0 + i * c.dx, perPxX))} ${esc(c.xUnit || '')} <span class="muted">· point ${i}</span></div>`;
+      for (const s of c.series) {
+        const v = s.y[i], Y = this.py(v);
+        if (Y >= this.T && Y <= this.T + this.PH) {
+          ctx.beginPath(); ctx.arc(X, Y, 4, 0, 2 * Math.PI); ctx.fillStyle = col(s.color); ctx.fill();
+          ctx.lineWidth = 2; ctx.strokeStyle = col('--surface'); ctx.stroke(); ctx.lineWidth = 1;
+        }
+        html += row(s.name, fmt(v), c.series.length > 1 ? s.color : null);
+      }
+    } else if (c.kind === 'contour') {
+      vline(x); hline(y); ctx.setLineDash([]);
+      const X = this.xAt(x), Y = this.yAt(y), { values, rows, cols } = c.data;
+      const cc = Math.round((X - c.xAx.start) / (c.xAx.end - c.xAx.start) * (cols - 1));
+      const rr = Math.round((Y - c.yAx.start) / (c.yAx.end - c.yAx.start) * (rows - 1));
+      const val = cc >= 0 && cc < cols && rr >= 0 && rr < rows ? values[rr * cols + cc] : null;
+      html = row(c.xName, `${fmtAt(X, perPxX)} ${c.xAx.unit}`) + row(c.yName, `${fmtAt(Y, perPxY)} ${c.yAx.unit}`) +
+        row('intensity', fmt(val)) + `<div class="h muted" style="margin:3px 0 0">row ${rr}, column ${cc}</div>`;
+    } else {
+      const r = clamp(Math.round(this.yAt(y)), 1, c.rows), k = clamp(Math.round(this.xAt(x) / c.dt), 0, c.cols - 1);
+      hline(Math.round(this.py(r)) + 0.5); ctx.setLineDash([]);
+      const o = ((r - 1) * c.cols + k) * 2, re = c.values[o], im = c.values[o + 1];
+      html = `<div class="h">row ${r} · point ${k}</div>` + row('time', `${fmtAt(k * c.dt, c.dt)} s`) +
+        row('|FID|', fmt(Math.sqrt(re * re + im * im))) + row('real', fmt(re)) + row('imaginary', fmt(im)) +
+        `<div class="h muted" style="margin:3px 0 0">click to plot this row</div>`;
+    }
+    this.showTip(html, x, y);
+  }
+  showTip(html, x, y) {
+    const t = this.tip;
+    t.innerHTML = html; t.hidden = false;
+    const w = t.offsetWidth, hh = t.offsetHeight;
+    let left = x + 14, top = y + 14;
+    if (left + w > this.W - 4) left = x - 14 - w;
+    if (top + hh > this.H - 4) top = y - 14 - hh;
+    t.style.left = Math.max(4, left) + 'px'; t.style.top = Math.max(4, top) + 'px';
+  }
+}
+
+// ------------------------------------------------------------------ application state
+const S = {
+  model: null, itemIdx: 0, token: 0, tab: 'summary', files: [], fileId: null,
+  fid: { layout: 'row', row: 1, domain: 'time', re: true, im: true, mag: false, lb: 1 },
+  spec1: { re: true, im: false },
+  spec2: { comp: null, floor: null, neg: true }
+};
+const plot = new Plot($('#plotWrap'), $('#tip'));
+const stats2D = new WeakMap();
+
+function busy(msg) {
+  const b = $('#busy');
+  if (msg) { $('#busyMsg').textContent = msg; b.hidden = false; } else b.hidden = true;
+}
+function setPlotMessage(text) {
+  const old = $('#plotWrap .plot-msg');
+  if (old) old.remove();
+  if (text) { plot.clear(); $('#plotWrap').append(h('div', { class: 'plot-msg' }, text)); }
+}
+const HINTS = {
+  line: 'Drag to zoom · Shift-drag to pan · Wheel: vertical scale · Shift+wheel: horizontal zoom · Double-click: reset',
+  contour: 'Drag a box to zoom · Shift-drag to pan · Wheel: contour floor · Shift+wheel: zoom · Double-click: reset',
+  image: 'Click a row to plot it · Drag a box to zoom · Shift-drag to pan · Wheel: zoom · Double-click: reset'
+};
+function setHint(kind, infos = []) {
+  const el = $('#hint');
+  el.replaceChildren(h('span', {}, HINTS[kind] || ''), ...infos.filter(Boolean).map(i => h('span', { class: i.warn ? 'warn' : 'info' }, i.text)));
+}
+
+// ------------------------------------------------------------------ loading
+async function loadText(text, name, size) {
+  busy('Parsing XML…');
+  await nextFrame();
+  try {
+    const doc = new DOMParser().parseFromString(text, 'application/xml');
+    const err = doc.getElementsByTagName('parsererror')[0];
+    if (err) {
+      const detail = err.textContent.replace(/This page contains the following errors:|Below is a rendering of the page up to the first error\.?/g, '').trim().split('\n')[0];
+      throw new Error('This file is not well-formed XML: ' + detail);
+    }
+    if (doc.documentElement.localName !== 'nmrML') throw new Error(`the root element is <${doc.documentElement.localName}>, not <nmrML>`);
+    const m = buildModel(doc, name, size);
+    S.model = m; S.itemIdx = 0;
+    S.fid.row = 1; S.spec2.floor = null; S.spec2.comp = null;
+    $('#empty').hidden = true; $('#viewer').hidden = false;
+    renderHeader(); renderItems();
+    const prefer = m.items.findIndex(i => i.type === 'spec2d');
+    const prefer1 = m.items.findIndex(i => i.type === 'spec1d' && !i.spec.projection);
+    S.itemIdx = prefer >= 0 ? prefer : prefer1 >= 0 ? prefer1 : 0;
+    renderTab();
+    await selectItem(S.itemIdx);
+  } catch (e) {
+    busy(null);
+    S.model = null;
+    $('#empty').hidden = true; $('#viewer').hidden = false;
+    $('#doc').replaceChildren(h('span', { class: 'name' }, name), h('span', { class: 'badge' }, 'could not open'));
+    $('#itemList').replaceChildren(h('li', { class: 'empty' }, '—'));
+    $('#toolbar').replaceChildren(h('div', { class: 'tb-title' }, 'Could not open this file'));
+    setPlotMessage(String(e.message || e));
+    $('#hint').replaceChildren();
+    $('#panel').replaceChildren();
+  }
+}
+async function loadServed(id) {
+  const f = S.files.find(x => x.id === id);
+  S.fileId = id;
+  renderFileList();
+  try { history.replaceState(null, '', '#file=' + encodeURIComponent(id)); } catch (e) { /* ignore */ }
+  busy('Loading ' + (f ? f.rel : id) + '…');
+  $('#empty').hidden = true; $('#viewer').hidden = false;
+  try {
+    const r = await fetch('api/file?id=' + encodeURIComponent(id), { cache: 'no-store' });
+    if (!r.ok) throw new Error(`HTTP ${r.status}`);
+    const text = await r.text();
+    if (S.fileId !== id) return;
+    await loadText(text, f ? f.rel : id, f ? f.size : text.length);
+  } catch (e) {
+    busy(null);
+    setPlotMessage('Could not load the file: ' + (e.message || e));
+  }
+}
+async function loadLocal(file) {
+  S.fileId = null;
+  renderFileList();
+  busy('Reading ' + file.name + '…');
+  $('#empty').hidden = true; $('#viewer').hidden = false;
+  const text = await file.text();
+  await loadText(text, file.name, file.size);
+}
+
+// ------------------------------------------------------------------ header, sidebar
+function renderHeader() {
+  const m = S.model, a = m.acq;
+  const dims = a ? (a.multi ? '2D' : '1D') : (m.spectra.some(s => s.kind === '2d') ? '2D' : '1D');
+  const badges = [h('span', { class: 'badge' + (m.extension ? ' strong' : '') }, `nmrML ${m.version || '?'}${m.extension ? ' · 2D extension' : ''}`), h('span', { class: 'badge' }, dims)];
+  badges.push(h('span', { class: 'badge' }, a && a.fidEl ? 'raw FID' : 'no raw FID'));
+  if (m.spectra.length) badges.push(h('span', { class: 'badge' }, `${m.spectra.length} spectr${m.spectra.length === 1 ? 'um' : 'a'}`));
+  $('#doc').replaceChildren(h('span', { class: 'name', title: m.name }, m.name), ...badges);
+  document.title = `${m.name.split('/').pop()} · nmrML Viewer`;
+}
+function renderItems() {
+  const m = S.model, ul = $('#itemList');
+  if (!m.items.length) { ul.replaceChildren(h('li', { class: 'empty' }, 'This file holds no FID or spectrum arrays.')); return; }
+  ul.replaceChildren(...m.items.map((it, i) => {
+    const t = itemTitle(m, it);
+    return h('li', {}, h('button', { type: 'button', class: i === S.itemIdx ? 'on' : '', title: it.spec && it.spec.name ? it.spec.name : '', onclick: () => selectItem(i) },
+      h('span', { class: 't' }, t.t), h('span', { class: 's' }, t.s)));
+  }));
+}
+function renderFileList() {
+  const sec = $('#filesSec');
+  if (!S.files.length && sec.hidden) return;
+  sec.hidden = false;
+  const q = $('#fileFilter').value.trim().toLowerCase();
+  const shown = q ? S.files.filter(f => f.rel.toLowerCase().includes(q)) : S.files;
+  $('#fileCount').textContent = q ? `${shown.length}/${S.files.length}` : String(S.files.length);
+  const ul = $('#fileList');
+  if (!shown.length) { ul.replaceChildren(h('li', { class: 'empty' }, S.files.length ? 'No file matches.' : 'No nmrML files found.')); return; }
+  const frag = document.createDocumentFragment();
+  for (const f of shown.slice(0, 3000)) {
+    const cut = f.rel.lastIndexOf('/');
+    frag.append(h('li', {}, h('button', { type: 'button', class: f.id === S.fileId ? 'on' : '', title: f.rel, onclick: () => loadServed(f.id) },
+      h('span', { class: 't' }, cut >= 0 ? h('span', { class: 'dir' }, f.rel.slice(0, cut + 1)) : '', f.rel.slice(cut + 1)),
+      h('span', { class: 's' }, fmtBytes(f.size)))));
+  }
+  ul.replaceChildren(frag);
+  const on = ul.querySelector('button.on');
+  if (on) on.scrollIntoView({ block: 'nearest' });
+}
+function stepFile(d) {
+  if (!S.files.length) return;
+  const q = $('#fileFilter').value.trim().toLowerCase();
+  const shown = q ? S.files.filter(f => f.rel.toLowerCase().includes(q)) : S.files;
+  if (!shown.length) return;
+  const i = shown.findIndex(f => f.id === S.fileId);
+  loadServed(shown[clamp(i < 0 ? 0 : i + d, 0, shown.length - 1)].id);
+}
+async function refreshFiles() {
+  try {
+    const r = await fetch('api/files', { cache: 'no-store' });
+    if (!r.ok) return false;
+    const j = await r.json();
+    S.files = j.files || [];
+    renderFileList();
+    return true;
+  } catch (e) { return false; }
+}
+
+// ------------------------------------------------------------------ item views
+async function selectItem(i) {
+  const m = S.model;
+  if (!m) return;
+  S.itemIdx = i;
+  for (const [k, b] of Array.from($('#itemList').querySelectorAll('button')).entries()) b.classList.toggle('on', k === i);
+  renderToolbar();
+  await show();
+}
+function currentItem() { return S.model && S.model.items[S.itemIdx]; }
+async function show(keep) {
+  const it = currentItem(), token = ++S.token;
+  setPlotMessage(null);
+  if (!it) { busy(null); setPlotMessage('Nothing to plot: this file holds no FID or spectrum arrays.'); setHint(null, []); return; }
+  try {
+    if (it.type === 'fid') await showFid(token, keep);
+    else if (it.type === 'spec1d') await showSpec1D(it.spec, token, keep);
+    else await showSpec2D(it.spec, token, keep);
+  } catch (e) {
+    if (token !== S.token) return;
+    console.error(e);
+    setPlotMessage('Could not decode this array: ' + (e.message || e));
+    setHint(null, []);
+  } finally {
+    if (token === S.token) busy(null);
+  }
+  if (S.tab === 'summary') refreshArrayChecks();
+}
+async function decodeWithBusy(el, what) {
+  if (!decoded.has(el)) { busy(`Decoding ${what} (${fmtBytes(Math.round((num(at(el, 'encodedLength')) || el.textContent.length) * 0.75))} encoded)…`); await nextFrame(); }
+  return decodeArray(el);
+}
+
+async function fidData() {
+  const m = S.model, a = m.acq;
+  const dec = await decodeWithBusy(a.fidEl, 'the raw FID');
+  const pairs = Math.floor(dec.values.length / 2);
+  let rows = 1, cols = pairs;
+  if (dec.shape && dec.shape.length > 1) {
+    cols = dec.shape[dec.shape.length - 1];
+    rows = dec.shape.slice(0, -1).reduce((p, q) => p * q, 1);
+    if (rows * cols > pairs) rows = Math.max(1, Math.floor(pairs / cols));
+  }
+  const d = a.dims[0] || {};
+  const dt = d.sw ? 1 / d.sw : (d.dwell ? 2 * d.dwell : null);       // spacing of complex points (dwellTime is per stored value)
+  let maxAbs = 0;
+  if (!dec.fidMax) { const v = dec.values; for (let i = 0; i < v.length; i += 2) { const s = v[i] * v[i] + v[i + 1] * v[i + 1]; if (s > maxAbs) maxAbs = s; } dec.fidMax = Math.sqrt(maxAbs); }
+  return { dec, rows, cols, dt, maxAbs: dec.fidMax, notComplex: !dec.complex };
+}
+function fidRow(fd, r) {
+  const n = fd.cols, off = r * n * 2, v = fd.dec.values, re = new Float64Array(n), im = new Float64Array(n);
+  let nonzero = false;
+  for (let i = 0; i < n; i++) { re[i] = v[off + 2 * i]; im[i] = v[off + 2 * i + 1]; if (re[i] !== 0 || im[i] !== 0) nonzero = true; }
+  return { re, im, nonzero };
+}
+function groupParams(m, id) {
+  const out = {};
+  for (const g of m.groups) if (at(g, 'id') === id) for (const p of kids(g, 'userParam')) { const n = at(p, 'name'); if (!(n in out)) out[n] = at(p, 'value'); }
+  return out;
+}
+function vendorReference(m) {
+  if (m.vendorRef !== undefined) return m.vendorRef;
+  const vp = groupParams(m, 'varian_procpar'), bp = groupParams(m, 'bruker_acqus');
+  m.vendorRef = num(vp.reffrq) && num(vp.rfl) != null && num(vp.rfp) != null ? { kind: 'varian', reffrq: +vp.reffrq, rfl: +vp.rfl, rfp: +vp.rfp }
+    : num(bp.BF1) ? { kind: 'bruker', bf: +bp.BF1, o1: num(bp.O1) } : null;
+  return m.vendorRef;
+}
+function previewSpectrum(re, im, fd) {
+  const a = S.model.acq, d = a.dims[0] || {};
+  const gd = a.groupDelay > 0 ? Math.round(a.groupDelay) : 0;          // Bruker digital filter: drop the delay points
+  const n0 = Math.max(1, re.length - gd);
+  let N = 1; while (N < n0) N <<= 1;
+  N = Math.min(N * 2, 1 << 20);
+  const R = new Float64Array(N), I = new Float64Array(N), lb = +S.fid.lb || 0, dt = fd.dt || 0;
+  for (let i = 0; i < Math.min(n0, N); i++) { const w = lb && dt ? Math.exp(-Math.PI * lb * i * dt) : 1; R[i] = re[i + gd] * w; I[i] = im[i + gd] * w; }
+  R[0] *= 0.5; I[0] *= 0.5;
+  fft(R, I);
+  const mag = new Float64Array(N);
+  for (let k = 0; k < N; k++) { const j = (k + N / 2) % N; mag[k] = Math.sqrt(R[j] * R[j] + I[j] * I[j]); }   // fftshift: ascending frequency
+  const sw = d.sw, ref = vendorReference(S.model), nuc = d.nucleus ? d.nucleus + ' ' : '';
+  // Raw-only nmrML has no standard term for the 0 ppm frequency, so a ppm axis needs the vendor parameters.
+  if (sw && ref && ref.kind === 'varian') {                             // VnmrJ: x Hz from the right edge -> (x − rfl + rfp) / reffrq
+    return { y: mag, x0: (ref.rfp - ref.rfl) / ref.reffrq, dx: sw / N / ref.reffrq, xLabel: `${nuc}chemical shift (ppm, VnmrJ referencing rfl/rfp/reffrq)`, xUnit: 'ppm' };
+  }
+  const o1 = d.offset != null ? d.offset : ref && ref.o1;
+  if (sw && ref && ref.kind === 'bruker' && o1 != null) {               // Bruker: SFO1 = BF1 + O1; SR is in procs, absent from raw-only data
+    return { y: mag, x0: (o1 - sw / 2) / ref.bf, dx: sw / N / ref.bf, xLabel: `${nuc}chemical shift (ppm from BF1, approximate: SR not applied)`, xUnit: 'ppm' };
+  }
+  if (sw) return { y: mag, x0: -sw / 2, dx: sw / N, xLabel: 'frequency from the carrier (Hz; no chemical-shift reference in the file)', xUnit: 'Hz' };
+  return { y: mag, x0: -N / 2, dx: 1, xLabel: 'frequency (points)', xUnit: '' };
+}
+async function showFid(token, keep) {
+  const fd = await fidData();
+  if (token !== S.token) return;
+  const infos = [];
+  if (fd.notComplex) infos.push({ text: `byteFormat ${fd.dec.format} is not complex: values read as interleaved real/imaginary pairs`, warn: true });
+  if (fd.rows > 1 && S.fid.layout === 'overview') {
+    plot.set({
+      kind: 'image', values: fd.dec.values, rows: fd.rows, cols: fd.cols, dt: fd.dt || 1, maxAbs: fd.maxAbs, decades: 4,
+      xRev: false, yDown: true, xLabel: fd.dt ? 't2 (s)' : 'point', yLabel: 'row (FID number)',
+      onClick: (x, y) => { S.fid.row = clamp(Math.round(y), 1, fd.rows); S.fid.layout = 'row'; renderToolbar(); show(); }
+    }, keep);
+    infos.unshift({ text: `|FID| on a log scale (4 decades). Empty rows show as background.` });
+    setHint('image', infos);
+    return;
+  }
+  const r = clamp(S.fid.row, 1, fd.rows) - 1;
+  const { re, im, nonzero } = fidRow(fd, r);
+  if (!nonzero) infos.push({ text: `Row ${r + 1} holds only zeros: allocated but not acquired (stopped acquisition or non-uniform sampling).`, warn: true });
+  if (S.fid.domain === 'fft') {
+    const p = previewSpectrum(re, im, fd);
+    plot.set({ kind: 'line', x0: p.x0, dx: p.dx, n: p.y.length, series: [{ name: 'magnitude', color: '--s3', y: p.y }], xRev: true, xLabel: p.xLabel, xUnit: p.xUnit, yLabel: 'magnitude' }, keep);
+    infos.unshift({ text: `Preview only: magnitude FFT of this FID${S.model.acq.groupDelay > 0 ? ` after dropping ${Math.round(S.model.acq.groupDelay)} digital-filter points` : ''}, ${S.fid.lb ? S.fid.lb + ' Hz exponential line broadening' : 'no apodisation'}, zero-filled ×2, no phasing; the axis label says how it is referenced. It is not the processing stored in the file.` });
+  } else {
+    const series = [];
+    if (S.fid.re) series.push({ name: 'real', color: '--s1', y: re });
+    if (S.fid.im) series.push({ name: 'imaginary', color: '--s2', y: im });
+    if (S.fid.mag) { const mg = new Float64Array(re.length); for (let i = 0; i < re.length; i++) mg[i] = Math.sqrt(re[i] * re[i] + im[i] * im[i]); series.push({ name: 'magnitude', color: '--s3', y: mg }); }
+    if (!series.length) { setPlotMessage('Select real, imaginary or magnitude.'); setHint('line', infos); return; }
+    plot.set({ kind: 'line', x0: 0, dx: fd.dt || 1, n: fd.cols, series, xRev: false, xLabel: fd.dt ? 'time (s)' : 'point', xUnit: fd.dt ? 's' : '', yLabel: 'intensity' }, keep);
+    if (S.model.acq.groupDelay > 0) infos.unshift({ text: `The first ~${Math.round(S.model.acq.groupDelay)} points are the Bruker digital-filter delay (groupDelay).` });
+  }
+  setHint('line', infos);
+}
+function xyPairs(re, im) {                    // non-standard files store (x, y) pairs as "complex" values
+  const n = re.length;
+  if (n < 8) return null;
+  const linear = v => {
+    const d = (v[n - 1] - v[0]) / (n - 1);
+    if (!(Math.abs(d) > 0)) return false;
+    for (const i of [1, n >> 2, n >> 1, (3 * n) >> 2, n - 2]) if (Math.abs(v[i] - (v[0] + d * i)) > Math.abs(d) * 0.5) return false;
+    return true;
+  };
+  if (linear(re)) return { x: re, y: im };
+  if (linear(im)) return { x: im, y: re };
+  return null;
+}
+async function showSpec1D(sp, token, keep) {
+  const dec = await decodeWithBusy(sp.dataEl, 'the spectrum');
+  if (token !== S.token) return;
+  const v = dec.values, infos = [];
+  let re = v, im = null, x0 = 0, dx = 1, xLabel = 'data point', xUnit = '', xRev = false;
+  if (dec.complex) {
+    const n = v.length >> 1;
+    re = new Float64Array(n); im = new Float64Array(n);
+    for (let i = 0; i < n; i++) { re[i] = v[2 * i]; im[i] = v[2 * i + 1]; }
+  }
+  const n = re.length;
+  if (sp.axis && sp.axis.start != null && sp.axis.end != null && n > 1) {
+    x0 = sp.axis.start; dx = (sp.axis.end - sp.axis.start) / (n - 1); xUnit = sp.axis.unit; xRev = true;
+    xLabel = sp.axis.unit === 'ppm' ? 'chemical shift (ppm)' : sp.axis.unit === 'Hz' ? 'frequency (Hz)' : sp.axis.unit;
+    if (sp.n && sp.n !== n) infos.push({ text: `numberOfDataPoints says ${sp.n}, the array holds ${n}.`, warn: true });
+  } else if (im) {
+    const xy = xyPairs(re, im);
+    if (xy) {
+      x0 = xy.x[0]; dx = (xy.x[n - 1] - xy.x[0]) / (n - 1); re = xy.y; im = null; xRev = true; xUnit = ''; xLabel = 'x as stored (probably ppm)';
+      infos.push({ text: 'No xAxis: the "complex" values are read as interleaved (x, y) pairs, a non-standard encoding.', warn: true });
+    }
+  }
+  if (!sp.axis && !xRev) infos.push({ text: 'The spectrum has no xAxis, so it is drawn against the data point index.', warn: true });
+  const series = [];
+  if (S.spec1.re || !im) series.push({ name: im ? 'real' : 'intensity', color: '--s1', y: re });
+  if (im && S.spec1.im) series.push({ name: 'imaginary', color: '--s2', y: im });
+  if (!series.length) { setPlotMessage('Select real or imaginary.'); return; }
+  plot.set({ kind: 'line', x0, dx, n, series, xRev, xLabel, xUnit, yLabel: 'intensity' }, keep);
+  if (sp.projection) infos.unshift({ text: `${sp.projection.method || 'projection'} of ${specLabel(sp.projection.source, 'the 2D spectrum')} along ${sp.projection.axis || '?'}` });
+  setHint('line', infos);
+}
+function contourLevels(st) {
+  const base = S.spec2.floor * st.sigma, n = 20;
+  const top = Math.max(st.max, -st.min, base * 1.01);
+  const f = Math.max(1.15, Math.pow(top / base, 1 / n));
+  const pos = [], neg = [];
+  for (let L = base; L < st.max && pos.length < 40; L *= f) pos.push(L);
+  if (S.spec2.neg) for (let L = base; L < -st.min && neg.length < 40; L *= f) neg.push(L);
+  return { pos, neg, base, f };
+}
+async function showSpec2D(sp, token, keep) {
+  const comp = sp.comps.find(c => c.code === S.spec2.comp) || sp.comps[0];
+  S.spec2.comp = comp.code;
+  const dec = await decodeWithBusy(comp.el, `the ${comp.code} spectrum`);
+  if (token !== S.token) return;
+  const shape = dec.shape && dec.shape.length > 1 ? dec.shape : sp.shape;
+  if (!shape || shape.length < 2) throw new Error('the 2D spectrum has no arrayShape');
+  const rows = shape[0], cols = shape[shape.length - 1];
+  if (rows * cols > dec.values.length) throw new Error(`arrayShape ${shape.join(' × ')} needs ${rows * cols} values, the array holds ${dec.values.length}`);
+  const xd = sp.dims.find(d => d.arrayAxis === 1) || sp.dims[0] || {}, yd = sp.dims.find(d => d.arrayAxis === 0) || sp.dims[1] || {};
+  const axis = (d, n, fb) => d.start != null && d.end != null ? { start: d.start, end: d.end, unit: d.unit || '' }
+    : fb && fb.start != null ? { start: fb.start, end: fb.end, unit: fb.unit } : { start: 0, end: n - 1, unit: '' };
+  const xAx = { ...axis(xd, cols, sp.xAxis), n: cols }, yAx = { ...axis(yd, rows, null), n: rows };
+  let st = stats2D.get(dec);
+  if (!st) { busy('Estimating the noise level…'); await nextFrame(); st = arrayStats(dec.values.subarray(0, rows * cols)); stats2D.set(dec, st); }
+  if (token !== S.token) return;
+  if (S.spec2.floor == null) {
+    S.spec2.floor = 6;
+    const top = Math.max(st.max, -st.min);
+    if (6 * st.sigma > top / 4) S.spec2.floor = Math.max(0.01, top / 20 / st.sigma);
+  }
+  const name = (d, fb) => [d.label || fb, d.nucleus].filter(Boolean).join(' ');
+  const xName = name(xd, 'F2'), yName = name(yd, 'F1');
+  const cfg = {
+    kind: 'contour', data: { values: dec.values, rows, cols }, xAx, yAx, levels: contourLevels(st), xRev: true, yDown: true,
+    xName, yName, xLabel: `${xName} (${xAx.unit || 'points'})`, yLabel: `${yName} (${yAx.unit || 'points'})`,
+    onWheel: f => { S.spec2.floor = clamp(S.spec2.floor * f, 1e-3, 1e6); plot.cfg.levels = contourLevels(st); plot.requestDraw(); updateFloor(st); }
+  };
+  plot.set(cfg, keep);
+  updateFloor(st);
+}
+function updateFloor(st) {
+  const lv = plot.cfg && plot.cfg.levels;
+  const el = $('#floorVal');
+  if (el) el.textContent = `${fmt(S.spec2.floor, 3)} σ`;
+  if (!lv) return;
+  setHint('contour', [{ text: `Lowest contour ${fmt(lv.base, 3)} (${fmt(S.spec2.floor, 3)} × noise σ ${fmt(st.sigma, 3)}), ${lv.pos.length} positive${S.spec2.neg ? ` and ${lv.neg.length} negative` : ''} levels, ×${lv.f.toFixed(2)} apart` }]);
+}
+
+// ------------------------------------------------------------------ toolbar
+function seg(options, current, onPick) {
+  return h('div', { class: 'seg', role: 'group' }, options.map(([v, label]) =>
+    h('button', { type: 'button', class: v === current ? 'on' : '', 'aria-pressed': String(v === current), onclick: () => onPick(v) }, label)));
+}
+function chip(label, color, on, toggle) {
+  return h('button', { type: 'button', class: 'chip' + (on ? ' on' : ''), 'aria-pressed': String(on), onclick: toggle },
+    h('span', { class: 'sw', style: `background:var(${color});color:var(${color})` }), label);
+}
+function renderToolbar() {
+  const m = S.model, it = currentItem(), tb = $('#toolbar');
+  if (!it) { tb.replaceChildren(); return; }
+  const t = itemTitle(m, it);
+  const ctl = h('div', { class: 'tb-ctl' });
+  tb.replaceChildren(h('div', { class: 'tb-title', title: (it.spec && it.spec.name) || '' }, t.t, ' ', h('span', { class: 'muted' }, t.s)), ctl);
+  const rerender = keep => { renderToolbar(); show(keep); };
+  if (it.type === 'fid') {
+    const rows = fidRowsDeclared(m);
+    if (rows > 1) ctl.append(seg([['row', 'One FID'], ['overview', 'All rows']], S.fid.layout, v => { S.fid.layout = v; rerender(); }));
+    if (rows > 1 && S.fid.layout === 'row') {
+      S.fid.row = clamp(S.fid.row, 1, rows);
+      const inp = h('input', { type: 'number', class: 'num', min: '1', max: String(rows), value: String(S.fid.row), 'aria-label': 'Row' });
+      const rng = h('input', { type: 'range', min: '1', max: String(rows), value: String(S.fid.row), 'aria-label': 'Row slider' });
+      const go = v => { v = clamp(Math.round(+v) || 1, 1, rows); S.fid.row = v; inp.value = v; rng.value = v; show('x'); };
+      inp.addEventListener('change', () => go(inp.value));
+      rng.addEventListener('input', () => go(rng.value));
+      ctl.append(h('label', { class: 'field' }, 'Row', inp, `of ${rows}`), rng);
+    }
+    if (rows === 1 || S.fid.layout === 'row') {
+      ctl.append(seg([['time', 'Time domain'], ['fft', 'FFT preview']], S.fid.domain, v => { S.fid.domain = v; rerender(); }));
+      if (S.fid.domain === 'time') {
+        ctl.append(chip('Real', '--s1', S.fid.re, () => { S.fid.re = !S.fid.re; rerender('x'); }),
+          chip('Imaginary', '--s2', S.fid.im, () => { S.fid.im = !S.fid.im; rerender('x'); }),
+          chip('Magnitude', '--s3', S.fid.mag, () => { S.fid.mag = !S.fid.mag; rerender('x'); }));
+      } else {
+        const lb = h('input', { type: 'number', class: 'num', step: '0.5', min: '0', value: String(S.fid.lb), 'aria-label': 'Line broadening in Hz' });
+        lb.addEventListener('change', () => { S.fid.lb = Math.max(0, +lb.value || 0); show('xy'); });
+        ctl.append(h('label', { class: 'field', title: 'Exponential line broadening applied before the FFT' }, 'LB', lb, 'Hz'));
+      }
+    }
+  } else if (it.type === 'spec1d') {
+    const cplx = /complex/i.test(at(it.spec.dataEl, 'byteFormat') || '') && !!it.spec.axis;
+    if (cplx) ctl.append(chip('Real', '--s1', S.spec1.re, () => { S.spec1.re = !S.spec1.re; rerender('x'); }),
+      chip('Imaginary', '--s2', S.spec1.im, () => { S.spec1.im = !S.spec1.im; rerender('x'); }));
+  } else {
+    const sp = it.spec;
+    if (sp.comps.length > 1) ctl.append(seg(sp.comps.map(c => [c.code, c.code]), S.spec2.comp || sp.comps[0].code, v => { S.spec2.comp = v; rerender('xy'); }));
+    const stepFloor = f => () => { if (!plot.cfg || plot.cfg.kind !== 'contour') return; plot.cfg.onWheel(f); };
+    ctl.append(h('span', { class: 'field' }, 'Contour floor',
+      h('button', { type: 'button', class: 'btn', title: 'Lower the floor (more contours)', onclick: stepFloor(1 / 1.4) }, '−'),
+      h('span', { class: 'floor', id: 'floorVal' }, S.spec2.floor ? `${fmt(S.spec2.floor, 3)} σ` : '…'),
+      h('button', { type: 'button', class: 'btn', title: 'Raise the floor (fewer contours)', onclick: stepFloor(1.4) }, '+')));
+    ctl.append(h('span', { class: 'chip on', style: 'cursor:default' }, h('span', { class: 'sw', style: 'background:var(--s1)' }), 'Positive'),
+      chip('Negative', '--neg', S.spec2.neg, () => { S.spec2.neg = !S.spec2.neg; rerender('xy'); }));
+  }
+  ctl.append(h('button', { type: 'button', class: 'btn', title: 'Show everything (or double-click the plot)', onclick: () => plot.reset() }, 'Reset view'));
+}
+
+// ------------------------------------------------------------------ panels
+function kv(rows) {
+  const dl = h('dl', { class: 'kv' });
+  for (const [k, v] of rows) if (v != null && v !== '') dl.append(h('dt', {}, k), h('dd', {}, v));
+  return dl;
+}
+function table(head, rows, wrapCols = []) {
+  return h('div', { class: 'tbl-wrap' }, h('table', {},
+    h('thead', {}, h('tr', {}, head.map(x => h('th', {}, x)))),
+    h('tbody', {}, rows.map(r => h('tr', {}, r.map((c, i) => h('td', { class: wrapCols.includes(i) ? 'wrap' : null }, c == null || c === '' ? '—' : c)))))));
+}
+const card = (title, ...content) => h('section', { class: 'card' }, h('h3', {}, title), ...content);
+function renderTab() {
+  for (const b of document.querySelectorAll('.tabs button')) b.setAttribute('aria-selected', String(b.dataset.tab === S.tab));
+  const p = $('#panel');
+  const m = S.model;
+  if (!m) { p.replaceChildren(); return; }
+  if (S.tab === 'summary') p.replaceChildren(renderSummary(m));
+  else if (S.tab === 'params') p.replaceChildren(renderParams(m));
+  else p.replaceChildren(renderXml(m));
+  if (S.tab === 'summary') refreshArrayChecks();
+}
+function renderSummary(m) {
+  const wrap = h('div', { class: 'cards' });
+  const a = m.acq;
+  wrap.append(card('Document', kv([
+    ['File', m.name], ['Size', fmtBytes(m.size)],
+    ['nmrML version', `${m.version || '?'}${m.extension ? ' (nmrML 2D extension)' : ' (nmrML 1.0.rc1 schema)'}`],
+    ['Generated by', m.comment || null],
+    ['Raw FID', a && a.fidEl ? `included (${at(a.fidEl, 'byteFormat')}${at(a.fidEl, 'arrayShape') ? ', shape ' + at(a.fidEl, 'arrayShape') : ''})` : 'not included'],
+    ['Spectra', m.spectra.length ? m.spectra.map(s => s.kind === '2d' ? '2D' : s.projection ? 'projection' : '1D').join(', ') : 'none']
+  ]), m.notes.length ? h('div', {}, h('h4', {}, 'File content'), h('ul', { class: 'plain' }, m.notes.map(n =>
+    h('li', {}, n.value != null ? [h('span', { class: 'muted' }, n.name + ': '), n.value] : n.name)))) : null));
+
+  if (a) {
+    const dimRows = a.dims.map(d => [
+      d.label, d.role, d.nucleus, d.td != null ? String(d.td) : null, d.sw != null ? `${fmt(d.sw)} Hz` : null,
+      d.sw != null && d.sfo ? `${fmt(d.sw / d.sfo, 4)} ppm` : null, d.sfo != null ? `${fmt(d.sfo, 10)} MHz` : null,
+      d.offset != null ? `${fmt(d.offset)} Hz` : null, d.dwell != null ? `${fmt(d.dwell, 4)} s` : null,
+      [d.sampling, d.encoding].filter(Boolean).join('; ') || null
+    ]);
+    const c = card('Acquisition', kv([
+      ['Data', a.multi ? 'acquisitionMultiD' : 'acquisition1D'], ['Pulse sequence', a.sequence], ['Pulse program', a.pulseProgram],
+      ['Scans', a.scans], ['Dummy scans', a.dummy], ['Temperature', a.temperature], ['Relaxation delay', a.relaxationDelay],
+      ['Spinning rate', a.spinning], ['Solvent suppression', a.solventSuppression],
+      ['Digital filter delay', a.groupDelay != null ? `${fmt(a.groupDelay)} points (groupDelay)` : null], ['Encoding scheme', a.encodingScheme]
+    ]), dimRows.length ? h('div', {}, h('h4', {}, 'Dimensions'), table(['Dim', 'Role', 'Nucleus', 'TD', 'Sweep width', 'SW', 'Frequency', 'Offset', 'dwellTime', 'Sampling; encoding'], dimRows, [9])) : null);
+    c.classList.add('wide');
+    wrap.append(c);
+  }
+
+  for (const sp of m.spectra) {
+    const t = itemTitle(m, { type: sp.kind === '2d' ? 'spec2d' : 'spec1d', spec: sp });
+    const rows = [['Name', sp.name], ['Id', sp.id], ['Points', sp.kind === '2d' ? (sp.shape.join(' × ') || null) : (sp.n != null ? String(sp.n) : null)]];
+    if (sp.kind === '1d') {
+      rows.push(['x axis', sp.axis && sp.axis.start != null ? `${fmt(sp.axis.start)} → ${fmt(sp.axis.end)} ${sp.axis.unit}` : 'none']);
+      if (sp.projection) rows.push(['Projection', `${sp.projection.method || '?'} along ${sp.projection.axis || '?'} of ${sp.projection.source || '?'}`]);
+    } else {
+      for (const d of sp.dims) rows.push([`${d.label || '?'} (${d.role || '?'})`, `${d.nucleus || '?'} · ${fmt(d.start)} → ${fmt(d.end)} ${d.unit} · ${d.n} points · array axis ${d.arrayAxis}${d.sf ? ' · ' + fmt(d.sf, 10) + ' MHz' : ''}`]);
+      rows.push(['Components', sp.comps.map(c => c.code).join(', ')], ['Intensity values', sp.valueType]);
+    }
+    rows.push(['Processing software', sp.software.join(', ') || null]);
+    wrap.append(card(t.t, kv(rows), sp.processing.length ? h('div', {}, h('h4', {}, 'Processing parameters'),
+      h('ul', { class: 'plain' }, sp.processing.map(([where, text]) => h('li', {}, where ? h('span', { class: 'muted' }, where + ': ') : '', text)))) : null));
+  }
+  if (!m.spectra.length) wrap.append(card('Spectra', h('p', { class: 'muted', style: 'margin:0' }, 'No processed spectrum in this file. Use “FFT preview” on the raw FID for a quick look.')));
+
+  if (m.software.length || m.instrument.length) wrap.append(card('Software and instrument',
+    m.software.length ? table(['Id', 'Software', 'Version'], m.software.map(s => [s.id, s.name, s.version])) : null,
+    m.instrument.length ? h('div', {}, h('h4', {}, 'Instrument'), h('ul', { class: 'plain' }, m.instrument.map(x => h('li', {}, x)))) : null));
+
+  if (m.sourceFiles.length) {
+    const tbl = table(['File', 'Role', 'Terms', 'SHA-1'], m.sourceFiles.map(f => [f.location || f.name, f.role, f.terms.join('; '), f.sha1 ? h('span', { class: 'mono', title: f.sha1 }, f.sha1.slice(0, 12) + '…') : null]), [2]);
+    wrap.append(card(`Source files (${m.sourceFiles.length})`, m.sourceFiles.length > 12 ? h('details', {}, h('summary', {}, 'Show the list'), tbl) : tbl));
+  }
+
+  const verify = h('button', { type: 'button', class: 'btn', onclick: async () => {
+    verify.disabled = true;
+    for (const el of m.arrays) {
+      verify.textContent = `Checking ${arrayLabel(el)}…`;
+      try { await decodeArray(el); } catch (e) { /* shown in the table */ }
+      refreshArrayChecks();
+      await nextFrame();
+    }
+    verify.textContent = 'All arrays checked';
+  } }, 'Decode and check all arrays');
+  const arrRows = m.arrays.map((el, i) => [arrayLabel(el), at(el, 'byteFormat'), at(el, 'arrayShape'), fmtBytes(num(at(el, 'encodedLength')) || el.textContent.length),
+    h('span', { 'data-arr': String(i) }, 'not decoded yet')]);
+  const ac = card(`Binary arrays (${m.arrays.length})`, table(['Array', 'byteFormat', 'arrayShape', 'Encoded', 'Checks'], arrRows, [0]),
+    h('p', { style: 'margin:10px 0 0' }, verify, ' ', h('span', { class: 'muted' }, 'Checks the encoded length and, where the file declares one, the SHA-256 of the decompressed bytes.')));
+  ac.classList.add('wide');
+  wrap.append(ac);
+  return wrap;
+}
+function refreshArrayChecks() {
+  const m = S.model;
+  if (!m) return;
+  for (const span of document.querySelectorAll('#panel [data-arr]')) {
+    const el = m.arrays[+span.dataset.arr];
+    if (!el || !decoded.has(el)) continue;
+    decoded.get(el).then(d => {
+      const parts = [];
+      const c = d.checks;
+      if (c.encodedLength) parts.push(c.encodedLength.ok ? h('span', { class: 'ok' }, '✓ encodedLength') : h('span', { class: 'bad' }, `✗ encodedLength ${c.encodedLength.declared} ≠ ${c.encodedLength.found}`));
+      if (c.sha256) parts.push(c.sha256.ok == null ? h('span', { class: 'muted' }, 'SHA-256 not checkable here') : c.sha256.ok ? h('span', { class: 'ok' }, '✓ SHA-256') : h('span', { class: 'bad' }, '✗ SHA-256 differs'));
+      const vals = d.complex ? d.values.length / 2 : d.values.length;
+      parts.push(h('span', { class: 'muted' }, `${vals.toLocaleString()} ${d.complex ? 'complex ' : ''}values, ${fmtBytes(d.bytes)}`));
+      span.replaceChildren(...parts.flatMap((p, i) => i ? [' · ', p] : [p]));
+    }, e => { span.replaceChildren(h('span', { class: 'bad' }, '✗ ' + (e.message || e))); });
+  }
+}
+function renderParams(m) {
+  const box = h('div');
+  if (!m.groups.length) { box.append(h('p', { class: 'muted' }, 'This file has no referenceable parameter groups (vendor parameters).')); return box; }
+  const input = h('input', { type: 'search', placeholder: 'Filter by name or value', 'aria-label': 'Filter parameters' });
+  const count = h('span', { class: 'muted' });
+  box.append(h('div', { class: 'params-bar' }, input, count));
+  const allRows = [];
+  for (const g of m.groups) {
+    const ps = kids(g).filter(c => /Param/.test(c.localName));
+    const rows = ps.map(p => {
+      const tr = h('tr', {}, h('td', { class: 'mono' }, at(p, 'name') || ''), h('td', { class: 'wrap' }, at(p, 'value') ?? ''),
+        h('td', { class: 'muted' }, [unitOf(p), at(p, 'valueType'), p.localName === 'cvParam' ? at(p, 'accession') : null].filter(Boolean).join(' · ')));
+      tr.dataset.k = ((at(p, 'name') || '') + ' ' + (at(p, 'value') || '')).toLowerCase();
+      allRows.push(tr);
+      return tr;
+    });
+    const sec = h('details', { open: m.groups.length <= 3 }, h('summary', {}, h('b', {}, at(g, 'id') || 'group'), h('span', { class: 'muted' }, ` · ${ps.length} parameters`)),
+      h('div', { class: 'tbl-wrap' }, h('table', {}, h('thead', {}, h('tr', {}, h('th', {}, 'Name'), h('th', {}, 'Value'), h('th', {}, 'Unit / type'))), h('tbody', {}, rows))));
+    sec.style.marginBottom = '10px';
+    box.append(sec);
+  }
+  const update = () => {
+    const q = input.value.trim().toLowerCase();
+    let n = 0;
+    for (const tr of allRows) { const hit = !q || tr.dataset.k.includes(q); tr.hidden = !hit; if (hit) n++; }
+    if (q) for (const d of box.querySelectorAll('details')) d.open = true;
+    count.textContent = q ? `${n} of ${allRows.length} parameters` : `${allRows.length} parameters`;
+  };
+  input.addEventListener('input', update);
+  update();
+  return box;
+}
+function renderXml(m) {
+  const box = h('div', { class: 'xml' });
+  const tagHtml = (el, close) => {
+    const attrs = Array.from(el.attributes).map(a => {
+      let v = a.value;
+      if (v.length > 140) v = v.slice(0, 140) + '…';
+      return ` <span class="an">${esc(a.name)}</span>=<span class="av">"${esc(v)}"</span>`;
+    }).join('');
+    return `<span class="tag">&lt;${esc(el.tagName)}</span>${attrs}<span class="tag">${close ? ' /&gt;' : '&gt;'}</span>`;
+  };
+  const textSummary = t => {
+    const s = t.trim();
+    if (s.length <= 160) return esc(s);
+    if (/^[A-Za-z0-9+/=\s]+$/.test(s)) return `[base64 data, ${s.replace(/\s+/g, '').length.toLocaleString()} characters]`;
+    return esc(s.slice(0, 160)) + '…';
+  };
+  const node = (el, open) => {
+    const elementKids = Array.from(el.children);
+    const text = Array.from(el.childNodes).filter(n => n.nodeType === 3 && n.data.trim()).map(n => n.data).join(' ');
+    if (!elementKids.length) {
+      return h('div', { class: 'leaf', html: text ? `${tagHtml(el, false)}<span class="txt">${textSummary(text)}</span><span class="tag">&lt;/${esc(el.tagName)}&gt;</span>` : tagHtml(el, true) });
+    }
+    const d = h('details', { open: !!open }, h('summary', { html: tagHtml(el, false) + ` <span class="muted">${elementKids.length} child element${elementKids.length === 1 ? '' : 's'}</span>` }));
+    let filled = false;
+    const fill = () => {
+      if (filled) return;
+      filled = true;
+      let shown = 0;
+      const nodes = Array.from(el.childNodes);
+      const addSome = (start) => {
+        let i = start;
+        for (; i < nodes.length && shown < 400; i++) {
+          const n = nodes[i];
+          if (n.nodeType === 1) { d.append(node(n, false)); shown++; }
+          else if (n.nodeType === 3 && n.data.trim()) d.append(h('div', { class: 'txt', html: textSummary(n.data) }));
+          else if (n.nodeType === 8) d.append(h('div', { class: 'com' }, `<!-- ${n.data.trim()} -->`));
+        }
+        if (i < nodes.length) {
+          const more = h('button', { type: 'button', class: 'btn', style: 'margin:4px 0 4px 28px', onclick: () => { more.remove(); shown = 0; addSome(i); } }, `Show more (${nodes.length - i} nodes left)`);
+          d.append(more);
+        }
+      };
+      addSome(0);
+    };
+    if (open) fill();
+    d.addEventListener('toggle', () => { if (d.open) fill(); });
+    return d;
+  };
+  for (const n of m.doc.childNodes) if (n.nodeType === 8) box.append(h('div', { class: 'com', style: 'margin-left:0' }, `<!-- ${n.data.trim()} -->`));
+  box.append(node(m.root, true));
+  return box;
+}
+
+// ------------------------------------------------------------------ wiring
+const THEMES = ['auto', 'light', 'dark'];
+function applyTheme(t) {
+  if (t === 'auto') delete document.documentElement.dataset.theme; else document.documentElement.dataset.theme = t;
+  $('#themeBtn').textContent = 'Theme: ' + t;
+  try { localStorage.setItem('nmrml-viewer-theme', t); } catch (e) { /* storage unavailable */ }
+  plot.requestDraw();
+}
+let theme = 'auto';
+try { theme = localStorage.getItem('nmrml-viewer-theme') || 'auto'; } catch (e) { /* storage unavailable */ }
+if (!THEMES.includes(theme)) theme = 'auto';
+applyTheme(theme);
+$('#themeBtn').addEventListener('click', () => { theme = THEMES[(THEMES.indexOf(theme) + 1) % THEMES.length]; applyTheme(theme); });
+if (window.matchMedia) window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => plot.requestDraw());
+
+$('#fileInput').addEventListener('change', e => { const f = e.target.files[0]; if (f) loadLocal(f); e.target.value = ''; });
+$('#openLabel').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); $('#fileInput').click(); } });
+for (const b of document.querySelectorAll('.tabs button')) b.addEventListener('click', () => { S.tab = b.dataset.tab; renderTab(); });
+$('#fileFilter').addEventListener('input', renderFileList);
+$('#refreshFiles').addEventListener('click', refreshFiles);
+$('#prevFile').addEventListener('click', () => stepFile(-1));
+$('#nextFile').addEventListener('click', () => stepFile(1));
+
+let dragDepth = 0;
+window.addEventListener('dragenter', e => { if (e.dataTransfer && Array.from(e.dataTransfer.types).includes('Files')) { dragDepth++; $('#dropzone').hidden = false; } });
+window.addEventListener('dragleave', () => { dragDepth = Math.max(0, dragDepth - 1); if (!dragDepth) $('#dropzone').hidden = true; });
+window.addEventListener('dragover', e => e.preventDefault());
+window.addEventListener('drop', e => {
+  e.preventDefault(); dragDepth = 0; $('#dropzone').hidden = true;
+  const f = e.dataTransfer && e.dataTransfer.files[0];
+  if (f) loadLocal(f);
+});
+window.addEventListener('keydown', e => {
+  const tag = (e.target && e.target.tagName) || '';
+  if (/^(INPUT|TEXTAREA|SELECT)$/.test(tag) || e.metaKey || e.ctrlKey || e.altKey) return;
+  if (e.key === 'j') stepFile(1);
+  else if (e.key === 'k') stepFile(-1);
+  else if ((e.key === 'ArrowRight' || e.key === 'ArrowLeft') && currentItem() && currentItem().type === 'fid' && S.fid.layout === 'row') {
+    const rows = fidRowsDeclared(S.model);
+    if (rows > 1) { e.preventDefault(); S.fid.row = clamp(S.fid.row + (e.key === 'ArrowRight' ? 1 : -1), 1, rows); renderToolbar(); show('x'); }
+  }
+});
+
+(async () => {
+  if (!/^https?:$/.test(location.protocol)) return;
+  if (!(await refreshFiles())) return;
+  const m = /(?:^#|&)file=([^&]+)/.exec(location.hash);
+  const want = m ? decodeURIComponent(m[1]) : (S.files.length === 1 ? S.files[0].id : null);
+  if (want && S.files.some(f => f.id === want)) loadServed(want);
+})();
+})();
+</script>
+</body>
+</html>
