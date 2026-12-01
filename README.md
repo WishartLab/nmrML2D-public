@@ -25,15 +25,16 @@ Without conda: `pip install -e '.[test]'` (Python 3.9 or newer; the core needs o
 
 ## Quick start: convert a dataset
 
-The folder names below (`24001220`, `24001225`) are those of the Bruker reference datasets described in the specification (section 15); the datasets themselves are not distributed with this repository, so point the commands at your own data.
+Replace the paths with your own data. A Bruker experiment is the numbered folder that holds `acqus` (here `sample/1`, a 1D experiment, and `sample/3`, a 2D one); the output is named after the folder unless `-o` gives a name.
 
 ```bash
-nmrml2d convert path/to/CSF_2D/24001220                       # 1D -> ./24001220.nmrML
-nmrml2d convert path/to/CSF_2D/24001225                       # 2D -> ./24001225.2D.nmrML
-nmrml2d convert path/to/CSF_2D/24001225 -o out/ --json out/   # -> out/24001225.2D.nmrML and keep out/24001225.json
+nmrml2d convert path/to/sample/1                              # 1D -> ./1.nmrML
+nmrml2d convert path/to/sample/3                              # 2D -> ./3.2D.nmrML
+nmrml2d convert path/to/sample/3 -o hsqc.nmrML                # 2D -> ./hsqc.2D.nmrML
+nmrml2d convert path/to/sample/3 -o out/ --json out/          # -> out/3.2D.nmrML and keep out/3.json
 nmrml2d convert path/to/gHSQCAD.fid                           # Agilent/Varian VnmrJ folder (procpar + fid)
 nmrml2d convert path/to/spectrum.jdx                          # JCAMP-DX file: a spectrum-only document
-nmrml2d batch path/to/deposits -o out/                        # every dataset found below a folder
+nmrml2d batch path/to/data -o out/                            # every dataset found below a folder
 ```
 
 `convert` takes one dataset and detects its format: a Bruker experiment folder (holding `acqus`), an Agilent/Varian `.fid` folder (holding `procpar`), or a JCAMP-DX file (or a folder holding one). It writes a validated nmrML file whose extension follows the data:
@@ -64,20 +65,32 @@ What is left behind:
 | `-o PATH` | Output name, or a folder (existing, or ending in `/`). The extension is chosen from the data: `-o hsqc.nmrML` for a 2D dataset gives `hsqc.2D.nmrML`. |
 | `--json PATH` | Keep the intermediate JSON (file or folder) |
 | `--log PATH` | Always write the log |
-| `--dictionary CSV` | Sample and experiment labels from a CSV laid out like `nmr_types.csv` (samples as columns, experiment types as rows, folder names in the cells), checked against the pulse program |
+| `--dictionary CSV` | Optional: name the sample and experiment type of each folder from a CSV you write (see [Sample labels](#optional-sample-labels)) |
 | `--strict` | Fail when an integrity check of the **source data** fails (e.g. a raw file that no longer matches its acquisition checksum); without it these are warnings. The generated document is still validated either way. |
 | `--components real` | 2D: write only the real/real spectrum instead of all hypercomplex quadrants |
 | `--no-validate`, `--no-vendor-params`, `-q` | Skip validation; leave vendor parameters out; no progress messages |
 
 Exit status: 0 on success, 1 on failure.
 
-Many datasets at once: `nmrml2d batch path/to/CSF_2D -o out --dictionary path/to/CSF_2D/nmr_types.csv` converts every experiment folder under `CSF_2D` with the same rules (`--keep-json` keeps every JSON, `--rdf` adds JSON-LD metadata) and writes `out/summary.json`.
+Many datasets at once: `nmrml2d batch path/to/data -o out` converts every dataset found under `path/to/data` with the same rules (`--keep-json` keeps every JSON, `--rdf` adds JSON-LD metadata) and writes `out/summary.json`.
+
+### Optional: sample labels
+
+Vendor files record how a spectrum was acquired but usually not what the sample was; a Bruker experiment folder is just a number. To record the sample, write a CSV with one column per sample and one row per experiment type, with the folder names in the cells:
+
+```
+,Serum,Glucose standard
+1D,1,11
+HSQC,3,13
+```
+
+Pass it with `--dictionary samples.csv` to `convert`, `batch` or `parse`. Each listed folder then gets a `sample label` parameter in the nmrML file and a description in the JSON-LD, and its experiment label (`1D`, `JRES`, `TOCSY`, `HSQC`, `HMBC`, `COSY`, ...) is checked against the pulse program: a mismatch is reported as an integrity warning, or a failure with `--strict`. The experiment type written to the file always comes from the pulse program, and folders that are not listed are converted without labels.
 
 ## Viewing the results
 
 ```bash
 nmrml2d view out/                                             # every .nmrML under out/, in the browser
-nmrml2d view 24001225.2D.nmrML                                # one file
+nmrml2d view out/3.2D.nmrML                                   # one file
 ```
 
 `nmrml2d view` serves a single self-contained page (`src/nmrml2d/viewer/nmrml-viewer.html`: no external scripts, styles or fonts; the server uses only the Python standard library) on 127.0.0.1 and opens it in the default browser. The page decodes the arrays itself (base64, zlib, little-endian numbers) and shows:
@@ -91,11 +104,11 @@ Drag to zoom, Shift-drag to pan, wheel for the vertical scale (contour floor in 
 ## Individual steps
 
 ```bash
-nmrml2d parse   path/to/24001225 -o 24001225.json            # lossless JSON intermediate
-nmrml2d restore 24001225.json -o restored/                    # rebuild the folder, byte for byte
-nmrml2d nmrml   24001225.json                                 # nmrML from the intermediate -> 24001225.2D.nmrML
-nmrml2d validate 24001225.2D.nmrML --deep                     # schema + CV terms + 2D semantic rules + array checksums
-nmrml2d rdf     24001225.json -o 24001225.jsonld --validate   # FAIR metadata, checked with SHACL
+nmrml2d parse   path/to/sample/3 -o 3.json                    # lossless JSON intermediate
+nmrml2d restore 3.json -o restored/                           # rebuild the folder, byte for byte
+nmrml2d nmrml   3.json                                        # nmrML from the intermediate -> 3.2D.nmrML
+nmrml2d validate 3.2D.nmrML --deep                            # schema + CV terms + 2D semantic rules + array checksums
+nmrml2d rdf     3.json -o 3.jsonld --validate                 # FAIR metadata, checked with SHACL
 ```
 
 `parse --binary external` writes binary files next to the JSON instead of inside it. `python -m nmrml2d` works like `nmrml2d`.
@@ -104,15 +117,15 @@ From Python:
 
 ```python
 from nmrml2d.convert import convert_dataset
-r = convert_dataset('CSF_2D/24001225', output='out/', dictionary='CSF_2D/nmr_types.csv')
+r = convert_dataset('path/to/sample/3', output='out/')
 print(r.ok, r.output, r.json, r.log, r.failed_stage, r.integrity_failures)
 
-# or step by step
-from nmrml2d.bruker import parse_dataset, load_dictionary
+# or step by step (any supported format)
+from nmrml2d.formats import parse_dataset
 from nmrml2d.nmrml import write_nmrml
 from nmrml2d.nmrml.validate import validate_nmrml
 
-doc = parse_dataset('CSF_2D/24001225', context=load_dictionary('CSF_2D/nmr_types.csv')['24001225'])
+doc = parse_dataset('path/to/sample/3')
 xml = write_nmrml(doc)
 report = validate_nmrml(xml, deep=True)
 print(report.schema, report.ok, report.errors)
@@ -134,9 +147,9 @@ Integrity is checked, not assumed:
 - file sizes against parameters;
 - every TopSpin audit-trail data MD5 against the binary files;
 - each audit file's own MD5;
-- the dictionary's experiment label against the pulse program.
+- the experiment label from `--dictionary`, when one is given, against the pulse program.
 
-On the CSF_2D reference data this found one damaged raw file. In HC_rep, 997 of 1536 FIDs in `ser` are zero and the file no longer matches its acquisition checksum, while its processed spectrum is intact. On NP-MRD deposits it reports stopped and truncated acquisitions, non-uniformly sampled data without their schedule, altered audit trails and exporter defects (see the survey).
+On the Bruker reference datasets (specification, section 15) this found one damaged raw file. In HC_rep, 997 of 1536 FIDs in `ser` are zero and the file no longer matches its acquisition checksum, while its processed spectrum is intact. On NP-MRD deposits it reports stopped and truncated acquisitions, non-uniformly sampled data without their schedule, altered audit trails and exporter defects (see the survey).
 
 ## The 2D extension in brief
 

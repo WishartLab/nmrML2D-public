@@ -165,7 +165,7 @@ def convert_dataset(input_dir, output=None, json_path=None, log_path=None, dicti
     output:      file name (its extension is replaced by the right one) or folder; default ./<folder>.
     json_path:   keep the intermediate here (a folder gets <name>.json); None = temporary.
     log_path:    always write the log here; None = <name>.log, on failure only.
-    dictionary:  dataset dictionary CSV (nmr_types.csv layout), or pass context directly.
+    dictionary:  dataset dictionary CSV (see bruker.load_dictionary), or pass context directly.
     strict:      treat failed integrity checks (e.g. audit-trail checksum mismatch) as a failure.
     echo:        also print progress to stderr.
     """
