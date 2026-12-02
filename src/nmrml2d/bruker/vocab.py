@@ -178,7 +178,7 @@ EXPERIMENT_RULES = [
     ('ZG', r'^(zg|s1pul|udeft|wet|1h zg|13c zg)', 1, 'single pulse'),
 ]
 
-# Short labels used in dictionaries such as nmr_types.csv -> experiment keys
+# Short labels used in dataset dictionaries (the --dictionary CSV) -> experiment keys
 LABEL_ALIASES = {
     '1D': {'NOESY_1D', 'CPMG', 'ZG'}, 'JRES': {'JRES'}, 'TOCSY': {'TOCSY'}, 'HSQC': {'HSQC', 'HSQC_EDITED'},
     'COSY': {'COSY', 'DQF_COSY'}, 'HMBC': {'HMBC'}, 'NOESY': {'NOESY'}, 'HMQC': {'HMQC'}, 'ROESY': {'ROESY'},

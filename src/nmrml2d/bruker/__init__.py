@@ -1,7 +1,9 @@
 """Lossless Bruker TopSpin dataset parser (folder -> JSON intermediate -> folder).
 
     from nmrml2d.bruker import parse_dataset, restore_dataset, load_dictionary
-    doc = parse_dataset('CSF_2D/24001225', context=load_dictionary('CSF_2D/nmr_types.csv')['24001225'])
+    doc = parse_dataset('path/to/sample/3')
+    # optional sample/experiment labels from a CSV (see load_dictionary)
+    doc = parse_dataset('path/to/sample/3', context=load_dictionary('samples.csv').get('3'))
 """
 import csv
 import json
@@ -17,7 +19,7 @@ __all__ = ['parse_dataset', 'restore_dataset', 'verify_folder', 'file_bytes', 'g
 
 
 def load_dictionary(path):
-    """Read a dataset dictionary like CSF_2D/nmr_types.csv.
+    """Read a dataset dictionary: a CSV naming the sample and experiment type of each folder.
 
     Layout: first row = sample names (first cell empty); first column = experiment labels;
     cells = experiment folder names. Returns {folder: {'sample_label', 'experiment_label',

@@ -95,7 +95,7 @@ def classify_experiment(seqfil, pslabel, ndim):
     return key, label, features, rule
 
 
-# Labels from the experiment dictionaries (nmr_types.csv) -> experiment keys
+# Labels from dataset dictionaries (the --dictionary CSV) -> experiment keys
 LABEL_ALIASES = {
     '1D': {'NOESY_1D', 'CPMG', 'ZG', 'DEPT', 'APT'}, 'JRES': {'JRES'}, 'TOCSY': {'TOCSY'},
     'HSQC': {'HSQC', 'HSQC_EDITED'}, 'COSY': {'COSY', 'DQF_COSY'}, 'HMBC': {'HMBC'}, 'NOESY': {'NOESY'},

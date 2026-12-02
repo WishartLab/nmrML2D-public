@@ -138,7 +138,7 @@ def parse_dataset(path, binary_mode='inline', compress=True, external_writer=Non
     binary_mode: 'inline' (base64 in the JSON, lossless), 'external' (external_writer(rel, bytes)
                  stores the bytes and returns an href; lossless with the side files),
                  or 'none' (hashes and descriptors only; NOT lossless, flagged as such).
-    context:     optional dict about the sample/experiment (e.g. from nmr_types.csv).
+    context:     optional dict about the sample/experiment (e.g. from load_dictionary).
     decode_binaries: decode NMR binary files to compute statistics and check layouts.
     on_error:    'raise' (default) or 'record'. With 'record', a failure after the files have been
                  read (an unreadable file, binary description, audit checks, the dataset model)
