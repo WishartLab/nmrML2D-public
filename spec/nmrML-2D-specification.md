@@ -133,7 +133,7 @@ The key words MUST, MUST NOT, REQUIRED, SHALL, SHOULD, SHOULD NOT, RECOMMENDED, 
  Vocabulary: nmrCV 1.1.0  +  NMR2D 0.1.0 (OWL 2)  +  UO, ChEBI (+ CHMO, IAO cross-references)
 ```
 
-The intermediate decouples vendor parsing from nmrML writing. Another vendor needs only a new parser that fills the same `dataset` block (section 10.5).
+The intermediate decouples vendor parsing from nmrML writing. Another vendor needs only a new parser that fills the same `dataset` block (section 10.5). In the other direction, `nmrml2d.read` loads any nmrML document (1.0.rc1 or the extension, from any writer) into numpy arrays with their axes, for software that displays or processes the data.
 
 ---
 

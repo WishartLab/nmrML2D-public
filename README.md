@@ -101,6 +101,32 @@ nmrml2d view out/3.2D.nmrML                                   # one file
 
 Drag to zoom, Shift-drag to pan, wheel for the vertical scale (contour floor in 2D), double-click to reset. The page also works without the server: open `nmrml-viewer.html` in a browser and drop a file on it. Files are read in the browser and not uploaded. It reads nmrML 1.0.rc1 files from other writers too.
 
+## Reading nmrML in Python
+
+`nmrml2d.read` loads an nmrML document into numpy arrays, with axes and metadata, for software that displays or processes the data:
+
+```python
+import nmrml2d
+
+doc = nmrml2d.read('out/3.2D.nmrML')          # a path, an open file, bytes or the XML text
+s = doc.spectrum                               # the main spectrum: the 2D one if there is one
+s.data                                         # real part (RR) as a numpy array, shape (F1 points, F2 points)
+f1, f2 = s.axes                                # in array order: s.data[i, j] lies at (f1.values()[i], f2.values()[j])
+f2.unit, f2.nucleus, f2.values()               # 'ppm', '1H', the chemical shift of every point
+f1.spectrometer_frequency, f1.spectral_width   # MHz at 0 ppm, Hz
+s.component('RI')                              # the other hypercomplex components: 'RI', 'IR', 'II'
+doc.spectra                                    # every spectrum, including projections (s.projection says which)
+doc.fid.data                                   # raw FIDs, complex: (points,) for 1D, (rows, points) for 2D
+doc.acquisition.dimensions                     # per dimension: nucleus, sweep width, carrier, dwell time, encoding
+doc.parameters('bruker_acqus')['NS']           # vendor parameters, typed (doc.parameter_groups lists the groups)
+```
+
+- Arrays are decoded on first use and checked against their `encodedLength` and `sha256` attributes; a mismatch raises `nmrml2d.ReadError` (`verify=False` skips the checks).
+- Axes are listed in array order, so `s.data.shape[i] == s.axes[i].size`; the direct dimension is the last axis.
+- FIDs use the sign convention of the specification (section 7.2): Agilent/Varian FIDs are stored conjugated.
+- nmrML 1.0.rc1 files from other writers are read too (`float64` in lower case, `UO_0000169`-style unit accessions, raw-deflate or gzip compression, 1D spectra stored as complex values). Anything the reader had to interpret is listed in `doc.warnings`.
+- The reader does not validate; use `nmrml2d validate` for that. Elements it does not model are available through `doc.root` and each object's `element`.
+
 ## Individual steps
 
 ```bash
@@ -183,7 +209,7 @@ conda activate nmrML2D
 NMRML2D_TEST_DATA=../CSF_2D python -m pytest
 ```
 
-Tests that need the example datasets are skipped when `NMRML2D_TEST_DATA` (default `../CSF_2D`) is missing; the Agilent/Varian and JCAMP-DX tests use NP-MRD deposits from `NMRML2D_NPMRD_DATA` and are skipped without it. Neither collection is part of this repository (the Bruker datasets were shared by collaborators; NP-MRD deposits can be downloaded from [np-mrd.org](https://np-mrd.org)). Without them about 100 tests still run: the schema, ontology, mapping rules, small upstream fixtures, the viewer and the unit tests. The suite checks:
+Tests that need the example datasets are skipped when `NMRML2D_TEST_DATA` (default `../CSF_2D`) is missing; the Agilent/Varian and JCAMP-DX tests use NP-MRD deposits from `NMRML2D_NPMRD_DATA` and are skipped without it. Neither collection is part of this repository (the Bruker datasets were shared by collaborators; NP-MRD deposits can be downloaded from [np-mrd.org](https://np-mrd.org)). Without them about 110 tests still run: the schema, ontology, mapping rules, small upstream fixtures, the reader, the viewer and the unit tests. The suite checks:
 - the byte-exact round trip of every dataset;
 - validity of every output;
 - exact equality of nmrML arrays with the vendor data, and of decoded Varian and JCAMP-DX arrays with nmrglue;
@@ -213,7 +239,7 @@ src/nmrml2d/
   varian/     Agilent/Varian VnmrJ parser (procpar, fid, log, model, reader)
   jcampdx_nmr/ JCAMP-DX NMR parser (ASDF decoder, blocks and NTUPLES, embedded files, model, reader)
   formats.py  format detection and dispatch
-  nmrml/      writer, vendor adapters, validator, CV terms, vocabulary hierarchy
+  nmrml/      writer, reader (nmrml2d.read), vendor adapters, validator, CV terms, vocabulary hierarchy
   semantic/   RDF / JSON-LD export and SHACL validation
   convert.py  convert / batch: staged conversion, intermediate JSON lifecycle, failure logs
   viewer/     nmrml2d view: the self-contained viewer page and its local server
