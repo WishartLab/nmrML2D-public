@@ -205,6 +205,8 @@ spec/
   examples/                        abridged nmrML, intermediate excerpts and JSON-LD
   upstream/                        official nmrML 1.0.rc1 schema, CvMapping.xsd, nmrCV 1.1.0 (unchanged)
   tools/                           build scripts for the schema, ontology export and examples
+docs/
+  topspin-version-coverage.md      which TopSpin versions the Bruker reader supports, and why
 environment.yml                    conda environment nmrML2D (runtime + development)
 src/nmrml2d/
   bruker/     Bruker parser (jcampdx, textformats, binary, vocab, model, reader, restore)
